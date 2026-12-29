@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,8 +19,14 @@
       --shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.09);
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
@@ -31,270 +38,841 @@
       color: var(--text);
       line-height: 1.55;
       font-size: 16px;
+      overflow-x: clip;
     }
 
     /* Topbar */
     .topbar {
-      position: sticky; top: 0; z-index: 40;
+      position: sticky;
+      top: 0;
+      z-index: 40;
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(229, 231, 235, 0.85);
       padding: 10px 22px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
     .menu-btn {
-      display: none; background: #f3f4f6; border: 1px solid var(--border);
-      border-radius: 10px; padding: 7px 10px; font-weight: 800; cursor: pointer;
+      display: none;
+      background: #f3f4f6;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-weight: 800;
+      cursor: pointer;
     }
+
     .logo-pill {
       background: linear-gradient(135deg, #4f46e5, #ec4899, #f59e0b);
-      color: #fff; font-weight: 800; font-size: 0.84rem;
-      padding: 7px 12px; border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25); flex-shrink: 0;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 7px 12px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+      flex-shrink: 0;
     }
-    .brand-name { font-weight: 800; font-size: 1rem; letter-spacing: -0.01em; }
-    .brand-sub { font-size: 0.76rem; color: var(--light); display: block; }
 
-    .top-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .search-input {
-      width: 190px; padding: 7px 13px; border-radius: 999px;
-      border: 1px solid var(--border); background: #f9fafb; font-size: 0.85rem; outline: none;
+    .brand-name {
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
     }
-    .search-input:focus { border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(79,70,229,0.12); }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--light);
+      display: block;
+    }
+
+    .top-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      width: 190px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
 
     .nav-pill {
-      border: 1px solid var(--border); background: #fff; color: var(--text);
-      padding: 7px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .nav-pill:hover { border-color: var(--accent); color: var(--accent); }
-    .nav-pill.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+    .nav-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .nav-pill.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
     .nav-pill.pres-cta {
-      background: linear-gradient(135deg, #4f46e5, #0ea5e9); color: #fff; border: none;
+      background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+      color: #fff;
+      border: none;
       box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
     }
 
     /* Shell */
     .shell {
-      max-width: 1380px; margin: 0 auto; padding: 20px;
-      display: grid; grid-template-columns: 285px 1fr; gap: 22px; align-items: start;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 285px 1fr;
+      gap: 22px;
+      align-items: start;
     }
 
     /* Sidebar */
     .sidebar {
-      position: sticky; top: 74px; max-height: calc(100vh - 94px); overflow-y: auto;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 15px; box-shadow: var(--shadow);
+      position: sticky;
+      top: 74px;
+      max-height: calc(100vh - 94px);
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
     }
+
     .prog-card {
       background: linear-gradient(135deg, #eef2ff, #ecfeff, #fdf2f8);
-      border-radius: 14px; padding: 12px 14px; margin-bottom: 14px;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
     }
-    .prog-head { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 800; margin-bottom: 6px; }
-    .prog-bar { height: 8px; background: rgba(255,255,255,0.85); border-radius: 999px; overflow: hidden; }
+
+    .prog-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .prog-bar {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
     .prog-fill {
-      height: 100%; width: 0%;
+      height: 100%;
+      width: 0%;
       background: linear-gradient(90deg, #4f46e5, #06b6d4, #10b981);
-      border-radius: 999px; transition: width 0.35s ease;
+      border-radius: 999px;
+      transition: width 0.35s ease;
     }
+
     .mod-label {
-      font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em;
-      color: var(--light); margin: 14px 6px 6px; display: flex; align-items: center; gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--light);
+      margin: 14px 6px 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
 
     .week-btn {
-      width: 100%; border: 1px solid transparent; background: transparent; border-radius: 12px;
-      padding: 8px 10px; margin-bottom: 4px; display: flex; align-items: center; gap: 9px;
-      text-align: left; cursor: pointer; color: var(--text); font-size: 0.84rem;
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.84rem;
     }
-    .week-btn:hover { background: #f9fafb; border-color: var(--border); }
-    .week-btn.active { font-weight: 700; }
+
+    .week-btn:hover {
+      background: #f9fafb;
+      border-color: var(--border);
+    }
+
+    .week-btn.active {
+      font-weight: 700;
+    }
+
     .w-num {
-      flex-shrink: 0; width: 28px; height: 28px; border-radius: 9px;
-      display: grid; place-items: center; font-size: 0.75rem; font-weight: 800; color: #fff;
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #fff;
     }
-    .w-title { flex: 1; line-height: 1.3; }
-    .w-done { color: #10b981; font-weight: 900; }
+
+    .w-title {
+      flex: 1;
+      line-height: 1.3;
+    }
+
+    .w-done {
+      color: #10b981;
+      font-weight: 900;
+    }
 
     /* Main */
-    .main { min-width: 0; }
+    .main {
+      min-width: 0;
+    }
+
     .panel {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 24px 26px; box-shadow: var(--shadow); margin-bottom: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
     }
 
     .hero-banner {
-      border: none; color: #fff;
+      border: none;
+      color: #fff;
       background: linear-gradient(125deg, #4f46e5 0%, #0ea5e9 48%, #10b981 100%);
-      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr); gap: 20px; align-items: center;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: 20px;
+      align-items: center;
     }
-    .hero-banner h1 { margin: 8px 0; font-size: 1.85rem; line-height: 1.2; letter-spacing: -0.02em; }
-    .hero-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
-    .hero-chip {
-      background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3);
-      padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
-    }
-    .hero-illus {
-      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
-      border-radius: 18px; padding: 10px; display: flex; justify-content: center;
-    }
-    .hero-illus svg, .illus-box svg { width: 100%; max-width: 295px; height: auto; display: block; }
 
-    .roadmap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(244px, 1fr)); gap: 14px; }
+    .hero-banner h1 {
+      margin: 8px 0;
+      font-size: 1.85rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .hero-chip {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .hero-illus {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 18px;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-illus svg,
+    .illus-box svg {
+      width: 100%;
+      max-width: 295px;
+      height: auto;
+      display: block;
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(244px, 1fr));
+      gap: 14px;
+    }
+
     .road-card {
-      border: 1px solid var(--border); border-radius: 16px; padding: 14px; background: #fff;
-      cursor: pointer; transition: transform 0.18s, box-shadow 0.18s; position: relative; overflow: hidden;
-      display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      background: #fff;
+      cursor: pointer;
+      transition: transform 0.18s, box-shadow 0.18s;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    .road-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -10px rgba(15,23,42,0.14); }
-    .road-stripe { position: absolute; top: 0; left: 0; right: 0; height: 5px; }
-    .road-top { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 8px; }
-    .road-card h4 { margin: 0 0 8px; font-size: 0.96rem; line-height: 1.3; }
-    .road-mini-svg { border-radius: 10px; overflow: hidden; margin-bottom: 8px; }
-    .road-mini-svg svg { width: 100%; height: auto; display: block; }
-    .road-actions { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 8px; }
+
+    .road-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.14);
+    }
+
+    .road-stripe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+    }
+
+    .road-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 4px 0 8px;
+    }
+
+    .road-card h4 {
+      margin: 0 0 8px;
+      font-size: 0.96rem;
+      line-height: 1.3;
+    }
+
+    .road-mini-svg {
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .road-mini-svg svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .road-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
     .mini-pres-btn {
-      border: 1px solid var(--border); background: #f8fafc; border-radius: 999px;
-      padding: 4px 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer; color: var(--text);
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
     }
-    .mini-pres-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .mini-pres-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
 
     .session-hero {
-      border-radius: 18px; padding: 20px 22px;
-      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 18px; align-items: center; margin-bottom: 18px;
-    }
-    .session-title { margin: 8px 0 6px; font-size: 1.55rem; line-height: 1.22; letter-spacing: -0.02em; }
-    .big-idea {
-      font-size: 0.98rem; font-weight: 600; background: rgba(255,255,255,0.84);
-      padding: 10px 14px; border-radius: 12px; margin-top: 10px;
-    }
-    .illus-box {
-      background: rgba(255,255,255,0.92); border-radius: 16px; padding: 10px;
-      display: flex; justify-content: center; align-items: center; box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 18px;
     }
 
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-    .tab-btn {
-      border: 1px solid var(--border); background: #f9fafb; color: var(--muted);
-      padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    .session-title {
+      margin: 8px 0 6px;
+      font-size: 1.55rem;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
     }
-    .tab-btn.active { color: #fff; border-color: transparent; }
+
+    .big-idea {
+      font-size: 0.98rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.84);
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+
+    .illus-box {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      color: #fff;
+      border-color: transparent;
+    }
 
     .section-kicker {
-      font-size: 0.75rem; font-weight: 800; text-transform: uppercase;
-      letter-spacing: 0.08em; color: var(--light); margin: 0 0 8px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--light);
+      margin: 0 0 8px;
     }
-    .kw-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+
+    .kw-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
     .kw-btn {
-      border: 1.5px solid var(--border); background: #fff; padding: 6px 13px;
-      border-radius: 999px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .kw-btn.active { color: #fff; border-color: transparent; }
+
+    .kw-btn.active {
+      color: #fff;
+      border-color: transparent;
+    }
+
     .kw-def-box {
-      background: #f9fafb; border-left: 4px solid var(--accent);
-      padding: 10px 14px; border-radius: 0 12px 12px 0; font-size: 0.94rem; margin-bottom: 18px;
+      background: #f9fafb;
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 0 12px 12px 0;
+      font-size: 0.94rem;
+      margin-bottom: 18px;
     }
 
-    .point-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-bottom: 16px; }
-    .point-card { border: 1px solid var(--border); border-radius: 16px; padding: 15px 16px; background: #fff; }
+    .point-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .point-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      background: #fff;
+    }
+
     .point-icon {
-      width: 38px; height: 38px; border-radius: 10px; display: grid;
-      place-items: center; font-size: 1.2rem; margin-bottom: 8px;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
     }
-    .point-card h4 { margin: 0 0 6px; font-size: 0.98rem; }
-    .point-card ul { margin: 0; padding-left: 17px; color: var(--muted); font-size: 0.9rem; }
-    .point-card li { margin-bottom: 4px; }
 
-    .visual-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin-top: 10px; }
-    .visual-card { border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; background: #fff; min-width: 0; overflow-wrap: break-word; }
-    .visual-card svg { width: 100%; height: auto; border-radius: 12px; margin-bottom: 8px; display: block; }
-    .tokoh-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .tokoh-chip { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 5px 9px; font-size: 0.82rem; }
+    .point-card h4 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+    }
+
+    .point-card ul {
+      margin: 0;
+      padding-left: 17px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .point-card li {
+      margin-bottom: 4px;
+    }
+
+    .visual-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .visual-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      background: #fff;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    .visual-card svg {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .tokoh-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .tokoh-chip {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px 9px;
+      font-size: 0.82rem;
+    }
 
     .lab-card {
-      border: 2px dashed #a5b4fc; background: linear-gradient(135deg, #f8faff, #f0fdfa);
-      border-radius: 18px; padding: 18px 20px; margin-bottom: 16px;
+      border: 2px dashed #a5b4fc;
+      background: linear-gradient(135deg, #f8faff, #f0fdfa);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
     }
-    .lab-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+
+    .lab-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
     .lab-pill {
-      border: 1px solid #cbd5e1; background: #fff; padding: 8px 14px;
-      border-radius: 999px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
     }
-    .lab-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .lab-out { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; font-size: 0.96rem; }
 
-    .journal-box { width: 100%; min-height: 92px; padding: 11px 13px; border: 1px solid var(--border); border-radius: 12px; font-family: inherit; font-size: 0.92rem; margin: 8px 0; }
+    .lab-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
 
-    .quiz-box { border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; margin-bottom: 12px; background: #fff; }
+    .lab-out {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.96rem;
+    }
+
+    .journal-box {
+      width: 100%;
+      min-height: 92px;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      margin: 8px 0;
+    }
+
+    .quiz-box {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+
     .quiz-opt {
-      width: 100%; text-align: left; background: #f9fafb; border: 1px solid var(--border);
-      border-radius: 12px; padding: 11px 14px; margin-top: 8px; cursor: pointer; font-size: 0.94rem; display: flex; gap: 9px;
+      width: 100%;
+      text-align: left;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-top: 8px;
+      cursor: pointer;
+      font-size: 0.94rem;
+      display: flex;
+      gap: 9px;
     }
-    .quiz-opt:hover { border-color: var(--accent); background: var(--accent-soft); }
-    .quiz-opt.correct { background: #ecfdf5; border-color: #10b981; color: #065f46; font-weight: 700; }
-    .quiz-opt.wrong { background: #fff1f2; border-color: #f43f5e; color: #881337; }
-    .quiz-fb { margin-top: 9px; padding: 10px 13px; border-radius: 10px; font-size: 0.9rem; display: none; }
-    .quiz-fb.show { display: block; }
-    .quiz-fb.ok { background: #ecfdf5; color: #065f46; }
-    .quiz-fb.bad { background: #fff1f2; color: #881337; }
+
+    .quiz-opt:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .quiz-opt.correct {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .quiz-opt.wrong {
+      background: #fff1f2;
+      border-color: #f43f5e;
+      color: #881337;
+    }
+
+    .quiz-fb {
+      margin-top: 9px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .quiz-fb.show {
+      display: block;
+    }
+
+    .quiz-fb.ok {
+      background: #ecfdf5;
+      color: #065f46;
+    }
+
+    .quiz-fb.bad {
+      background: #fff1f2;
+      color: #881337;
+    }
 
     .flashcard {
-      background: linear-gradient(135deg, #ffffff, #eef2ff); border: 2px solid #c7d2fe;
-      border-radius: 22px; min-height: 220px; padding: 30px 24px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer;
+      background: linear-gradient(135deg, #ffffff, #eef2ff);
+      border: 2px solid #c7d2fe;
+      border-radius: 22px;
+      min-height: 220px;
+      padding: 30px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
     }
 
     .btn {
-      border: 1px solid var(--border); background: #fff; color: var(--text);
-      padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 0.86rem; cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
     }
-    .btn:hover { border-color: var(--accent); color: var(--accent); }
-    .btn-dark { background: var(--text); color: #fff; border-color: var(--text); }
-    .btn-dark:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .btn-done { background: #10b981; color: #fff; border-color: #10b981; }
 
-    table.mini-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-    table.mini-table th, table.mini-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
-    table.mini-table th { background: #f8fafc; }
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
 
-    .footer-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
-    .badge { font-size: 0.76rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; display: inline-block; }
+    .btn-dark {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .btn-dark:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-done {
+      background: #10b981;
+      color: #fff;
+      border-color: #10b981;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table.mini-table {
+      width: 100%;
+      min-width: 440px;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    table.mini-table th,
+    table.mini-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    table.mini-table th {
+      background: #f8fafc;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-block;
+    }
 
     /* ================= PROJECTOR-SCALE PRESENTATION OVERLAY ================= */
     .pres-overlay {
-      position: fixed; inset: 0; z-index: 100;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
       background: #0b1120;
-      display: flex; flex-direction: column;
+      display: flex;
+      flex-direction: column;
       color: var(--text);
     }
+
     .pres-hud {
-      background: rgba(15, 23, 42, 0.95); color: #fff;
-      padding: 10px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
+      background: rgba(15, 23, 42, 0.95);
+      color: #fff;
+      padding: 10px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
+
     .pres-select {
-      background: rgba(255,255,255,0.14); color: #fff;
-      border: 1px solid rgba(255,255,255,0.25); border-radius: 999px;
-      padding: 7px 14px; font-size: 0.9rem; font-weight: 700; max-width: 340px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      max-width: 340px;
     }
-    .pres-select option { color: #0f172a; background: #fff; }
+
+    .pres-select option {
+      color: #0f172a;
+      background: #fff;
+    }
 
     .pres-progress-pills {
-      display: flex; gap: 5px; align-items: center; flex-wrap: wrap; justify-content: center;
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
     }
+
     .pres-step {
-      border: none; background: rgba(255,255,255,0.18); color: #e2e8f0;
-      min-width: 30px; height: 28px; padding: 0 9px; border-radius: 999px;
-      font-size: 0.82rem; font-weight: 800; cursor: pointer;
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #e2e8f0;
+      min-width: 30px;
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
     }
-    .pres-step.active { background: #fff; color: #0f172a; transform: scale(1.06); }
+
+    .pres-step.active {
+      background: #fff;
+      color: #0f172a;
+      transform: scale(1.06);
+    }
 
     .pres-stage {
-      flex: 1; display: flex; flex-direction: column; align-items: center;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       padding: clamp(10px, 1.8vw, 24px);
       overflow-y: auto;
     }
+
     /* Slide canvas scales cleanly without clipping top/bottom or horizontal overflow */
     .slide-canvas {
       margin: auto 0;
@@ -305,7 +883,10 @@
       border-radius: 28px;
       padding: clamp(22px, 3vw, 44px) clamp(24px, 3.8vw, 54px);
       box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
-      display: flex; flex-direction: column; justify-content: center; gap: clamp(12px, 1.8vh, 24px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(12px, 1.8vh, 24px);
       position: relative;
       overflow-wrap: break-word;
       word-wrap: break-word;
@@ -314,58 +895,113 @@
     /* BIG PROJECTOR TYPOGRAPHY — strictly scaled with vw + clamp */
     .slide-kicker {
       font-size: clamp(1rem, 1.3vw, 1.25rem);
-      font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       margin-bottom: 6px;
     }
+
     .slide-h1 {
       font-size: clamp(2.1rem, 3.8vw, 3.4rem);
-      line-height: 1.15; margin: 0 0 10px; letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin: 0 0 10px;
+      letter-spacing: -0.025em;
     }
+
     .slide-h2 {
       font-size: clamp(1.8rem, 3.0vw, 2.65rem);
-      line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
     }
+
     .slide-big-text {
       font-size: clamp(1.24rem, 1.95vw, 1.72rem);
-      line-height: 1.44; color: #1e293b;
+      line-height: 1.44;
+      color: #1e293b;
     }
+
     .slide-bullets {
-      margin: 0; padding-left: 0; list-style: none;
+      margin: 0;
+      padding-left: 0;
+      list-style: none;
       font-size: clamp(1.22rem, 1.8vw, 1.58rem);
-      line-height: 1.46; color: #1e293b;
-      display: grid; gap: 10px;
+      line-height: 1.46;
+      color: #1e293b;
+      display: grid;
+      gap: 10px;
     }
 
     .slide-split {
-      display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: clamp(18px, 2.6vw, 36px); align-items: center;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(18px, 2.6vw, 36px);
+      align-items: center;
     }
-    .slide-split.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .slide-split > *, .slide-2cols > *, .slide-3cols > * { min-width: 0; }
+
+    .slide-split.even {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .slide-split>*,
+    .slide-2cols>*,
+    .slide-3cols>* {
+      min-width: 0;
+    }
 
     .slide-svg-frame {
-      background: rgba(255,255,255,0.95);
-      border: 1px solid rgba(226,232,240,0.95);
-      border-radius: 24px; padding: clamp(12px, 1.6vw, 20px);
-      box-shadow: 0 14px 34px rgba(15,23,42,0.09);
-      display: flex; justify-content: center; align-items: center;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      border-radius: 24px;
+      padding: clamp(12px, 1.6vw, 20px);
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.09);
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
-    .slide-svg-frame svg { width: 100%; max-width: 540px; height: auto; display: block; }
+
+    .slide-svg-frame svg {
+      width: 100%;
+      max-width: 540px;
+      height: auto;
+      display: block;
+    }
 
     .slide-big-card {
-      border-radius: 22px; padding: clamp(18px, 2.2vw, 28px);
-      background: #fff; border: 2px solid var(--border);
-      min-width: 0; overflow-wrap: break-word; word-wrap: break-word;
-    }
-    .slide-big-card strong {
-      display: block; font-size: clamp(1.28rem, 1.85vw, 1.68rem); margin-bottom: 8px;
-    }
-    .slide-big-card p, .slide-big-card span {
-      margin: 0; font-size: clamp(1.16rem, 1.58vw, 1.46rem); line-height: 1.45; color: var(--muted);
+      border-radius: 22px;
+      padding: clamp(18px, 2.2vw, 28px);
+      background: #fff;
+      border: 2px solid var(--border);
+      min-width: 0;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
     }
 
-    .slide-2cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 22px); }
-    .slide-3cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); }
+    .slide-big-card strong {
+      display: block;
+      font-size: clamp(1.28rem, 1.85vw, 1.68rem);
+      margin-bottom: 8px;
+    }
+
+    .slide-big-card p,
+    .slide-big-card span {
+      margin: 0;
+      font-size: clamp(1.16rem, 1.58vw, 1.46rem);
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .slide-2cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(14px, 1.8vw, 22px);
+    }
+
+    .slide-3cols {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(12px, 1.6vw, 20px);
+    }
 
     /* Interactive Hover & Click Highlight Effects for Presentation Points */
     .pres-item {
@@ -373,22 +1009,31 @@
       position: relative;
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
+
     .pres-item:hover {
       transform: translateY(-4px);
       border-color: var(--slide-accent, #4f46e5) !important;
       box-shadow: 0 14px 28px -8px rgba(79, 70, 229, 0.22);
     }
+
     .pres-item.is-focused {
       border: 3px solid var(--slide-accent, #4f46e5) !important;
       background: linear-gradient(135deg, #ffffff, var(--slide-soft, #eef2ff)) !important;
       box-shadow: 0 16px 34px -8px rgba(79, 70, 229, 0.32);
       transform: scale(1.015);
     }
+
     .pres-item.is-focused::after {
       content: "✨ Fokus";
-      position: absolute; top: -12px; right: 14px;
-      background: var(--slide-accent, #4f46e5); color: #fff;
-      font-size: 0.74rem; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+      position: absolute;
+      top: -12px;
+      right: 14px;
+      background: var(--slide-accent, #4f46e5);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
       box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
     }
 
@@ -397,22 +1042,27 @@
       padding: 10px 14px;
       border-radius: 14px;
       border: 1.5px solid transparent;
-      background: rgba(255,255,255,0.68);
-      display: flex; align-items: flex-start; gap: 10px;
+      background: rgba(255, 255, 255, 0.68);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
       transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
+
     .pres-bullet::before {
       content: "▸";
       color: var(--slide-accent, #4f46e5);
       font-weight: 900;
       flex-shrink: 0;
     }
+
     .pres-bullet:hover {
       transform: translateX(7px);
       background: #ffffff;
       border-color: var(--slide-accent, #4f46e5);
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
     }
+
     .pres-bullet.is-focused {
       background: var(--slide-accent, #4f46e5) !important;
       color: #ffffff !important;
@@ -421,47 +1071,394 @@
       transform: translateX(8px);
       font-weight: 600;
     }
+
     .pres-bullet.is-focused::before {
       content: "★";
       color: #fde047;
     }
-    .pres-bullet.is-focused strong, .pres-bullet.is-focused em {
+
+    .pres-bullet.is-focused strong,
+    .pres-bullet.is-focused em {
       color: #ffffff !important;
     }
 
     /* Large font overrides for Lab & Quiz inside Presentation Overlay */
-    .pres-overlay .lab-card { padding: clamp(20px, 2.5vw, 30px); margin: 0; }
-    .pres-overlay .lab-pill { font-size: clamp(1.02rem, 1.35vw, 1.25rem); padding: 11px 18px; }
-    .pres-overlay .lab-out { font-size: clamp(1.18rem, 1.65vw, 1.48rem); padding: 18px 22px; line-height: 1.48; }
-    .pres-overlay table.mini-table { font-size: clamp(1.08rem, 1.45vw, 1.35rem); }
-    .pres-overlay table.mini-table th, .pres-overlay table.mini-table td { padding: 14px 16px; }
-    .pres-overlay .quiz-opt { font-size: clamp(1.12rem, 1.55vw, 1.4rem); padding: 14px 18px; margin-top: 10px; }
-    .pres-overlay .quiz-fb { font-size: clamp(1.05rem, 1.4vw, 1.28rem); padding: 13px 16px; }
+    .pres-overlay .lab-card {
+      padding: clamp(20px, 2.5vw, 30px);
+      margin: 0;
+    }
+
+    .pres-overlay .lab-pill {
+      font-size: clamp(1.02rem, 1.35vw, 1.25rem);
+      padding: 11px 18px;
+    }
+
+    .pres-overlay .lab-out {
+      font-size: clamp(1.18rem, 1.65vw, 1.48rem);
+      padding: 18px 22px;
+      line-height: 1.48;
+    }
+
+    .pres-overlay table.mini-table {
+      font-size: clamp(1.08rem, 1.45vw, 1.35rem);
+    }
+
+    .pres-overlay table.mini-table th,
+    .pres-overlay table.mini-table td {
+      padding: 14px 16px;
+    }
+
+    .pres-overlay .quiz-opt {
+      font-size: clamp(1.12rem, 1.55vw, 1.4rem);
+      padding: 14px 18px;
+      margin-top: 10px;
+    }
+
+    .pres-overlay .quiz-fb {
+      font-size: clamp(1.05rem, 1.4vw, 1.28rem);
+      padding: 13px 16px;
+    }
 
     .slide-footer {
-      background: rgba(15, 23, 42, 0.96); color: #cbd5e1;
-      padding: 11px 24px; display: flex; justify-content: space-between; align-items: center;
+      background: rgba(15, 23, 42, 0.96);
+      color: #cbd5e1;
+      padding: 11px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       font-size: 0.9rem;
     }
+
     .hud-btn {
-      border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.1);
-      color: #fff; padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
     }
-    .hud-btn:hover { background: rgba(255,255,255,0.24); }
-    .hud-btn.primary { background: #4f46e5; border-color: #6366f1; }
+
+    .hud-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .hud-btn.primary {
+      background: #4f46e5;
+      border-color: #6366f1;
+    }
+
+    .sidebar-mobile-head,
+    .sidebar-backdrop {
+      display: none;
+    }
+
+    .drawer-close-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
     @media (max-width: 960px) {
-      .shell { grid-template-columns: 1fr; padding: 14px; }
-      .menu-btn { display: inline-flex; }
-      .sidebar { display: none; position: fixed; top: 60px; left: 12px; right: 12px; z-index: 50; max-height: calc(100vh - 80px); }
-      .sidebar.open { display: block; }
-      .hero-banner, .session-hero, .visual-pair, .slide-split, .slide-split.even, .slide-2cols, .slide-3cols { grid-template-columns: 1fr; }
-      .slide-canvas { min-height: auto; padding: 22px 18px; }
-      .pres-progress-pills { display: none; }
-      .search-input { width: 130px; }
+      .topbar {
+        flex-wrap: wrap;
+        padding: 10px 14px;
+        gap: 10px;
+      }
+
+      .brand {
+        flex: 1 1 auto;
+      }
+
+      .shell {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+
+      .menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .sidebar-backdrop.open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.5);
+        backdrop-filter: blur(2px);
+        z-index: 80;
+      }
+
+      .sidebar {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(86vw, 340px);
+        max-height: 100vh;
+        z-index: 90;
+        border-radius: 0 20px 20px 0;
+        padding: 16px;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+      }
+
+      .sidebar.open {
+        display: block;
+      }
+
+      .sidebar-mobile-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding-bottom: 12px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .hero-banner,
+      .session-hero,
+      .visual-pair,
+      .slide-split,
+      .slide-split.even,
+      .slide-2cols,
+      .slide-3cols {
+        grid-template-columns: 1fr;
+      }
+
+      .slide-canvas {
+        min-height: auto;
+        padding: 22px 18px;
+      }
+
+      .pres-progress-pills {
+        display: none;
+      }
+
+      .search-input {
+        width: 160px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .topbar {
+        position: relative;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px 14px;
+      }
+
+      .brand-name {
+        font-size: 0.96rem;
+        line-height: 1.25;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .logo-pill {
+        font-size: 0.78rem;
+        padding: 5px 10px;
+      }
+
+      .top-tools {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+        width: 100%;
+      }
+
+      .search-input {
+        grid-column: 1 / -1;
+        width: 100%;
+        padding: 9px 14px;
+        font-size: 0.9rem;
+      }
+
+      .top-tools .nav-pill {
+        width: 100%;
+        padding: 8px 10px;
+        font-size: 0.82rem;
+        text-align: center;
+      }
+
+      .pres-hud {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 10px 12px;
+      }
+
+      .pres-select {
+        width: 100%;
+        max-width: 100%;
+        font-size: 0.84rem;
+        padding: 8px 12px;
+      }
+
+      .pres-hud-actions {
+        width: 100%;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .slide-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 10px 12px;
+        font-size: 0.78rem;
+        text-align: center;
+      }
+
+      .slide-footer-controls {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .slide-footer-controls .hud-btn {
+        flex: 1 1 auto;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .shell {
+        padding: 10px;
+        gap: 14px;
+      }
+
+      .panel {
+        padding: 16px 14px;
+        border-radius: 16px;
+        margin-bottom: 14px;
+      }
+
+      .hero-banner h1 {
+        font-size: 1.4rem;
+      }
+
+      .session-hero {
+        padding: 15px 14px;
+        gap: 12px;
+      }
+
+      .session-title {
+        font-size: 1.28rem;
+      }
+
+      .roadmap-grid,
+      .point-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tabs {
+        gap: 6px;
+      }
+
+      .tab-btn {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 8px 10px;
+        font-size: 0.82rem;
+      }
+
+      .footer-nav .btn {
+        flex: 1 1 auto;
+        text-align: center;
+      }
+
+      table.mini-table th,
+      table.mini-table td {
+        padding: 8px 10px;
+        font-size: 0.84rem;
+      }
+
+      .hud-btn {
+        padding: 7px 12px;
+        font-size: 0.8rem;
+      }
+
+      .pres-stage {
+        padding: 10px;
+      }
+
+      .slide-canvas {
+        width: 100%;
+        border-radius: 18px;
+        padding: 18px 14px;
+        gap: 12px;
+      }
+
+      .slide-h1 {
+        font-size: 1.55rem;
+      }
+
+      .slide-h2 {
+        font-size: 1.32rem;
+      }
+
+      .slide-big-text {
+        font-size: 1.04rem;
+      }
+
+      .slide-bullets {
+        font-size: 1rem;
+        gap: 8px;
+      }
+
+      .slide-big-card {
+        padding: 14px;
+        border-radius: 16px;
+      }
+
+      .slide-big-card strong {
+        font-size: 1.08rem;
+      }
+
+      .slide-big-card p,
+      .slide-big-card span {
+        font-size: 0.96rem;
+      }
+
+      .pres-item.is-focused::after {
+        top: -10px;
+        right: 10px;
+        font-size: 0.7rem;
+      }
+
+      .pres-overlay .lab-pill {
+        font-size: 0.88rem;
+        padding: 8px 12px;
+      }
+
+      .pres-overlay .lab-out {
+        font-size: 0.98rem;
+        padding: 12px 14px;
+      }
+
+      .pres-overlay .quiz-opt {
+        font-size: 0.95rem;
+        padding: 10px 12px;
+      }
     }
   </style>
 </head>
+
 <body>
   <header class="topbar">
     <div class="brand">
@@ -481,15 +1478,23 @@
     </div>
   </header>
 
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
   <div class="shell">
     <aside class="sidebar" id="sidebar">
+      <div class="sidebar-mobile-head">
+        <strong>📚 Daftar 16 Sesi KP2</strong>
+        <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Tutup menu">✕ Tutup</button>
+      </div>
       <div class="prog-card">
         <div class="prog-head">
           <span>Progres Belajar</span>
           <span id="progCount">0 / 16</span>
         </div>
-        <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
-        <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--muted); margin-top:6px;">
+        <div class="prog-bar">
+          <div class="prog-fill" id="progFill"></div>
+        </div>
+        <div
+          style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--muted); margin-top:6px;">
           <span id="quizScore">Kuis: 0 benar</span>
           <a href="#" id="resetBtn" style="color:var(--accent); font-weight:700; text-decoration:none;">Reset</a>
         </div>
@@ -1112,13 +2117,13 @@
     try {
       const saved = localStorage.getItem(STORE_KEY);
       if (saved) state = { ...state, ...JSON.parse(saved), presOpen: false };
-    } catch (e) {}
+    } catch (e) { }
 
     function save() {
-      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { }
     }
     function esc(s) {
-      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
     function quizStats() {
       let total = 0, correct = 0;
@@ -1176,7 +2181,7 @@
 
       list.querySelectorAll(".week-btn").forEach(b => b.addEventListener("click", () => {
         state.view = "session"; state.week = Number(b.dataset.week); state.tab = "poin"; state.activeKw = 0;
-        save(); document.getElementById("sidebar").classList.remove("open"); render(); window.scrollTo({ top: 0, behavior: "smooth" });
+        save(); setDrawer(false); render(); window.scrollTo({ top: 0, behavior: "smooth" });
       }));
 
       const done = state.completed.length;
@@ -1268,14 +2273,16 @@
       }
       if (t === "zerosum-compare") {
         return `
-          <table class="mini-table">
-            <thead><tr><th>Aspek</th><th>Kompetitif (Hukum Rimba)</th><th>Kooperatif (Peradaban Baru)</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Logika</strong></td><td>Zero-Sum (Saya menang = Anda kalah)</td><td style="background:#ecfdf5;">Non-Zero-Sum (Tumbuh bersama)</td></tr>
-              <tr><td><strong>Institusi</strong></td><td>Ekstraktif (untungkan segelintir elite)</td><td style="background:#ecfdf5;">Inklusif (peluang &amp; hukum setara)</td></tr>
-              <tr><td><strong>Arti Kaya</strong></td><td>Tumpukan harta &amp; gengsi</td><td style="background:#ecfdf5;">Materi cukup + Batin tenang + Martabat</td></tr>
-            </tbody>
-          </table>
+          <div class="table-wrap">
+            <table class="mini-table">
+              <thead><tr><th>Aspek</th><th>Kompetitif (Hukum Rimba)</th><th>Kooperatif (Peradaban Baru)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Logika</strong></td><td>Zero-Sum (Saya menang = Anda kalah)</td><td style="background:#ecfdf5;">Non-Zero-Sum (Tumbuh bersama)</td></tr>
+                <tr><td><strong>Institusi</strong></td><td>Ekstraktif (untungkan segelintir elite)</td><td style="background:#ecfdf5;">Inklusif (peluang &amp; hukum setara)</td></tr>
+                <tr><td><strong>Arti Kaya</strong></td><td>Tumpukan harta &amp; gengsi</td><td style="background:#ecfdf5;">Materi cukup + Batin tenang + Martabat</td></tr>
+              </tbody>
+            </table>
+          </div>
         `;
       }
       if (t === "uas-checklist") {
@@ -1291,22 +2298,22 @@
         `;
       }
       const PRESETS = {
-        "ten-traits": [["1. Harmonis","Rukun dengan alam, sesama, & menerima diri."],["2. Respek","Manusia & alam adalah tujuan mulia, bukan alat."],["3. Mulia","Bersih raga, hati, tutur kata, & perilaku."],["4. Sunya","Batin jernih bebas ego → menolong tanpa pamrih."],["5. Bahagia","Sukacita bermakna lewat karya & relasi hangat."],["6. Antusias","Bersemangat kuliah/kerja sebagai jalan melayani."],["7. Damai","Bebas bullying & konflik menang-kalah."],["8. Sederhana","Hidup wajar, lepas dari gengsi palsu."],["9. Etika Publik","Taat antre & jujur meski tanpa diawasi."],["10. Kebersamaan","Sukses sejati baru utuh saat dinikmati bersama."]],
-        "three-pillars": [["Pilar 1: Diri","Krisis: Burnout, putus asa, adiksi. Solusi: jaga fisik-mental & harga diri saat gagal."],["Pilar 2: Manusia","Krisis: Bullying & rasisme. Solusi: sapa petugas kebersihan setara dengan pimpinan."],["Pilar 3: Makhluk","Krisis: Sampah plastik & satwa anjlok 73%. Solusi: kurangi plastik & konsumsi minim derita."]],
-        "dignity-lens": [["Saat Nilai Gagal","Ego: Panik & salahkan dosen. | Batin Bermartabat: Evaluasi tenang & tetap semangat belajar."],["Saat Dihina","Ego: Balas sindir di medsos. | Batin Bermartabat: Tenang mendengar tanpa terseret emosi."],["Saat Dipuji","Ego: Merasa paling hebat. | Batin Bermartabat: Rendah hati, sadar ini kerja tim."]],
-        "ostrom-ten": [["1–4 Batin & Sosial","Hidup Bersama · Jaya Bersama (adil) · Kaya Bersama (martabat) · Bahagia Bersama."],["5–6 Kesadaran","Tenang Bersama (bebas serakah-benci-bodoh) · Sadar Bersama (saling mencerahkan)."],["7–10 Aset & Puncak","Milik Bersama · Perolehan Bersama · Berkah Bersama · Sukses Bersama."],["8 Prinsip Ostrom","Batas jelas · Aturan lokal · Musyawarah · Pantau adil · Sanksi bertingkat · Resolusi cepat."]],
-        "uts-prep": [["Kisi #1 (Bab 1)","Ketimpangan Evolusi: teknologi cepat, mental & spiritual tertinggal."],["Kisi #2 (Bab 2)","Having (barang/titel) vs Being (10 karakter batin & perilaku)."],["Kisi #3 (Bab 3)","3 Pilar + Degradasi diri, Dehumanisasi, & Ekosida."],["Kisi #4 (Mod 2)","10 Kebersamaan · Low/High Road · Ekonomi Donat · Commons Ostrom · Kritik Meritokrasi."]],
-        "film-worksheet": [["1. Martabat","Tokoh mana yang martabatnya paling diremehkan dan apa penyebabnya?"],["2. Jalur Emosi","Adegan mana menunjukkan amarah Low Road vs ketenangan High Road?"],["3. Tembok Sosial","Tembok ras/kelas/agama apa yang tampak & bagaimana cara meruntuhkannya?"]],
-        "walls-deconstruct": [["Tembok Suku/Ras","Bias otomatis & rekrutmen 'orang dalam'. Solusi: kerja tim setara langsung geser bias otak."],["Tembok Keyakinan","Klaim eksklusif sempit. Solusi: Pluralisme Aktif lewat dialog & aksi sosial bersama."],["Tembok Kelas","Mitos meritokrasi lupa start awal tak sama (~80% faktor non-merit). Solusi: Ekonomi Inklusif."]],
-        "strategy-sim": [["Kasus Kampus","Individu: sadari bias + Damai Tenang. Relasi: kelompok setara Jigsaw. Sistem: acak kelompok adil."],["4 Pilar Cukup","Pangan utuh · Sandang rapi tak ikut fast fashion · Papan bersih · Transportasi utamakan fungsi."]],
-        "circles-of-care": [["1. Keluarga","Kasih tulus tanpa pamrih & rasa aman awal."],["2. Komunitas","Ramah pada tetangga & jujur melayani lewat profesi."],["3. Bangsa","Cinta tanah air inklusif tanpa membenci bangsa lain."],["4. Umat Manusia","Identitas global: dunia satu keluarga."],["5. Semesta","Hewan, tumbuhan, & ekosistem sebagai saudara satu bumi raya."]],
-        "debate-arena": [["Mosi 1: Kompetisi = Inovasi?","Fakta: Internet & GPS lahir dari riset publik; kompetisi ekstrem memicu stres & curang. Sintesis: kalahkan keterbatasan diri sendiri."],["Mosi 2: Hukum Rimba Wajar?","Fakta: Martin Nowak buktikan evolusi butuh kooperasi; dinosaurus terkuat pun punah. Beradab = melampaui sifat buas."]],
-        "action-builder": [["Isu Kesepian Kampus","Buat 'Ruang Teh & Cerita' tanpa HP (Third Place) + latihan mendengar aktif."],["Isu Sampah Acara","Aturan wajib tumbler panitia & salurkan makanan layak ke warga."],["Isu UMKM Sekitar","Mahasiswa IT/Desain bermitra setara bantu foto produk & QRIS bersama warga."]],
-        "biocentric-3": [["1. Melindungi","Pindahkan serangga kecil di jalan, siram tanaman layu, kurangi plastik."],["2. Mengasihi","Peka bahwa hewan & pohon sekitar juga merindukan ruang aman untuk tumbuh."],["3. Memuliakan","Amati bunga, langit, atau burung 2 menit secara hening (sunya) tanpa merusak."]]
+        "ten-traits": [["1. Harmonis", "Rukun dengan alam, sesama, & menerima diri."], ["2. Respek", "Manusia & alam adalah tujuan mulia, bukan alat."], ["3. Mulia", "Bersih raga, hati, tutur kata, & perilaku."], ["4. Sunya", "Batin jernih bebas ego → menolong tanpa pamrih."], ["5. Bahagia", "Sukacita bermakna lewat karya & relasi hangat."], ["6. Antusias", "Bersemangat kuliah/kerja sebagai jalan melayani."], ["7. Damai", "Bebas bullying & konflik menang-kalah."], ["8. Sederhana", "Hidup wajar, lepas dari gengsi palsu."], ["9. Etika Publik", "Taat antre & jujur meski tanpa diawasi."], ["10. Kebersamaan", "Sukses sejati baru utuh saat dinikmati bersama."]],
+        "three-pillars": [["Pilar 1: Diri", "Krisis: Burnout, putus asa, adiksi. Solusi: jaga fisik-mental & harga diri saat gagal."], ["Pilar 2: Manusia", "Krisis: Bullying & rasisme. Solusi: sapa petugas kebersihan setara dengan pimpinan."], ["Pilar 3: Makhluk", "Krisis: Sampah plastik & satwa anjlok 73%. Solusi: kurangi plastik & konsumsi minim derita."]],
+        "dignity-lens": [["Saat Nilai Gagal", "Ego: Panik & salahkan dosen. | Batin Bermartabat: Evaluasi tenang & tetap semangat belajar."], ["Saat Dihina", "Ego: Balas sindir di medsos. | Batin Bermartabat: Tenang mendengar tanpa terseret emosi."], ["Saat Dipuji", "Ego: Merasa paling hebat. | Batin Bermartabat: Rendah hati, sadar ini kerja tim."]],
+        "ostrom-ten": [["1–4 Batin & Sosial", "Hidup Bersama · Jaya Bersama (adil) · Kaya Bersama (martabat) · Bahagia Bersama."], ["5–6 Kesadaran", "Tenang Bersama (bebas serakah-benci-bodoh) · Sadar Bersama (saling mencerahkan)."], ["7–10 Aset & Puncak", "Milik Bersama · Perolehan Bersama · Berkah Bersama · Sukses Bersama."], ["8 Prinsip Ostrom", "Batas jelas · Aturan lokal · Musyawarah · Pantau adil · Sanksi bertingkat · Resolusi cepat."]],
+        "uts-prep": [["Kisi #1 (Bab 1)", "Ketimpangan Evolusi: teknologi cepat, mental & spiritual tertinggal."], ["Kisi #2 (Bab 2)", "Having (barang/titel) vs Being (10 karakter batin & perilaku)."], ["Kisi #3 (Bab 3)", "3 Pilar + Degradasi diri, Dehumanisasi, & Ekosida."], ["Kisi #4 (Mod 2)", "10 Kebersamaan · Low/High Road · Ekonomi Donat · Commons Ostrom · Kritik Meritokrasi."]],
+        "film-worksheet": [["1. Martabat", "Tokoh mana yang martabatnya paling diremehkan dan apa penyebabnya?"], ["2. Jalur Emosi", "Adegan mana menunjukkan amarah Low Road vs ketenangan High Road?"], ["3. Tembok Sosial", "Tembok ras/kelas/agama apa yang tampak & bagaimana cara meruntuhkannya?"]],
+        "walls-deconstruct": [["Tembok Suku/Ras", "Bias otomatis & rekrutmen 'orang dalam'. Solusi: kerja tim setara langsung geser bias otak."], ["Tembok Keyakinan", "Klaim eksklusif sempit. Solusi: Pluralisme Aktif lewat dialog & aksi sosial bersama."], ["Tembok Kelas", "Mitos meritokrasi lupa start awal tak sama (~80% faktor non-merit). Solusi: Ekonomi Inklusif."]],
+        "strategy-sim": [["Kasus Kampus", "Individu: sadari bias + Damai Tenang. Relasi: kelompok setara Jigsaw. Sistem: acak kelompok adil."], ["4 Pilar Cukup", "Pangan utuh · Sandang rapi tak ikut fast fashion · Papan bersih · Transportasi utamakan fungsi."]],
+        "circles-of-care": [["1. Keluarga", "Kasih tulus tanpa pamrih & rasa aman awal."], ["2. Komunitas", "Ramah pada tetangga & jujur melayani lewat profesi."], ["3. Bangsa", "Cinta tanah air inklusif tanpa membenci bangsa lain."], ["4. Umat Manusia", "Identitas global: dunia satu keluarga."], ["5. Semesta", "Hewan, tumbuhan, & ekosistem sebagai saudara satu bumi raya."]],
+        "debate-arena": [["Mosi 1: Kompetisi = Inovasi?", "Fakta: Internet & GPS lahir dari riset publik; kompetisi ekstrem memicu stres & curang. Sintesis: kalahkan keterbatasan diri sendiri."], ["Mosi 2: Hukum Rimba Wajar?", "Fakta: Martin Nowak buktikan evolusi butuh kooperasi; dinosaurus terkuat pun punah. Beradab = melampaui sifat buas."]],
+        "action-builder": [["Isu Kesepian Kampus", "Buat 'Ruang Teh & Cerita' tanpa HP (Third Place) + latihan mendengar aktif."], ["Isu Sampah Acara", "Aturan wajib tumbler panitia & salurkan makanan layak ke warga."], ["Isu UMKM Sekitar", "Mahasiswa IT/Desain bermitra setara bantu foto produk & QRIS bersama warga."]],
+        "biocentric-3": [["1. Melindungi", "Pindahkan serangga kecil di jalan, siram tanaman layu, kurangi plastik."], ["2. Mengasihi", "Peka bahwa hewan & pohon sekitar juga merindukan ruang aman untuk tumbuh."], ["3. Memuliakan", "Amati bunga, langit, atau burung 2 menit secara hening (sunya) tanpa merusak."]]
       };
       const items = PRESETS[t] || [["Info", "Eksplorasi konsep sesi ini."]];
       return `
-        <div class="lab-pills">${items.map((x, i) => `<button class="lab-pill ${i===0?"active":""}" data-lp="${i}">${esc(x[0])}</button>`).join("")}</div>
+        <div class="lab-pills">${items.map((x, i) => `<button class="lab-pill ${i === 0 ? "active" : ""}" data-lp="${i}">${esc(x[0])}</button>`).join("")}</div>
         <div class="lab-out" id="lpOut"><strong>${esc(items[0][0])}:</strong> ${esc(items[0][1])}</div>
       `;
     }
@@ -1336,15 +2343,15 @@
         if (!bL || !out) return;
         let tid = null;
         bL.addEventListener("click", () => {
-          clearInterval(tid); [bL,bH,bT].forEach(x=>x.classList.remove("active")); bL.classList.add("active");
+          clearInterval(tid);[bL, bH, bT].forEach(x => x.classList.remove("active")); bL.classList.add("active");
           out.innerHTML = `<strong>Kasus: Teman membentak saat kerja kelompok.</strong><br>⚡ <em>Jalur Bawah:</em> Amigdala bereaksi cepat dalam milidetik → membalas lebih keras → kelompok retak.`;
         });
         bH.addEventListener("click", () => {
-          clearInterval(tid); [bL,bH,bT].forEach(x=>x.classList.remove("active")); bH.classList.add("active");
+          clearInterval(tid);[bL, bH, bT].forEach(x => x.classList.remove("active")); bH.classList.add("active");
           out.innerHTML = `<strong>Kasus: Teman membentak saat kerja kelompok.</strong><br>🧠 <em>Jalur Atas (Reappraisal):</em> Tarik napas → <em>"Mungkin ia lelah lembur, bukan membenciku"</em> → ajak diskusi tenang.`;
         });
         bT.addEventListener("click", () => {
-          clearInterval(tid); [bL,bH,bT].forEach(x=>x.classList.remove("active")); bT.classList.add("active");
+          clearInterval(tid);[bL, bH, bT].forEach(x => x.classList.remove("active")); bT.classList.add("active");
           let sec = 30;
           const tick = () => {
             if (sec <= 0) { clearInterval(tid); out.innerHTML = `<strong style="color:#059669;">🌿 Hening Selesai!</strong> Bawa ketenangan ini ke dalam interaksi hari ini.`; return; }
@@ -1358,7 +2365,7 @@
         if (!btn) return;
         btn.addEventListener("click", () => {
           const tpl = `LAPORAN AKSI NYATA UAS KP2 (U205)\n1. Judul & Lokasi\n2. Masalah Nyata (Data/Observasi)\n3. Landasan Konsep Modul 1–5\n4. Pelaksanaan Aksi (Solidaritas Setara + Foto)\n5. Dampak Sebelum–Sesudah\n6. Refleksi Transformasi Diri`;
-          navigator.clipboard?.writeText(tpl).catch(()=>{});
+          navigator.clipboard?.writeText(tpl).catch(() => { });
           scope.querySelector("#uasMsg").textContent = "✓ Template disalin!";
         });
       } else {
@@ -1366,18 +2373,18 @@
         const out = scope.querySelector("#lpOut");
         if (!btns.length || !out) return;
         const PRESETS_TEXT = {
-          "ten-traits": [["1. Harmonis","Rukun dengan alam, sesama, & menerima diri."],["2. Respek","Manusia & alam adalah tujuan mulia, bukan alat."],["3. Mulia","Bersih raga, hati, tutur kata, & perilaku."],["4. Sunya","Batin jernih bebas ego → menolong tanpa pamrih."],["5. Bahagia","Sukacita bermakna lewat karya & relasi hangat."],["6. Antusias","Bersemangat kuliah/kerja sebagai jalan melayani."],["7. Damai","Bebas bullying & konflik menang-kalah."],["8. Sederhana","Hidup wajar, lepas dari gengsi palsu."],["9. Etika Publik","Taat antre & jujur meski tanpa diawasi."],["10. Kebersamaan","Sukses sejati baru utuh saat dinikmati bersama."]],
-          "three-pillars": [["Pilar 1: Diri","Krisis: Burnout, putus asa, adiksi. Solusi: jaga fisik-mental & harga diri saat gagal."],["Pilar 2: Manusia","Krisis: Bullying & rasisme. Solusi: sapa petugas kebersihan setara dengan pimpinan."],["Pilar 3: Makhluk","Krisis: Sampah plastik & satwa anjlok 73%. Solusi: kurangi plastik & konsumsi minim derita."]],
-          "dignity-lens": [["Saat Nilai Gagal","Ego: Panik & salahkan dosen. | Batin Bermartabat: Evaluasi tenang & tetap semangat belajar."],["Saat Dihina","Ego: Balas sindir di medsos. | Batin Bermartabat: Tenang mendengar tanpa terseret emosi."],["Saat Dipuji","Ego: Merasa paling hebat. | Batin Bermartabat: Rendah hati, sadar ini kerja tim."]],
-          "ostrom-ten": [["1–4 Batin & Sosial","Hidup Bersama · Jaya Bersama (adil) · Kaya Bersama (martabat) · Bahagia Bersama."],["5–6 Kesadaran","Tenang Bersama (bebas serakah-benci-bodoh) · Sadar Bersama (saling mencerahkan)."],["7–10 Aset & Puncak","Milik Bersama · Perolehan Bersama · Berkah Bersama · Sukses Bersama."],["8 Prinsip Ostrom","Batas jelas · Aturan lokal · Musyawarah · Pantau adil · Sanksi bertingkat · Resolusi cepat."]],
-          "uts-prep": [["Kisi #1 (Bab 1)","Ketimpangan Evolusi: teknologi cepat, mental & spiritual tertinggal."],["Kisi #2 (Bab 2)","Having (barang/titel) vs Being (10 karakter batin & perilaku)."],["Kisi #3 (Bab 3)","3 Pilar + Degradasi diri, Dehumanisasi, & Ekosida."],["Kisi #4 (Mod 2)","10 Kebersamaan · Low/High Road · Ekonomi Donat · Commons Ostrom · Kritik Meritokrasi."]],
-          "film-worksheet": [["1. Martabat","Tokoh mana yang martabatnya paling diremehkan dan apa penyebabnya?"],["2. Jalur Emosi","Adegan mana menunjukkan amarah Low Road vs ketenangan High Road?"],["3. Tembok Sosial","Tembok ras/kelas/agama apa yang tampak & bagaimana cara meruntuhkannya?"]],
-          "walls-deconstruct": [["Tembok Suku/Ras","Bias otomatis & rekrutmen 'orang dalam'. Solusi: kerja tim setara langsung geser bias otak."],["Tembok Keyakinan","Klaim eksklusif sempit. Solusi: Pluralisme Aktif lewat dialog & aksi sosial bersama."],["Tembok Kelas","Mitos meritokrasi lupa start awal tak sama (~80% faktor non-merit). Solusi: Ekonomi Inklusif."]],
-          "strategy-sim": [["Kasus Kampus","Individu: sadari bias + Damai Tenang. Relasi: kelompok setara Jigsaw. Sistem: acak kelompok adil."],["4 Pilar Cukup","Pangan utuh · Sandang rapi tak ikut fast fashion · Papan bersih · Transportasi utamakan fungsi."]],
-          "circles-of-care": [["1. Keluarga","Kasih tulus tanpa pamrih & rasa aman awal."],["2. Komunitas","Ramah pada tetangga & jujur melayani lewat profesi."],["3. Bangsa","Cinta tanah air inklusif tanpa membenci bangsa lain."],["4. Umat Manusia","Identitas global: dunia satu keluarga."],["5. Semesta","Hewan, tumbuhan, & ekosistem sebagai saudara satu bumi raya."]],
-          "debate-arena": [["Mosi 1: Kompetisi = Inovasi?","Fakta: Internet & GPS lahir dari riset publik; kompetisi ekstrem memicu stres & curang. Sintesis: kalahkan keterbatasan diri sendiri."],["Mosi 2: Hukum Rimba Wajar?","Fakta: Martin Nowak buktikan evolusi butuh kooperasi; dinosaurus terkuat pun punah. Beradab = melampaui sifat buas."]],
-          "action-builder": [["Isu Kesepian Kampus","Buat 'Ruang Teh & Cerita' tanpa HP (Third Place) + latihan mendengar aktif."],["Isu Sampah Acara","Aturan wajib tumbler panitia & salurkan makanan layak ke warga."],["Isu UMKM Sekitar","Mahasiswa IT/Desain bermitra setara bantu foto produk & QRIS bersama warga."]],
-          "biocentric-3": [["1. Melindungi","Pindahkan serangga kecil di jalan, siram tanaman layu, kurangi plastik."],["2. Mengasihi","Peka bahwa hewan & pohon sekitar juga merindukan ruang aman untuk tumbuh."],["3. Memuliakan","Amati bunga, langit, atau burung 2 menit secara hening (sunya) tanpa merusak."]]
+          "ten-traits": [["1. Harmonis", "Rukun dengan alam, sesama, & menerima diri."], ["2. Respek", "Manusia & alam adalah tujuan mulia, bukan alat."], ["3. Mulia", "Bersih raga, hati, tutur kata, & perilaku."], ["4. Sunya", "Batin jernih bebas ego → menolong tanpa pamrih."], ["5. Bahagia", "Sukacita bermakna lewat karya & relasi hangat."], ["6. Antusias", "Bersemangat kuliah/kerja sebagai jalan melayani."], ["7. Damai", "Bebas bullying & konflik menang-kalah."], ["8. Sederhana", "Hidup wajar, lepas dari gengsi palsu."], ["9. Etika Publik", "Taat antre & jujur meski tanpa diawasi."], ["10. Kebersamaan", "Sukses sejati baru utuh saat dinikmati bersama."]],
+          "three-pillars": [["Pilar 1: Diri", "Krisis: Burnout, putus asa, adiksi. Solusi: jaga fisik-mental & harga diri saat gagal."], ["Pilar 2: Manusia", "Krisis: Bullying & rasisme. Solusi: sapa petugas kebersihan setara dengan pimpinan."], ["Pilar 3: Makhluk", "Krisis: Sampah plastik & satwa anjlok 73%. Solusi: kurangi plastik & konsumsi minim derita."]],
+          "dignity-lens": [["Saat Nilai Gagal", "Ego: Panik & salahkan dosen. | Batin Bermartabat: Evaluasi tenang & tetap semangat belajar."], ["Saat Dihina", "Ego: Balas sindir di medsos. | Batin Bermartabat: Tenang mendengar tanpa terseret emosi."], ["Saat Dipuji", "Ego: Merasa paling hebat. | Batin Bermartabat: Rendah hati, sadar ini kerja tim."]],
+          "ostrom-ten": [["1–4 Batin & Sosial", "Hidup Bersama · Jaya Bersama (adil) · Kaya Bersama (martabat) · Bahagia Bersama."], ["5–6 Kesadaran", "Tenang Bersama (bebas serakah-benci-bodoh) · Sadar Bersama (saling mencerahkan)."], ["7–10 Aset & Puncak", "Milik Bersama · Perolehan Bersama · Berkah Bersama · Sukses Bersama."], ["8 Prinsip Ostrom", "Batas jelas · Aturan lokal · Musyawarah · Pantau adil · Sanksi bertingkat · Resolusi cepat."]],
+          "uts-prep": [["Kisi #1 (Bab 1)", "Ketimpangan Evolusi: teknologi cepat, mental & spiritual tertinggal."], ["Kisi #2 (Bab 2)", "Having (barang/titel) vs Being (10 karakter batin & perilaku)."], ["Kisi #3 (Bab 3)", "3 Pilar + Degradasi diri, Dehumanisasi, & Ekosida."], ["Kisi #4 (Mod 2)", "10 Kebersamaan · Low/High Road · Ekonomi Donat · Commons Ostrom · Kritik Meritokrasi."]],
+          "film-worksheet": [["1. Martabat", "Tokoh mana yang martabatnya paling diremehkan dan apa penyebabnya?"], ["2. Jalur Emosi", "Adegan mana menunjukkan amarah Low Road vs ketenangan High Road?"], ["3. Tembok Sosial", "Tembok ras/kelas/agama apa yang tampak & bagaimana cara meruntuhkannya?"]],
+          "walls-deconstruct": [["Tembok Suku/Ras", "Bias otomatis & rekrutmen 'orang dalam'. Solusi: kerja tim setara langsung geser bias otak."], ["Tembok Keyakinan", "Klaim eksklusif sempit. Solusi: Pluralisme Aktif lewat dialog & aksi sosial bersama."], ["Tembok Kelas", "Mitos meritokrasi lupa start awal tak sama (~80% faktor non-merit). Solusi: Ekonomi Inklusif."]],
+          "strategy-sim": [["Kasus Kampus", "Individu: sadari bias + Damai Tenang. Relasi: kelompok setara Jigsaw. Sistem: acak kelompok adil."], ["4 Pilar Cukup", "Pangan utuh · Sandang rapi tak ikut fast fashion · Papan bersih · Transportasi utamakan fungsi."]],
+          "circles-of-care": [["1. Keluarga", "Kasih tulus tanpa pamrih & rasa aman awal."], ["2. Komunitas", "Ramah pada tetangga & jujur melayani lewat profesi."], ["3. Bangsa", "Cinta tanah air inklusif tanpa membenci bangsa lain."], ["4. Umat Manusia", "Identitas global: dunia satu keluarga."], ["5. Semesta", "Hewan, tumbuhan, & ekosistem sebagai saudara satu bumi raya."]],
+          "debate-arena": [["Mosi 1: Kompetisi = Inovasi?", "Fakta: Internet & GPS lahir dari riset publik; kompetisi ekstrem memicu stres & curang. Sintesis: kalahkan keterbatasan diri sendiri."], ["Mosi 2: Hukum Rimba Wajar?", "Fakta: Martin Nowak buktikan evolusi butuh kooperasi; dinosaurus terkuat pun punah. Beradab = melampaui sifat buas."]],
+          "action-builder": [["Isu Kesepian Kampus", "Buat 'Ruang Teh & Cerita' tanpa HP (Third Place) + latihan mendengar aktif."], ["Isu Sampah Acara", "Aturan wajib tumbler panitia & salurkan makanan layak ke warga."], ["Isu UMKM Sekitar", "Mahasiswa IT/Desain bermitra setara bantu foto produk & QRIS bersama warga."]],
+          "biocentric-3": [["1. Melindungi", "Pindahkan serangga kecil di jalan, siram tanaman layu, kurangi plastik."], ["2. Mengasihi", "Peka bahwa hewan & pohon sekitar juga merindukan ruang aman untuk tumbuh."], ["3. Memuliakan", "Amati bunga, langit, atau burung 2 menit secara hening (sunya) tanpa merusak."]]
         };
         btns.forEach(btn => {
           btn.addEventListener("click", () => {
@@ -1460,7 +2467,7 @@
               <h4>Refleksi Pribadi</h4>
               <p style="margin:0 0 6px; font-size:0.88rem; color:var(--muted);">${esc(s.reflection)}</p>
               <textarea id="refBox" class="journal-box" placeholder="Tulis poin refleksi singkat Anda...">${esc(savedRef)}</textarea>
-              <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                 <span id="refStat" style="font-size:0.8rem; color:#10b981; font-weight:700;">${savedRef ? "✓ Tersimpan" : ""}</span>
                 <button class="btn" id="copyRefBtn">📋 Salin</button>
               </div>
@@ -1471,21 +2478,21 @@
         body = `
           <div>
             ${s.quiz.map((q, qi) => {
-              const key = `w${s.week}_q${qi}`;
-              const chosen = state.quizAnswers[key], ansd = chosen !== undefined, ok = chosen === q.ans;
-              return `
+          const key = `w${s.week}_q${qi}`;
+          const chosen = state.quizAnswers[key], ansd = chosen !== undefined, ok = chosen === q.ans;
+          return `
                 <div class="quiz-box">
                   <div style="font-weight:700; margin-bottom:4px;">${qi + 1}. ${esc(q.q)}</div>
                   ${q.opts.map((o, oi) => {
-                    let cls = ansd ? (oi === q.ans ? "correct" : oi === chosen ? "wrong" : "") : "";
-                    return `<button class="quiz-opt ${cls}" data-q="${qi}" data-o="${oi}"><strong>${String.fromCharCode(65+oi)}.</strong><span>${esc(o)}</span></button>`;
-                  }).join("")}
+            let cls = ansd ? (oi === q.ans ? "correct" : oi === chosen ? "wrong" : "") : "";
+            return `<button class="quiz-opt ${cls}" data-q="${qi}" data-o="${oi}"><strong>${String.fromCharCode(65 + oi)}.</strong><span>${esc(o)}</span></button>`;
+          }).join("")}
                   <div class="quiz-fb ${ansd ? (ok ? "show ok" : "show bad") : ""}">
-                    ${ansd ? (ok ? "✓ Tepat! " : `✗ Kunci: ${String.fromCharCode(65+q.ans)}. `) + esc(q.exp) : ""}
+                    ${ansd ? (ok ? "✓ Tepat! " : `✗ Kunci: ${String.fromCharCode(65 + q.ans)}. `) + esc(q.exp) : ""}
                   </div>
                 </div>
               `;
-            }).join("")}
+        }).join("")}
           </div>
         `;
       }
@@ -1556,7 +2563,7 @@
                 🎯 ${esc(s.bigIdea)}
               </div>
               <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px;">
-                ${s.keywords.map((k, ki) => `<span class="badge pres-item ${foc("hk_"+ki)}" data-hi="hk_${ki}" style="background:#fff; color:${th.color}; font-size:clamp(0.9rem,1.15vw,1.08rem); padding:7px 14px; border:1.5px solid transparent;"># ${esc(k[0])}</span>`).join("")}
+                ${s.keywords.map((k, ki) => `<span class="badge pres-item ${foc("hk_" + ki)}" data-hi="hk_${ki}" style="background:#fff; color:${th.color}; font-size:clamp(0.9rem,1.15vw,1.08rem); padding:7px 14px; border:1.5px solid transparent;"># ${esc(k[0])}</span>`).join("")}
               </div>
             </div>
             <div class="slide-svg-frame">${getIllustration(s.week)}</div>
@@ -1570,7 +2577,7 @@
           </div>
           <div class="slide-2cols">
             ${s.keywords.map((k, idx) => `
-              <div class="slide-big-card pres-item ${foc("kw_"+idx)}" data-hi="kw_${idx}" style="border-color:${th.color}40; background:${idx % 2 === 0 ? th.soft : "#ffffff"};">
+              <div class="slide-big-card pres-item ${foc("kw_" + idx)}" data-hi="kw_${idx}" style="border-color:${th.color}40; background:${idx % 2 === 0 ? th.soft : "#ffffff"};">
                 <strong style="color:${th.color};">${idx + 1}. ${esc(k[0])}</strong>
                 <p>${esc(k[1])}</p>
               </div>
@@ -1600,11 +2607,11 @@
           </div>
           <div class="slide-3cols">
             ${s.points.map((pt, pi) => `
-              <div class="slide-big-card pres-item ${foc("pt_"+pi)}" data-hi="pt_${pi}" style="background:${pt.bg}; border-color:rgba(15,23,42,0.08);">
+              <div class="slide-big-card pres-item ${foc("pt_" + pi)}" data-hi="pt_${pi}" style="background:${pt.bg}; border-color:rgba(15,23,42,0.08);">
                 <div style="font-size:clamp(1.9rem,2.6vw,2.4rem); margin-bottom:6px;">${pt.icon}</div>
                 <strong>${esc(pt.title)}</strong>
                 <ul class="slide-bullets" style="font-size:clamp(1.12rem,1.45vw,1.36rem); margin-top:8px;">
-                  ${pt.items.map((it, ii) => `<li class="pres-bullet ${foc("pt_"+pi+"_"+ii)}" data-hi="pt_${pi}_${ii}">${esc(it)}</li>`).join("")}
+                  ${pt.items.map((it, ii) => `<li class="pres-bullet ${foc("pt_" + pi + "_" + ii)}" data-hi="pt_${pi}_${ii}">${esc(it)}</li>`).join("")}
                 </ul>
               </div>
             `).join("")}
@@ -1618,7 +2625,7 @@
               <div class="slide-kicker" style="color:${th.color};">${esc(ex.kicker)} (Klik poin untuk sorotan)</div>
               <h2 class="slide-h2">${esc(ex.title)}</h2>
               <ul class="slide-bullets" style="margin-top:12px;">
-                ${ex.bullets.map((b, bi) => `<li class="pres-bullet ${foc("ex_"+bi)}" data-hi="ex_${bi}"><span>${b}</span></li>`).join("")}
+                ${ex.bullets.map((b, bi) => `<li class="pres-bullet ${foc("ex_" + bi)}" data-hi="ex_${bi}"><span>${b}</span></li>`).join("")}
               </ul>
             </div>
             <div class="slide-svg-frame" style="background:${th.soft}; border-color:${th.color}30;">
@@ -1636,7 +2643,7 @@
             <div class="slide-svg-frame" style="background:#f8fafc;">${getInfographicSvg(s.week)}</div>
             <div style="display:grid; gap:12px;">
               ${s.tokoh.map((tk, ti) => `
-                <div class="slide-big-card pres-item ${foc("tk_"+ti)}" data-hi="tk_${ti}" style="border-color:${th.color}40; background:${th.soft}; padding:14px 18px;">
+                <div class="slide-big-card pres-item ${foc("tk_" + ti)}" data-hi="tk_${ti}" style="border-color:${th.color}40; background:${th.soft}; padding:14px 18px;">
                   <strong style="color:${th.color}; margin:0;">🔬 ${esc(tk)}</strong>
                 </div>
               `).join("")}
@@ -1684,11 +2691,11 @@
           </div>
           <div style="max-width:1050px;">
             ${q.opts.map((o, oi) => {
-              let cls = ansd ? (oi === q.ans ? "correct" : oi === ch ? "wrong" : "") : "";
-              return `<button class="quiz-opt ${cls}" data-pq="${qi}" data-po="${oi}"><strong>${String.fromCharCode(65+oi)}.</strong><span>${esc(o)}</span></button>`;
-            }).join("")}
+          let cls = ansd ? (oi === q.ans ? "correct" : oi === ch ? "wrong" : "") : "";
+          return `<button class="quiz-opt ${cls}" data-pq="${qi}" data-po="${oi}"><strong>${String.fromCharCode(65 + oi)}.</strong><span>${esc(o)}</span></button>`;
+        }).join("")}
             <div class="quiz-fb ${ansd ? (ok ? "show ok" : "show bad") : ""}">
-              ${ansd ? (ok ? "✓ Jawaban Tepat! " : `✗ Kunci Jawaban: ${String.fromCharCode(65+q.ans)}. `) + esc(q.exp) : ""}
+              ${ansd ? (ok ? "✓ Jawaban Tepat! " : `✗ Kunci Jawaban: ${String.fromCharCode(65 + q.ans)}. `) + esc(q.exp) : ""}
             </div>
           </div>
         `;
@@ -1705,7 +2712,7 @@
             <div class="pres-progress-pills">
               ${slides.map((_, idx) => `<button class="pres-step ${sl === idx ? "active" : ""}" data-ps="${idx}">${idx + 1}</button>`).join("")}
             </div>
-            <div style="display:flex; gap:8px;">
+            <div class="pres-hud-actions" style="display:flex; gap:8px;">
               ${anyHighlighted ? `<button class="hud-btn" id="clearHiBtn">↺ Hapus Sorotan</button>` : ""}
               <button class="hud-btn" id="presFsBtn">⛶ Layar Penuh</button>
               <button class="hud-btn" id="presExitBtn">✕ Tutup</button>
@@ -1718,7 +2725,7 @@
           </div>
           <div class="slide-footer">
             <span>KP2 · Minggu ${s.week}/16 · Klik poin untuk menyorot warna · Panah ← / → pindah slide</span>
-            <div style="display:flex; gap:10px; align-items:center;">
+            <div class="slide-footer-controls" style="display:flex; gap:10px; align-items:center;">
               <button class="hud-btn" id="slPrev">← Sebelumnya</button>
               <strong style="color:#fff; font-size:1rem;">Slide ${sl + 1} / ${total}</strong>
               <button class="hud-btn primary" id="slNext">${sl < total - 1 ? "Berikutnya →" : (s.week < 16 ? `Minggu ${s.week + 1} →` : "Selesai ✓")}</button>
@@ -1740,8 +2747,8 @@
         renderPresentation();
       }));
       document.getElementById("presFsBtn").addEventListener("click", () => {
-        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
-        else document.exitFullscreen?.().catch(()=>{});
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => { });
+        else document.exitFullscreen?.().catch(() => { });
       });
       document.getElementById("presWeekSel").addEventListener("change", (e) => {
         state.week = Number(e.target.value); state.slide = 0; state.view = "session"; save(); render();
@@ -1777,7 +2784,7 @@
       const c = FLASHCARDS[state.fcIndex];
       return `
         <section class="panel">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
             <div>
               <h2 style="margin:0;">🃏 Kartu Keyword KP2 (${state.fcIndex + 1}/${FLASHCARDS.length})</h2>
               <span style="font-size:0.86rem; color:var(--light);">Hafal konsep kunci dalam 1 kalimat singkat</span>
@@ -1787,9 +2794,9 @@
           <div class="flashcard" id="fcBox">
             <div style="font-size:1.45rem; font-weight:800; color:#4f46e5; margin-bottom:10px;">${esc(c.term)}</div>
             ${state.fcFlipped
-              ? `<div style="font-size:1.08rem; max-width:54ch;">${esc(c.def)}</div><div style="font-size:0.8rem; color:var(--light); margin-top:14px;">👆 Klik untuk tutup</div>`
-              : `<div style="font-size:0.88rem; color:var(--light);">👆 Klik kartu untuk melihat arti singkat</div>`
-            }
+          ? `<div style="font-size:1.08rem; max-width:54ch;">${esc(c.def)}</div><div style="font-size:0.8rem; color:var(--light); margin-top:14px;">👆 Klik untuk tutup</div>`
+          : `<div style="font-size:0.88rem; color:var(--light);">👆 Klik kartu untuk melihat arti singkat</div>`
+        }
           </div>
           <div class="footer-nav">
             <button class="btn" id="fcPrev">← Sebelumnya</button>
@@ -1813,26 +2820,26 @@
           </div>
           ${SESSIONS.map(s => `
             <div style="margin-bottom:18px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
                 <strong style="color:${THEMES[s.mod].color};">Minggu ${s.week}: ${esc(s.title)}</strong>
                 <button class="nav-pill" data-jump="${s.week}">Buka Poin →</button>
               </div>
               ${s.quiz.map((q, qi) => {
-                const key = `w${s.week}_q${qi}`;
-                const ch = state.quizAnswers[key], ansd = ch !== undefined, ok = ch === q.ans;
-                return `
+        const key = `w${s.week}_q${qi}`;
+        const ch = state.quizAnswers[key], ansd = ch !== undefined, ok = ch === q.ans;
+        return `
                   <div class="quiz-box">
                     <div style="font-weight:700;">${esc(q.q)}</div>
                     ${q.opts.map((o, oi) => {
-                      let cls = ansd ? (oi === q.ans ? "correct" : oi === ch ? "wrong" : "") : "";
-                      return `<button class="quiz-opt ${cls}" data-aw="${s.week}" data-aq="${qi}" data-ao="${oi}"><strong>${String.fromCharCode(65+oi)}.</strong><span>${esc(o)}</span></button>`;
-                    }).join("")}
+          let cls = ansd ? (oi === q.ans ? "correct" : oi === ch ? "wrong" : "") : "";
+          return `<button class="quiz-opt ${cls}" data-aw="${s.week}" data-aq="${qi}" data-ao="${oi}"><strong>${String.fromCharCode(65 + oi)}.</strong><span>${esc(o)}</span></button>`;
+        }).join("")}
                     <div class="quiz-fb ${ansd ? (ok ? "show ok" : "show bad") : ""}">
-                      ${ansd ? (ok ? "✓ Tepat! " : `✗ Kunci: ${String.fromCharCode(65+q.ans)}. `) + esc(q.exp) : ""}
+                      ${ansd ? (ok ? "✓ Tepat! " : `✗ Kunci: ${String.fromCharCode(65 + q.ans)}. `) + esc(q.exp) : ""}
                     </div>
                   </div>
                 `;
-              }).join("")}
+      }).join("")}
             </div>
           `).join("")}
         </section>
@@ -1844,15 +2851,15 @@
       const main = document.getElementById("mainArea");
       if (state.view === "home") {
         main.innerHTML = renderHome();
-        document.getElementById("goPresHome").addEventListener("click", () => { state.presOpen=true; state.slide=0; renderPresentation(); });
-        document.getElementById("goM1").addEventListener("click", () => { state.view="session"; state.week=1; state.tab="poin"; save(); render(); });
-        document.getElementById("goQz").addEventListener("click", () => { state.view="allquiz"; save(); render(); });
+        document.getElementById("goPresHome").addEventListener("click", () => { state.presOpen = true; state.slide = 0; renderPresentation(); });
+        document.getElementById("goM1").addEventListener("click", () => { state.view = "session"; state.week = 1; state.tab = "poin"; save(); render(); });
+        document.getElementById("goQz").addEventListener("click", () => { state.view = "allquiz"; save(); render(); });
         main.querySelectorAll("[data-pres-week]").forEach(btn => btn.addEventListener("click", (e) => {
           e.stopPropagation();
-          state.view="session"; state.week=Number(btn.dataset.presWeek); state.presOpen=true; state.slide=0; save(); render();
+          state.view = "session"; state.week = Number(btn.dataset.presWeek); state.presOpen = true; state.slide = 0; save(); render();
         }));
         main.querySelectorAll("[data-open]").forEach(c => c.addEventListener("click", () => {
-          state.view="session"; state.week=Number(c.dataset.open); state.tab="poin"; state.activeKw=0; save(); render(); window.scrollTo({top:0,behavior:"smooth"});
+          state.view = "session"; state.week = Number(c.dataset.open); state.tab = "poin"; state.activeKw = 0; save(); render(); window.scrollTo({ top: 0, behavior: "smooth" });
         }));
       } else if (state.view === "session") {
         const s = SESSIONS.find(x => x.week === state.week) || SESSIONS[0];
@@ -1862,7 +2869,7 @@
         main.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { state.tab = b.dataset.tab; save(); render(); }));
         document.getElementById("openDeckBtn").addEventListener("click", () => { state.presOpen = true; state.slide = 0; renderPresentation(); });
         document.getElementById("doneBtn").addEventListener("click", () => {
-          state.completed = state.completed.includes(s.week) ? state.completed.filter(w=>w!==s.week) : [...state.completed, s.week];
+          state.completed = state.completed.includes(s.week) ? state.completed.filter(w => w !== s.week) : [...state.completed, s.week];
           save(); render();
         });
         if (state.tab === "poin") {
@@ -1877,7 +2884,7 @@
           bindLab(s, main);
           const rBox = document.getElementById("refBox"), rStat = document.getElementById("refStat");
           rBox.addEventListener("input", () => { state.reflections[s.week] = rBox.value; save(); rStat.textContent = rBox.value.trim() ? "✓ Tersimpan" : ""; });
-          document.getElementById("copyRefBtn").addEventListener("click", () => { navigator.clipboard?.writeText(rBox.value || "").catch(()=>{}); rStat.textContent = "📋 Disalin!"; });
+          document.getElementById("copyRefBtn").addEventListener("click", () => { navigator.clipboard?.writeText(rBox.value || "").catch(() => { }); rStat.textContent = "📋 Disalin!"; });
         } else {
           main.querySelectorAll(".quiz-opt").forEach(b => b.addEventListener("click", () => {
             state.quizAnswers[`w${s.week}_q${b.dataset.q}`] = Number(b.dataset.o); save(); render();
@@ -1885,38 +2892,47 @@
         }
         const prev = document.getElementById("prevBtn"), next = document.getElementById("nextBtn");
         const hBack = document.getElementById("homeBackBtn"), allQ = document.getElementById("allQBtn");
-        if (prev) prev.addEventListener("click", () => { state.week--; state.tab="poin"; state.activeKw=0; save(); render(); window.scrollTo({top:0,behavior:"smooth"}); });
-        if (next) next.addEventListener("click", () => { state.week++; state.tab="poin"; state.activeKw=0; save(); render(); window.scrollTo({top:0,behavior:"smooth"}); });
-        if (hBack) hBack.addEventListener("click", () => { state.view="home"; save(); render(); window.scrollTo({top:0,behavior:"smooth"}); });
-        if (allQ) allQ.addEventListener("click", () => { state.view="allquiz"; save(); render(); window.scrollTo({top:0,behavior:"smooth"}); });
+        if (prev) prev.addEventListener("click", () => { state.week--; state.tab = "poin"; state.activeKw = 0; save(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+        if (next) next.addEventListener("click", () => { state.week++; state.tab = "poin"; state.activeKw = 0; save(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+        if (hBack) hBack.addEventListener("click", () => { state.view = "home"; save(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+        if (allQ) allQ.addEventListener("click", () => { state.view = "allquiz"; save(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
       } else if (state.view === "flashcards") {
         main.innerHTML = renderFlashcards();
         const flip = () => { state.fcFlipped = !state.fcFlipped; save(); render(); };
         document.getElementById("fcBox").addEventListener("click", flip);
         document.getElementById("fcFlip").addEventListener("click", flip);
-        document.getElementById("fcPrev").addEventListener("click", () => { state.fcIndex=(state.fcIndex-1+FLASHCARDS.length)%FLASHCARDS.length; state.fcFlipped=false; save(); render(); });
-        document.getElementById("fcNext").addEventListener("click", () => { state.fcIndex=(state.fcIndex+1)%FLASHCARDS.length; state.fcFlipped=false; save(); render(); });
-        document.getElementById("shufBtn").addEventListener("click", () => { state.fcIndex=Math.floor(Math.random()*FLASHCARDS.length); state.fcFlipped=false; save(); render(); });
+        document.getElementById("fcPrev").addEventListener("click", () => { state.fcIndex = (state.fcIndex - 1 + FLASHCARDS.length) % FLASHCARDS.length; state.fcFlipped = false; save(); render(); });
+        document.getElementById("fcNext").addEventListener("click", () => { state.fcIndex = (state.fcIndex + 1) % FLASHCARDS.length; state.fcFlipped = false; save(); render(); });
+        document.getElementById("shufBtn").addEventListener("click", () => { state.fcIndex = Math.floor(Math.random() * FLASHCARDS.length); state.fcFlipped = false; save(); render(); });
       } else if (state.view === "allquiz") {
         main.innerHTML = renderAllQuiz();
         main.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => {
-          state.view="session"; state.week=Number(b.dataset.jump); state.tab="poin"; save(); render(); window.scrollTo({top:0,behavior:"smooth"});
+          state.view = "session"; state.week = Number(b.dataset.jump); state.tab = "poin"; save(); render(); window.scrollTo({ top: 0, behavior: "smooth" });
         }));
         main.querySelectorAll("[data-aw]").forEach(b => b.addEventListener("click", () => {
           state.quizAnswers[`w${b.dataset.aw}_q${b.dataset.aq}`] = Number(b.dataset.ao); save(); render();
         }));
-        document.getElementById("clearQuiz").addEventListener("click", () => { state.quizAnswers={}; save(); render(); });
+        document.getElementById("clearQuiz").addEventListener("click", () => { state.quizAnswers = {}; save(); render(); });
       }
       renderPresentation();
     }
 
-    document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("sidebar").classList.toggle("open"));
-    document.getElementById("btnHome").addEventListener("click", () => { state.view="home"; save(); render(); window.scrollTo({top:0,behavior:"smooth"}); });
-    document.getElementById("btnFlashcards").addEventListener("click", () => { state.view="flashcards"; save(); render(); window.scrollTo({top:0,behavior:"smooth"}); });
-    document.getElementById("btnAllQuiz").addEventListener("click", () => { state.view="allquiz"; save(); render(); window.scrollTo({top:0,behavior:"smooth"}); });
-    document.getElementById("btnLaunchPres").addEventListener("click", () => { state.presOpen=true; state.slide=0; renderPresentation(); });
+    function setDrawer(open) {
+      const sb = document.getElementById("sidebar");
+      const bd = document.getElementById("sidebarBackdrop");
+      if (sb) sb.classList.toggle("open", open);
+      if (bd) bd.classList.toggle("open", open);
+    }
+
+    document.getElementById("menuToggle").addEventListener("click", () => setDrawer(!document.getElementById("sidebar").classList.contains("open")));
+    document.getElementById("drawerCloseBtn").addEventListener("click", () => setDrawer(false));
+    document.getElementById("sidebarBackdrop").addEventListener("click", () => setDrawer(false));
+    document.getElementById("btnHome").addEventListener("click", () => { setDrawer(false); state.view = "home"; save(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    document.getElementById("btnFlashcards").addEventListener("click", () => { setDrawer(false); state.view = "flashcards"; save(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    document.getElementById("btnAllQuiz").addEventListener("click", () => { setDrawer(false); state.view = "allquiz"; save(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    document.getElementById("btnLaunchPres").addEventListener("click", () => { setDrawer(false); state.presOpen = true; state.slide = 0; renderPresentation(); });
     document.getElementById("searchInput").addEventListener("input", e => { state.search = e.target.value; renderSidebar(); });
-    document.getElementById("resetBtn").addEventListener("click", e => { e.preventDefault(); state.completed=[]; state.quizAnswers={}; state.reflections={}; save(); render(); });
+    document.getElementById("resetBtn").addEventListener("click", e => { e.preventDefault(); state.completed = []; state.quizAnswers = {}; state.reflections = {}; save(); render(); });
 
     document.addEventListener("keydown", (e) => {
       if (!state.presOpen) return;
@@ -1941,5 +2957,5 @@
     render();
   </script>
 </body>
-</html>
 
+</html>
