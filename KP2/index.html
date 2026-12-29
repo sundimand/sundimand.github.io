@@ -1,1 +1,1942 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KP2 · Peradaban Baru — Portal Kuliah &amp; Slide Presentasi Kelas</title>
+  <style>
+    :root {
+      --bg: #f7f9ff;
+      --surface: #ffffff;
+      --border: #e5e7eb;
+      --text: #0f172a;
+      --muted: #475569;
+      --light: #64748b;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+      --radius: 20px;
+      --shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.09);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 6% 0%, rgba(99, 102, 241, 0.09), transparent 34%),
+        radial-gradient(circle at 96% 10%, rgba(16, 185, 129, 0.08), transparent 32%),
+        radial-gradient(circle at 50% 96%, rgba(244, 63, 94, 0.07), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 16px;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.85);
+      padding: 10px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .menu-btn {
+      display: none; background: #f3f4f6; border: 1px solid var(--border);
+      border-radius: 10px; padding: 7px 10px; font-weight: 800; cursor: pointer;
+    }
+    .logo-pill {
+      background: linear-gradient(135deg, #4f46e5, #ec4899, #f59e0b);
+      color: #fff; font-weight: 800; font-size: 0.84rem;
+      padding: 7px 12px; border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25); flex-shrink: 0;
+    }
+    .brand-name { font-weight: 800; font-size: 1rem; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 0.76rem; color: var(--light); display: block; }
+
+    .top-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .search-input {
+      width: 190px; padding: 7px 13px; border-radius: 999px;
+      border: 1px solid var(--border); background: #f9fafb; font-size: 0.85rem; outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(79,70,229,0.12); }
+
+    .nav-pill {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 7px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    }
+    .nav-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .nav-pill.active { background: var(--text); color: #fff; border-color: var(--text); }
+    .nav-pill.pres-cta {
+      background: linear-gradient(135deg, #4f46e5, #0ea5e9); color: #fff; border: none;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    /* Shell */
+    .shell {
+      max-width: 1380px; margin: 0 auto; padding: 20px;
+      display: grid; grid-template-columns: 285px 1fr; gap: 22px; align-items: start;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky; top: 74px; max-height: calc(100vh - 94px); overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 15px; box-shadow: var(--shadow);
+    }
+    .prog-card {
+      background: linear-gradient(135deg, #eef2ff, #ecfeff, #fdf2f8);
+      border-radius: 14px; padding: 12px 14px; margin-bottom: 14px;
+    }
+    .prog-head { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 800; margin-bottom: 6px; }
+    .prog-bar { height: 8px; background: rgba(255,255,255,0.85); border-radius: 999px; overflow: hidden; }
+    .prog-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #4f46e5, #06b6d4, #10b981);
+      border-radius: 999px; transition: width 0.35s ease;
+    }
+    .mod-label {
+      font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em;
+      color: var(--light); margin: 14px 6px 6px; display: flex; align-items: center; gap: 6px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    .week-btn {
+      width: 100%; border: 1px solid transparent; background: transparent; border-radius: 12px;
+      padding: 8px 10px; margin-bottom: 4px; display: flex; align-items: center; gap: 9px;
+      text-align: left; cursor: pointer; color: var(--text); font-size: 0.84rem;
+    }
+    .week-btn:hover { background: #f9fafb; border-color: var(--border); }
+    .week-btn.active { font-weight: 700; }
+    .w-num {
+      flex-shrink: 0; width: 28px; height: 28px; border-radius: 9px;
+      display: grid; place-items: center; font-size: 0.75rem; font-weight: 800; color: #fff;
+    }
+    .w-title { flex: 1; line-height: 1.3; }
+    .w-done { color: #10b981; font-weight: 900; }
+
+    /* Main */
+    .main { min-width: 0; }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px 26px; box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+
+    .hero-banner {
+      border: none; color: #fff;
+      background: linear-gradient(125deg, #4f46e5 0%, #0ea5e9 48%, #10b981 100%);
+      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr); gap: 20px; align-items: center;
+    }
+    .hero-banner h1 { margin: 8px 0; font-size: 1.85rem; line-height: 1.2; letter-spacing: -0.02em; }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+    .hero-chip {
+      background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3);
+      padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    }
+    .hero-illus {
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 18px; padding: 10px; display: flex; justify-content: center;
+    }
+    .hero-illus svg, .illus-box svg { width: 100%; max-width: 295px; height: auto; display: block; }
+
+    .roadmap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(244px, 1fr)); gap: 14px; }
+    .road-card {
+      border: 1px solid var(--border); border-radius: 16px; padding: 14px; background: #fff;
+      cursor: pointer; transition: transform 0.18s, box-shadow 0.18s; position: relative; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .road-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -10px rgba(15,23,42,0.14); }
+    .road-stripe { position: absolute; top: 0; left: 0; right: 0; height: 5px; }
+    .road-top { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 8px; }
+    .road-card h4 { margin: 0 0 8px; font-size: 0.96rem; line-height: 1.3; }
+    .road-mini-svg { border-radius: 10px; overflow: hidden; margin-bottom: 8px; }
+    .road-mini-svg svg { width: 100%; height: auto; display: block; }
+    .road-actions { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 8px; }
+    .mini-pres-btn {
+      border: 1px solid var(--border); background: #f8fafc; border-radius: 999px;
+      padding: 4px 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer; color: var(--text);
+    }
+    .mini-pres-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .session-hero {
+      border-radius: 18px; padding: 20px 22px;
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 18px; align-items: center; margin-bottom: 18px;
+    }
+    .session-title { margin: 8px 0 6px; font-size: 1.55rem; line-height: 1.22; letter-spacing: -0.02em; }
+    .big-idea {
+      font-size: 0.98rem; font-weight: 600; background: rgba(255,255,255,0.84);
+      padding: 10px 14px; border-radius: 12px; margin-top: 10px;
+    }
+    .illus-box {
+      background: rgba(255,255,255,0.92); border-radius: 16px; padding: 10px;
+      display: flex; justify-content: center; align-items: center; box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+    }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tab-btn {
+      border: 1px solid var(--border); background: #f9fafb; color: var(--muted);
+      padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    }
+    .tab-btn.active { color: #fff; border-color: transparent; }
+
+    .section-kicker {
+      font-size: 0.75rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--light); margin: 0 0 8px;
+    }
+    .kw-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .kw-btn {
+      border: 1.5px solid var(--border); background: #fff; padding: 6px 13px;
+      border-radius: 999px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+    }
+    .kw-btn.active { color: #fff; border-color: transparent; }
+    .kw-def-box {
+      background: #f9fafb; border-left: 4px solid var(--accent);
+      padding: 10px 14px; border-radius: 0 12px 12px 0; font-size: 0.94rem; margin-bottom: 18px;
+    }
+
+    .point-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .point-card { border: 1px solid var(--border); border-radius: 16px; padding: 15px 16px; background: #fff; }
+    .point-icon {
+      width: 38px; height: 38px; border-radius: 10px; display: grid;
+      place-items: center; font-size: 1.2rem; margin-bottom: 8px;
+    }
+    .point-card h4 { margin: 0 0 6px; font-size: 0.98rem; }
+    .point-card ul { margin: 0; padding-left: 17px; color: var(--muted); font-size: 0.9rem; }
+    .point-card li { margin-bottom: 4px; }
+
+    .visual-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin-top: 10px; }
+    .visual-card { border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; background: #fff; min-width: 0; overflow-wrap: break-word; }
+    .visual-card svg { width: 100%; height: auto; border-radius: 12px; margin-bottom: 8px; display: block; }
+    .tokoh-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .tokoh-chip { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 5px 9px; font-size: 0.82rem; }
+
+    .lab-card {
+      border: 2px dashed #a5b4fc; background: linear-gradient(135deg, #f8faff, #f0fdfa);
+      border-radius: 18px; padding: 18px 20px; margin-bottom: 16px;
+    }
+    .lab-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .lab-pill {
+      border: 1px solid #cbd5e1; background: #fff; padding: 8px 14px;
+      border-radius: 999px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    }
+    .lab-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .lab-out { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; font-size: 0.96rem; }
+
+    .journal-box { width: 100%; min-height: 92px; padding: 11px 13px; border: 1px solid var(--border); border-radius: 12px; font-family: inherit; font-size: 0.92rem; margin: 8px 0; }
+
+    .quiz-box { border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; margin-bottom: 12px; background: #fff; }
+    .quiz-opt {
+      width: 100%; text-align: left; background: #f9fafb; border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px 14px; margin-top: 8px; cursor: pointer; font-size: 0.94rem; display: flex; gap: 9px;
+    }
+    .quiz-opt:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .quiz-opt.correct { background: #ecfdf5; border-color: #10b981; color: #065f46; font-weight: 700; }
+    .quiz-opt.wrong { background: #fff1f2; border-color: #f43f5e; color: #881337; }
+    .quiz-fb { margin-top: 9px; padding: 10px 13px; border-radius: 10px; font-size: 0.9rem; display: none; }
+    .quiz-fb.show { display: block; }
+    .quiz-fb.ok { background: #ecfdf5; color: #065f46; }
+    .quiz-fb.bad { background: #fff1f2; color: #881337; }
+
+    .flashcard {
+      background: linear-gradient(135deg, #ffffff, #eef2ff); border: 2px solid #c7d2fe;
+      border-radius: 22px; min-height: 220px; padding: 30px 24px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer;
+    }
+
+    .btn {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 0.86rem; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-dark { background: var(--text); color: #fff; border-color: var(--text); }
+    .btn-dark:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-done { background: #10b981; color: #fff; border-color: #10b981; }
+
+    table.mini-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    table.mini-table th, table.mini-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+    table.mini-table th { background: #f8fafc; }
+
+    .footer-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .badge { font-size: 0.76rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; display: inline-block; }
+
+    /* ================= PROJECTOR-SCALE PRESENTATION OVERLAY ================= */
+    .pres-overlay {
+      position: fixed; inset: 0; z-index: 100;
+      background: #0b1120;
+      display: flex; flex-direction: column;
+      color: var(--text);
+    }
+    .pres-hud {
+      background: rgba(15, 23, 42, 0.95); color: #fff;
+      padding: 10px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .pres-select {
+      background: rgba(255,255,255,0.14); color: #fff;
+      border: 1px solid rgba(255,255,255,0.25); border-radius: 999px;
+      padding: 7px 14px; font-size: 0.9rem; font-weight: 700; max-width: 340px;
+    }
+    .pres-select option { color: #0f172a; background: #fff; }
+
+    .pres-progress-pills {
+      display: flex; gap: 5px; align-items: center; flex-wrap: wrap; justify-content: center;
+    }
+    .pres-step {
+      border: none; background: rgba(255,255,255,0.18); color: #e2e8f0;
+      min-width: 30px; height: 28px; padding: 0 9px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 800; cursor: pointer;
+    }
+    .pres-step.active { background: #fff; color: #0f172a; transform: scale(1.06); }
+
+    .pres-stage {
+      flex: 1; display: flex; flex-direction: column; align-items: center;
+      padding: clamp(10px, 1.8vw, 24px);
+      overflow-y: auto;
+    }
+    /* Slide canvas scales cleanly without clipping top/bottom or horizontal overflow */
+    .slide-canvas {
+      margin: auto 0;
+      width: min(95vw, 1340px);
+      min-height: min(74vh, 660px);
+      height: auto;
+      background: #ffffff;
+      border-radius: 28px;
+      padding: clamp(22px, 3vw, 44px) clamp(24px, 3.8vw, 54px);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+      display: flex; flex-direction: column; justify-content: center; gap: clamp(12px, 1.8vh, 24px);
+      position: relative;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    /* BIG PROJECTOR TYPOGRAPHY — strictly scaled with vw + clamp */
+    .slide-kicker {
+      font-size: clamp(1rem, 1.3vw, 1.25rem);
+      font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .slide-h1 {
+      font-size: clamp(2.1rem, 3.8vw, 3.4rem);
+      line-height: 1.15; margin: 0 0 10px; letter-spacing: -0.025em;
+    }
+    .slide-h2 {
+      font-size: clamp(1.8rem, 3.0vw, 2.65rem);
+      line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.02em;
+    }
+    .slide-big-text {
+      font-size: clamp(1.24rem, 1.95vw, 1.72rem);
+      line-height: 1.44; color: #1e293b;
+    }
+    .slide-bullets {
+      margin: 0; padding-left: 0; list-style: none;
+      font-size: clamp(1.22rem, 1.8vw, 1.58rem);
+      line-height: 1.46; color: #1e293b;
+      display: grid; gap: 10px;
+    }
+
+    .slide-split {
+      display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(18px, 2.6vw, 36px); align-items: center;
+    }
+    .slide-split.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .slide-split > *, .slide-2cols > *, .slide-3cols > * { min-width: 0; }
+
+    .slide-svg-frame {
+      background: rgba(255,255,255,0.95);
+      border: 1px solid rgba(226,232,240,0.95);
+      border-radius: 24px; padding: clamp(12px, 1.6vw, 20px);
+      box-shadow: 0 14px 34px rgba(15,23,42,0.09);
+      display: flex; justify-content: center; align-items: center;
+    }
+    .slide-svg-frame svg { width: 100%; max-width: 540px; height: auto; display: block; }
+
+    .slide-big-card {
+      border-radius: 22px; padding: clamp(18px, 2.2vw, 28px);
+      background: #fff; border: 2px solid var(--border);
+      min-width: 0; overflow-wrap: break-word; word-wrap: break-word;
+    }
+    .slide-big-card strong {
+      display: block; font-size: clamp(1.28rem, 1.85vw, 1.68rem); margin-bottom: 8px;
+    }
+    .slide-big-card p, .slide-big-card span {
+      margin: 0; font-size: clamp(1.16rem, 1.58vw, 1.46rem); line-height: 1.45; color: var(--muted);
+    }
+
+    .slide-2cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 22px); }
+    .slide-3cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); }
+
+    /* Interactive Hover & Click Highlight Effects for Presentation Points */
+    .pres-item {
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .pres-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--slide-accent, #4f46e5) !important;
+      box-shadow: 0 14px 28px -8px rgba(79, 70, 229, 0.22);
+    }
+    .pres-item.is-focused {
+      border: 3px solid var(--slide-accent, #4f46e5) !important;
+      background: linear-gradient(135deg, #ffffff, var(--slide-soft, #eef2ff)) !important;
+      box-shadow: 0 16px 34px -8px rgba(79, 70, 229, 0.32);
+      transform: scale(1.015);
+    }
+    .pres-item.is-focused::after {
+      content: "✨ Fokus";
+      position: absolute; top: -12px; right: 14px;
+      background: var(--slide-accent, #4f46e5); color: #fff;
+      font-size: 0.74rem; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
+    }
+
+    .pres-bullet {
+      cursor: pointer;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1.5px solid transparent;
+      background: rgba(255,255,255,0.68);
+      display: flex; align-items: flex-start; gap: 10px;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .pres-bullet::before {
+      content: "▸";
+      color: var(--slide-accent, #4f46e5);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .pres-bullet:hover {
+      transform: translateX(7px);
+      background: #ffffff;
+      border-color: var(--slide-accent, #4f46e5);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+    .pres-bullet.is-focused {
+      background: var(--slide-accent, #4f46e5) !important;
+      color: #ffffff !important;
+      border-color: var(--slide-accent, #4f46e5);
+      box-shadow: 0 10px 22px rgba(79, 70, 229, 0.28);
+      transform: translateX(8px);
+      font-weight: 600;
+    }
+    .pres-bullet.is-focused::before {
+      content: "★";
+      color: #fde047;
+    }
+    .pres-bullet.is-focused strong, .pres-bullet.is-focused em {
+      color: #ffffff !important;
+    }
+
+    /* Large font overrides for Lab & Quiz inside Presentation Overlay */
+    .pres-overlay .lab-card { padding: clamp(20px, 2.5vw, 30px); margin: 0; }
+    .pres-overlay .lab-pill { font-size: clamp(1.02rem, 1.35vw, 1.25rem); padding: 11px 18px; }
+    .pres-overlay .lab-out { font-size: clamp(1.18rem, 1.65vw, 1.48rem); padding: 18px 22px; line-height: 1.48; }
+    .pres-overlay table.mini-table { font-size: clamp(1.08rem, 1.45vw, 1.35rem); }
+    .pres-overlay table.mini-table th, .pres-overlay table.mini-table td { padding: 14px 16px; }
+    .pres-overlay .quiz-opt { font-size: clamp(1.12rem, 1.55vw, 1.4rem); padding: 14px 18px; margin-top: 10px; }
+    .pres-overlay .quiz-fb { font-size: clamp(1.05rem, 1.4vw, 1.28rem); padding: 13px 16px; }
+
+    .slide-footer {
+      background: rgba(15, 23, 42, 0.96); color: #cbd5e1;
+      padding: 11px 24px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.9rem;
+    }
+    .hud-btn {
+      border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.1);
+      color: #fff; padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    }
+    .hud-btn:hover { background: rgba(255,255,255,0.24); }
+    .hud-btn.primary { background: #4f46e5; border-color: #6366f1; }
+
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: 1fr; padding: 14px; }
+      .menu-btn { display: inline-flex; }
+      .sidebar { display: none; position: fixed; top: 60px; left: 12px; right: 12px; z-index: 50; max-height: calc(100vh - 80px); }
+      .sidebar.open { display: block; }
+      .hero-banner, .session-hero, .visual-pair, .slide-split, .slide-split.even, .slide-2cols, .slide-3cols { grid-template-columns: 1fr; }
+      .slide-canvas { min-height: auto; padding: 22px 18px; }
+      .pres-progress-pills { display: none; }
+      .search-input { width: 130px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <button class="menu-btn" id="menuToggle">☰</button>
+      <div class="logo-pill">KP2 · U205</div>
+      <div>
+        <div class="brand-name">Kebudayaan &amp; Peradaban 2</div>
+        <span class="brand-sub">Portal Kuliah &amp; Slide Presentasi Kelas</span>
+      </div>
+    </div>
+    <div class="top-tools">
+      <input id="searchInput" class="search-input" type="search" placeholder="🔍 Cari keyword / sesi..." />
+      <button class="nav-pill" id="btnHome">🏠 Peta</button>
+      <button class="nav-pill" id="btnFlashcards">🃏 Keyword</button>
+      <button class="nav-pill" id="btnAllQuiz">⚡ Kuis</button>
+      <button class="nav-pill pres-cta" id="btnLaunchPres">📽️ Mode Presentasi</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="prog-card">
+        <div class="prog-head">
+          <span>Progres Belajar</span>
+          <span id="progCount">0 / 16</span>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+        <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--muted); margin-top:6px;">
+          <span id="quizScore">Kuis: 0 benar</span>
+          <a href="#" id="resetBtn" style="color:var(--accent); font-weight:700; text-decoration:none;">Reset</a>
+        </div>
+      </div>
+      <div id="navList"></div>
+    </aside>
+
+    <main class="main" id="mainArea"></main>
+  </div>
+
+  <div id="presRoot"></div>
+
+  <script>
+    const THEMES = {
+      m1: { name: "Modul 1 · Penghormatan Hidup", color: "#4f46e5", soft: "#eef2ff", grad: "linear-gradient(135deg,#eef2ff,#ffe4e6)" },
+      m2: { name: "Modul 2 · 10 Kebersamaan", color: "#059669", soft: "#ecfdf5", grad: "linear-gradient(135deg,#ecfdf5,#fef3c7)" },
+      ev: { name: "Evaluasi & Refleksi Film", color: "#7c3aed", soft: "#f5f3ff", grad: "linear-gradient(135deg,#f5f3ff,#fce7f3)" },
+      m3: { name: "Modul 3 · Pemuliaan Diri & Sosial", color: "#0891b2", soft: "#ecfeff", grad: "linear-gradient(135deg,#ecfeff,#ffe4e6)" },
+      m4: { name: "Modul 4 · Estetika Sesama", color: "#ea580c", soft: "#fff7ed", grad: "linear-gradient(135deg,#fff7ed,#ccfbf1)" },
+      m5: { name: "Modul 5 · Alam & UAS", color: "#16a34a", soft: "#f0fdf4", grad: "linear-gradient(135deg,#f0fdf4,#e0f2fe)" }
+    };
+
+    // 1. Ilustrasi Utama per Minggu (16 SVGs — kanvas luas 420x240, padding aman di dalam semua kotak)
+    function getIllustration(week) {
+      const svgs = {
+        1: `<svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="240" rx="18" fill="#eef2ff"/><rect x="40" y="132" width="340" height="58" rx="28" fill="#4f46e5"/><rect x="102" y="92" width="200" height="48" rx="20" fill="#6366f1"/><circle cx="114" cy="194" r="26" fill="#1e1b4b"/><circle cx="114" cy="194" r="12" fill="#e0e7ff"/><circle cx="306" cy="194" r="26" fill="#1e1b4b"/><circle cx="306" cy="194" r="12" fill="#e0e7ff"/><rect x="18" y="20" width="118" height="38" rx="19" fill="#f59e0b"/><text x="77" y="44" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">⚙️ Materi</text><rect x="150" y="20" width="118" height="38" rx="19" fill="#10b981"/><text x="209" y="44" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">🧭 Mental</text><rect x="282" y="20" width="120" height="38" rx="19" fill="#f43f5e"/><text x="342" y="44" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">🛑 Spiritual</text><path d="M77 58 L135 104 M209 58 L209 92 M342 58 L272 104" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 4"/></svg>`,
+        2: `<svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="240" rx="18" fill="#fff1f2"/><rect x="18" y="22" width="180" height="196" rx="18" fill="#fff" stroke="#fecdd3" stroke-width="3"/><text x="108" y="54" text-anchor="middle" font-size="15" font-weight="800" fill="#be123c">HAVING (Luar)</text><rect x="56" y="78" width="38" height="82" rx="8" fill="#fda4af"/><rect x="114" y="102" width="38" height="58" rx="8" fill="#fb7185"/><text x="108" y="192" text-anchor="middle" font-size="12.5" font-weight="700" fill="#881337">Gedung · PDB · Titel</text><rect x="222" y="22" width="180" height="196" rx="18" fill="#4f46e5"/><text x="312" y="54" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">BEING (Batin)</text><circle cx="312" cy="118" r="42" fill="#a5b4fc" opacity="0.35"/><circle cx="312" cy="118" r="26" fill="#fde047"/><text x="312" y="126" text-anchor="middle" font-size="26">🌱</text><text x="312" y="182" text-anchor="middle" font-size="12.5" font-weight="700" fill="#e0e7ff"><tspan x="312" dy="0">10 Karakter</tspan><tspan x="312" dy="15">1 Keluarga</tspan></text></svg>`,
+        3: `<svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="240" rx="18" fill="#eef2ff"/><rect x="20" y="20" width="380" height="36" rx="16" fill="#312e81"/><text x="210" y="43" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">ATAP: PERADABAN BARU</text><rect x="22" y="68" width="114" height="126" rx="16" fill="#ec4899"/><text x="79" y="114" text-anchor="middle" font-size="32">💛</text><text x="79" y="148" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff"><tspan x="79" dy="0">Hormat</tspan><tspan x="79" dy="18">Diri</tspan></text><rect x="153" y="68" width="114" height="126" rx="16" fill="#4f46e5"/><text x="210" y="114" text-anchor="middle" font-size="32">🤝</text><text x="210" y="148" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff"><tspan x="210" dy="0">Hormat</tspan><tspan x="210" dy="18">Sesama</tspan></text><rect x="284" y="68" width="114" height="126" rx="16" fill="#10b981"/><text x="341" y="114" text-anchor="middle" font-size="32">🌿</text><text x="341" y="148" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff"><tspan x="341" dy="0">Hormat</tspan><tspan x="341" dy="18">Alam</tspan></text><rect x="20" y="204" width="380" height="20" rx="10" fill="#6366f1"/></svg>`,
+        4: `<svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="240" rx="18" fill="#f5f3ff"/><circle cx="102" cy="108" r="64" fill="#f59e0b" opacity="0.9"/><circle cx="210" cy="108" r="64" fill="#06b6d4" opacity="0.86"/><circle cx="318" cy="108" r="64" fill="#6d28d9" opacity="0.88"/><text x="92" y="104" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff">MATERI</text><text x="92" y="124" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">(Cukup)</text><text x="210" y="104" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff">MENTAL</text><text x="210" y="124" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">(Kaya)</text><text x="328" y="104" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff">SPIRITUAL</text><text x="328" y="124" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">(Dalam)</text><rect x="70" y="188" width="280" height="32" rx="16" fill="#1e1b4b"/><text x="210" y="209" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">= HIDUP BERMARTABAT</text></svg>`,
+        5: `<svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="240" rx="18" fill="#ecfdf5"/><circle cx="210" cy="120" r="82" fill="#10b981"/><circle cx="210" cy="120" r="48" fill="#fef3c7"/><circle cx="210" cy="120" r="24" fill="#ecfdf5"/><text x="210" y="128" text-anchor="middle" font-size="24">🍩</text><text x="210" y="26" text-anchor="middle" font-size="14" font-weight="800" fill="#065f46">Batas Aman Ekologi Bumi</text><text x="210" y="224" text-anchor="middle" font-size="14" font-weight="800" fill="#b45309">Doughnut Economics · Adil &amp; Lestari</text></svg>`,
+        6: `<svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="240" rx="18" fill="#fefce8"/><path d="M126 174 C76 174 64 84 128 52 C180 26 274 32 304 78 C346 106 324 174 264 174 Z" fill="#fff" stroke="#cbd5e1" stroke-width="3.5"/><path d="M138 142 Q210 162 278 130" stroke="#ef4444" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M138 98 Q210 54 278 98" stroke="#0ea5e9" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="138" cy="98" r="9" fill="#0ea5e9"/><circle cx="278" cy="98" r="9" fill="#0ea5e9"/><circle cx="138" cy="142" r="9" fill="#ef4444"/><circle cx="278" cy="130" r="9" fill="#ef4444"/><text x="210" y="68" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">High Road (Sadar · Korteks)</text><text x="210" y="166" text-anchor="middle" font-size="13" font-weight="800" fill="#b91c1c">Low Road (Cepat · Amigdala)</text><text x="210" y="214" text-anchor="middle" font-size="13" font-weight="800" fill="#854d0e">50% Genetik · 10% Harta · 40% Aksi</text></svg>`,
+        7: `<svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="240" rx="18" fill="#ecfdf5"/><circle cx="210" cy="112" r="34" fill="#059669"/><text x="210" y="121" text-anchor="middle" font-size="28">🌍</text><line x1="210" y1="112" x2="88" y2="58" stroke="#34d399" stroke-width="4"/><line x1="210" y1="112" x2="332" y2="58" stroke="#34d399" stroke-width="4"/><line x1="210" y1="112" x2="88" y2="166" stroke="#34d399" stroke-width="4"/><line x1="210" y1="112" x2="332" y2="166" stroke="#34d399" stroke-width="4"/><rect x="28" y="36" width="120" height="42" rx="21" fill="#f59e0b"/><text x="88" y="62" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Milik</text><rect x="272" y="36" width="120" height="42" rx="21" fill="#0ea5e9"/><text x="332" y="62" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Perolehan</text><rect x="28" y="144" width="120" height="42" rx="21" fill="#ec4899"/><text x="88" y="170" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Berkah</text><rect x="272" y="144" width="120" height="42" rx="21" fill="#6366f1"/><text x="332" y="170" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Sukses</text><text x="210" y="218" text-anchor="middle" font-size="13.5" font-weight="800" fill="#065f46">10 Peradaban Kebersamaan + Commons</text></svg>`,
+        8: `<svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="240" rx="18" fill="#f5f3ff"/><rect x="26" y="34" width="154" height="132" rx="18" fill="#4f46e5"/><text x="103" y="84" text-anchor="middle" font-size="32">📘</text><text x="103" y="118" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">MODUL 1</text><text x="103" y="140" text-anchor="middle" font-size="12.5" fill="#e0e7ff">Mengapa &amp; 3 Pilar</text><rect x="240" y="34" width="154" height="132" rx="18" fill="#10b981"/><text x="317" y="84" text-anchor="middle" font-size="32">📗</text><text x="317" y="118" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">MODUL 2</text><text x="317" y="140" text-anchor="middle" font-size="12.5" fill="#d1fae5">10 Kebersamaan</text><circle cx="210" cy="100" r="30" fill="#ec4899"/><text x="210" y="106" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">UTS</text><rect x="70" y="186" width="280" height="32" rx="16" fill="#4c1d95"/><text x="210" y="207" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff">Bobot 20% · Target Nilai ≥ 81</text></svg>`,
+        9: `<svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="240" rx="18" fill="#fdf2f8"/><rect x="55" y="22" width="310" height="142" rx="18" fill="#1e1b4b"/><polygon points="190,66 190,122 242,94" fill="#f43f5e"/><circle cx="88" cy="48" r="7" fill="#fbbf24"/><circle cx="110" cy="48" r="7" fill="#34d399"/><circle cx="132" cy="48" r="7" fill="#60a5fa"/><rect x="24" y="182" width="114" height="36" rx="18" fill="#8b5cf6"/><text x="81" y="205" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">👁️ Martabat</text><rect x="153" y="182" width="114" height="36" rx="18" fill="#ec4899"/><text x="210" y="205" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">🎭 Konflik</text><rect x="282" y="182" width="114" height="36" rx="18" fill="#06b6d4"/><text x="339" y="205" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">🌉 Empati</text></svg>`,
+        10: `<svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="240" rx="18" fill="#ecfeff"/><rect x="26" y="38" width="110" height="122" rx="16" fill="#f43f5e"/><text x="81" y="106" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">Suku/Ras</text><rect x="155" y="38" width="110" height="122" rx="16" fill="#f59e0b"/><text x="210" y="106" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">Keyakinan</text><rect x="284" y="38" width="110" height="122" rx="16" fill="#0891b2"/><text x="339" y="106" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">Kelas</text><path d="M18 144 L402 58" stroke="#ffffff" stroke-width="8" stroke-dasharray="12 8"/><rect x="55" y="182" width="310" height="34" rx="17" fill="#0e7490"/><text x="210" y="204" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">🔨 Runtuhkan → Martabat Setara</text></svg>`,
+        11: `<svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="240" rx="18" fill="#f0fdfa"/><text x="210" y="32" text-anchor="middle" font-size="15" font-weight="800" fill="#115e59">🫁 Rawat Diri + 3 Tangga Anti-Bias</text><rect x="30" y="128" width="106" height="60" rx="14" fill="#06b6d4"/><text x="83" y="164" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff">1. Diri</text><rect x="157" y="92" width="106" height="96" rx="14" fill="#0d9488"/><text x="210" y="146" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff">2. Relasi</text><rect x="284" y="56" width="106" height="132" rx="14" fill="#4f46e5"/><text x="337" y="128" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff">3. Sistem</text><text x="210" y="218" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">Pangan · Sandang · Papan · Transportasi</text></svg>`,
+        12: `<svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="240" rx="18" fill="#ecfeff"/><circle cx="210" cy="108" r="92" fill="#10b981"/><circle cx="210" cy="108" r="73" fill="#0ea5e9"/><circle cx="210" cy="108" r="54" fill="#6366f1"/><circle cx="210" cy="108" r="36" fill="#ec4899"/><circle cx="210" cy="108" r="19" fill="#f59e0b"/><text x="210" y="114" text-anchor="middle" font-size="16">🏠</text><text x="210" y="224" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0e7490">Keluarga → Warga → Bangsa → Dunia → Semesta</text></svg>`,
+        13: `<svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="240" rx="18" fill="#fff7ed"/><line x1="210" y1="34" x2="210" y2="180" stroke="#9a3412" stroke-width="7" stroke-linecap="round"/><line x1="80" y1="96" x2="340" y2="58" stroke="#ea580c" stroke-width="7" stroke-linecap="round"/><rect x="30" y="106" width="120" height="52" rx="26" fill="#f43f5e"/><text x="90" y="129" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff">Zero-Sum</text><text x="90" y="147" text-anchor="middle" font-size="11.5" fill="#ffe4e6">Kalahkan</text><rect x="270" y="68" width="124" height="52" rx="26" fill="#10b981"/><text x="332" y="91" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff">Kooperasi</text><text x="332" y="109" text-anchor="middle" font-size="11.5" fill="#d1fae5">Tumbuh Bersama</text><text x="210" y="216" text-anchor="middle" font-size="14" font-weight="800" fill="#9a3412">⚖️ Debat: Kuat vs Beradaptasi</text></svg>`,
+        14: `<svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="240" rx="18" fill="#fff7ed"/><rect x="22" y="34" width="174" height="134" rx="18" fill="#fed7aa"/><text x="109" y="72" text-anchor="middle" font-size="15" font-weight="800" fill="#9a3412">AMAL (Charity)</text><text x="109" y="112" text-anchor="middle" font-size="28">⬇️🎁</text><text x="109" y="148" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c2d12">Atas → Bawah</text><rect x="224" y="34" width="174" height="134" rx="18" fill="#0d9488"/><text x="311" y="72" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">SOLIDARITAS</text><text x="311" y="112" text-anchor="middle" font-size="28">🤝🌱</text><text x="311" y="148" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ccfbf1">Setara · Bersama</text><text x="210" y="210" text-anchor="middle" font-size="14" font-weight="800" fill="#c2410c">Ekonomi Solidaritas + Aksi Nyata</text></svg>`,
+        15: `<svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="240" rx="18" fill="#f0fdf4"/><circle cx="114" cy="76" r="42" fill="#22c55e"/><circle cx="306" cy="84" r="34" fill="#16a34a"/><rect x="105" y="114" width="18" height="46" fill="#78350f"/><rect x="298" y="114" width="16" height="46" fill="#78350f"/><path d="M114 160 Q210 202 306 160" stroke="#f59e0b" stroke-width="5.5" fill="none" stroke-dasharray="7 5"/><rect x="166" y="22" width="88" height="34" rx="17" fill="#38bdf8"/><text x="210" y="44" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff">Langit</text><text x="210" y="218" text-anchor="middle" font-size="13.5" font-weight="800" fill="#166534">🌳 Wood Wide Web · 3 Modalitas Kasih</text></svg>`,
+        16: `<svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="240" rx="18" fill="#f0fdf4"/><circle cx="210" cy="80" r="48" fill="#16a34a"/><text x="210" y="92" text-anchor="middle" font-size="42">🏆</text><rect x="22" y="152" width="114" height="48" rx="14" fill="#0ea5e9"/><text x="79" y="181" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Aksi Nyata</text><rect x="153" y="152" width="114" height="48" rx="14" fill="#6366f1"/><text x="210" y="181" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Teori Modul</text><rect x="284" y="152" width="114" height="48" rx="14" fill="#f59e0b"/><text x="341" y="181" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Refleksi</text></svg>`
+      };
+      return svgs[week] || svgs[1];
+    }
+
+    // 2. Ilustrasi Analogi (16 SVGs — kanvas luas 420x190 dengan padding aman)
+    function getAnalogySvg(week) {
+      const a = {
+        1: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#fffbeb"/><path d="M24 146 L250 146 L300 174 L396 174" stroke="#d97706" stroke-width="5" fill="none"/><rect x="78" y="98" width="108" height="34" rx="14" fill="#ef4444"/><circle cx="102" cy="136" r="12" fill="#1f2937"/><circle cx="162" cy="136" r="12" fill="#1f2937"/><text x="220" y="56" font-size="16" font-weight="800" fill="#b45309">⚡ Mesin Ngebut</text><text x="220" y="84" font-size="14.5" font-weight="800" fill="#dc2626">❌ Rem &amp; Kemudi Macet</text></svg>`,
+        2: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#fffbeb"/><rect x="18" y="28" width="166" height="134" rx="16" fill="#fee2e2"/><text x="101" y="76" text-anchor="middle" font-size="30">💎📱</text><text x="101" y="114" text-anchor="middle" font-size="13.5" font-weight="800" fill="#991b1b"><tspan x="101" dy="0">Barang Penuh,</tspan><tspan x="101" dy="18">Hati Iri</tspan></text><text x="210" y="102" text-anchor="middle" font-size="20" font-weight="900" fill="#d97706">VS</text><rect x="236" y="28" width="166" height="134" rx="16" fill="#d1fae5"/><text x="319" y="76" text-anchor="middle" font-size="30">🤝✨</text><text x="319" y="114" text-anchor="middle" font-size="13.5" font-weight="800" fill="#065f46"><tspan x="319" dy="0">Santun &amp; Peduli</tspan><tspan x="319" dy="18">(Mode Being)</tspan></text></svg>`,
+        3: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#fffbeb"/><circle cx="110" cy="84" r="46" fill="#fecdd3"/><text x="110" y="94" text-anchor="middle" font-size="34">🦁</text><text x="110" y="158" text-anchor="middle" font-size="13" font-weight="800" fill="#9f1239">Rimba: Menang Sendiri</text><circle cx="310" cy="84" r="46" fill="#bbf7d0"/><text x="310" y="94" text-anchor="middle" font-size="30">🐦🐦</text><text x="310" y="158" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">Beradab: Bersama</text></svg>`,
+        4: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#fffbeb"/><path d="M74 36 L146 36 L136 126 L84 126 Z" fill="#fde047" stroke="#ca8a04" stroke-width="4"/><text x="110" y="158" text-anchor="middle" font-size="13.5" font-weight="800" fill="#92400e">Gelas Emas Kosong</text><path d="M274 36 L346 36 L336 126 L284 126 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="4"/><rect x="282" y="64" width="56" height="58" fill="#38bdf8" opacity="0.82"/><text x="310" y="158" text-anchor="middle" font-size="13.5" font-weight="800" fill="#075985">Cukup + Air Segar</text></svg>`,
+        5: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#fffbeb"/><circle cx="210" cy="86" r="44" fill="#fca5a5"/><text x="210" y="98" text-anchor="middle" font-size="34">🫀</text><circle cx="88" cy="86" r="30" fill="#93c5fd"/><text x="88" y="95" text-anchor="middle" font-size="24">🧠</text><circle cx="332" cy="86" r="30" fill="#86efac"/><text x="332" y="95" text-anchor="middle" font-size="24">👀</text><line x1="118" y1="86" x2="166" y2="86" stroke="#f59e0b" stroke-width="4"/><line x1="254" y1="86" x2="302" y2="86" stroke="#f59e0b" stroke-width="4"/><text x="210" y="164" text-anchor="middle" font-size="13.5" font-weight="800" fill="#92400e">Organ Sehat Karena Saling Menopang</text></svg>`,
+        6: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#fffbeb"/><rect x="26" y="36" width="154" height="108" rx="16" fill="#fee2e2"/><text x="103" y="84" text-anchor="middle" font-size="30">😡🔥</text><text x="103" y="122" text-anchor="middle" font-size="13.5" font-weight="800" fill="#991b1b">Emosi Menular</text><text x="210" y="98" text-anchor="middle" font-size="24">➡️</text><rect x="240" y="36" width="154" height="108" rx="16" fill="#ccfbf1"/><text x="317" y="84" text-anchor="middle" font-size="30">🌡️❄️</text><text x="317" y="122" text-anchor="middle" font-size="13.5" font-weight="800" fill="#115e59">Jadilah Termostat</text></svg>`,
+        7: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#fffbeb"/><rect x="172" y="18" width="76" height="72" rx="14" fill="#1e293b"/><text x="210" y="62" text-anchor="middle" font-size="30">📱</text><rect x="24" y="108" width="372" height="60" rx="14" fill="#3b82f6"/><text x="210" y="134" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Ditopang Fondasi Publik:</text><text x="210" y="154" text-anchor="middle" font-size="13" font-weight="700" fill="#dbeafe">Internet · GPS · Pajak · Sekolah</text></svg>`,
+        8: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#fffbeb"/><rect x="18" y="42" width="112" height="96" rx="16" fill="#6366f1"/><text x="74" y="84" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">Konsep</text><text x="74" y="106" text-anchor="middle" font-size="13" fill="#e0e7ff">Modul</text><text x="142" y="96" text-anchor="middle" font-size="20" font-weight="900">+</text><rect x="154" y="42" width="112" height="96" rx="16" fill="#10b981"/><text x="210" y="84" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">Tokoh</text><text x="210" y="106" text-anchor="middle" font-size="13" fill="#d1fae5">Riset</text><text x="278" y="96" text-anchor="middle" font-size="20" font-weight="900">+</text><rect x="290" y="42" width="112" height="96" rx="16" fill="#f59e0b"/><text x="346" y="84" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">Contoh</text><text x="346" y="106" text-anchor="middle" font-size="13" fill="#fef3c7">Nyata</text></svg>`,
+        9: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#fffbeb"/><rect x="22" y="36" width="156" height="108" rx="16" fill="#e2e8f0"/><text x="100" y="82" text-anchor="middle" font-size="26">📊</text><text x="100" y="116" text-anchor="middle" font-size="14" font-weight="800" fill="#334155">Tabel Dingin</text><text x="210" y="98" text-anchor="middle" font-size="20" font-weight="900">VS</text><rect x="242" y="36" width="156" height="108" rx="16" fill="#ec4899"/><text x="320" y="82" text-anchor="middle" font-size="26">🎞️💓</text><text x="320" y="116" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Empati Menyala</text></svg>`,
+        10: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#fffbeb"/><rect x="20" y="28" width="176" height="104" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2.5"/><text x="108" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">CV A (Identik)</text><text x="108" y="98" text-anchor="middle" font-size="14" font-weight="800" fill="#16a34a">📞 +50% Dipanggil</text><rect x="224" y="28" width="176" height="104" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2.5"/><text x="312" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">CV B (Identik)</text><text x="312" y="98" text-anchor="middle" font-size="14" font-weight="800" fill="#e11d48">Terkena Bias Nama</text><text x="210" y="164" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">Riset Bertrand &amp; Mullainathan</text></svg>`,
+        11: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#fffbeb"/><circle cx="118" cy="78" r="34" fill="#fef08a" stroke="#eab308" stroke-width="4"/><text x="118" y="88" text-anchor="middle" font-size="30">😷</text><path d="M118 112 L118 152" stroke="#ca8a04" stroke-width="5"/><text x="280" y="76" text-anchor="middle" font-size="15.5" font-weight="800" fill="#92400e">1. Pasang Masker Diri</text><text x="280" y="106" text-anchor="middle" font-size="15.5" font-weight="800" fill="#0f766e">2. Lalu Bantu Sesama</text></svg>`,
+        12: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#fffbeb"/><circle cx="66" cy="95" r="28" fill="#f59e0b"/><text x="66" y="104" text-anchor="middle" font-size="24">🔦</text><polygon points="92,80 385,26 385,164 92,110" fill="#fde047" opacity="0.58"/><text x="256" y="88" text-anchor="middle" font-size="14.5" font-weight="800" fill="#92400e">Arahkan Lampu Sorot Empati</text><text x="256" y="114" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b45309">ke yang Jauh &amp; Terpinggirkan</text></svg>`,
+        13: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#fffbeb"/><circle cx="72" cy="74" r="30" fill="#ef4444"/><text x="72" y="80" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Tim A</text><circle cx="348" cy="74" r="30" fill="#3b82f6"/><text x="348" y="80" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Tim B</text><rect x="116" y="54" width="188" height="40" rx="14" fill="#10b981"/><text x="210" y="79" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff">🔧 Perbaiki Pipa Air</text><text x="210" y="148" text-anchor="middle" font-size="13.5" font-weight="800" fill="#92400e">Tujuan Bersama Menghentikan Permusuhan</text></svg>`,
+        14: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#fffbeb"/><rect x="20" y="28" width="176" height="134" rx="16" fill="#fed7aa"/><text x="108" y="76" text-anchor="middle" font-size="30">🍱📸</text><text x="108" y="114" text-anchor="middle" font-size="13.5" font-weight="800" fill="#9a3412"><tspan x="108" dy="0">Bagi Nasi</tspan><tspan x="108" dy="18">= Amal</tspan></text><rect x="224" y="28" width="176" height="134" rx="16" fill="#99f6e4"/><text x="312" y="76" text-anchor="middle" font-size="30">💻🛍️</text><text x="312" y="114" text-anchor="middle" font-size="13.5" font-weight="800" fill="#115e59"><tspan x="312" dy="0">Latih UMKM</tspan><tspan x="312" dy="18">= Solidaritas</tspan></text></svg>`,
+        15: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#fffbeb"/><circle cx="132" cy="64" r="36" fill="#16a34a"/><circle cx="288" cy="76" r="24" fill="#4ade80"/><rect x="125" y="96" width="14" height="32" fill="#78350f"/><rect x="282" y="96" width="12" height="32" fill="#78350f"/><path d="M132 128 Q210 164 288 128" stroke="#f59e0b" stroke-width="5" fill="none"/><text x="210" y="172" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">Pohon Ibu Bagikan Gula Nutrisi ke Tunas</text></svg>`,
+        16: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#fffbeb"/><rect x="20" y="34" width="176" height="122" rx="16" fill="#fee2e2"/><text x="108" y="82" text-anchor="middle" font-size="14" font-weight="800" fill="#991b1b"><tspan x="108" dy="0">Foto Tanpa</tspan><tspan x="108" dy="18">Teori</tspan></text><text x="108" y="130" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">= Tubuh Tanpa Jiwa</text><rect x="224" y="34" width="176" height="122" rx="16" fill="#dcfce7"/><text x="312" y="82" text-anchor="middle" font-size="14" font-weight="800" fill="#166534"><tspan x="312" dy="0">Aksi + Teori</tspan><tspan x="312" dy="18">+ Refleksi</tspan></text><text x="312" y="130" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">= Nilai ≥ 81</text></svg>`
+      };
+      return a[week] || a[1];
+    }
+
+    // 3. Infografis Data / Diagram (16 SVGs — kanvas luas 420x190 dengan padding aman)
+    function getInfographicSvg(week) {
+      const g = {
+        1: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#f8fafc"/><text x="24" y="36" font-size="15" font-weight="800" fill="#1e293b">📊 Fakta Ketimpangan Abad 21</text><text x="24" y="76" font-size="13.5" font-weight="700" fill="#4f46e5">Materi/Teknologi</text><rect x="172" y="60" width="220" height="22" rx="11" fill="#4f46e5"/><text x="24" y="116" font-size="13.5" font-weight="700" fill="#10b981">Mental &amp; Relasi</text><rect x="172" y="100" width="104" height="22" rx="11" fill="#10b981"/><text x="24" y="156" font-size="13.5" font-weight="700" fill="#f43f5e">Spiritual/Makna</text><rect x="172" y="140" width="76" height="22" rx="11" fill="#f43f5e"/></svg>`,
+        2: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#f8fafc"/><text x="210" y="30" text-anchor="middle" font-size="15" font-weight="800" fill="#1e293b">🌸 10 Karakter Peradaban Sejati</text><rect x="18" y="46" width="122" height="52" rx="14" fill="#e0e7ff"/><text x="79" y="68" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3730a3"><tspan x="79" dy="0">Harmonis</tspan><tspan x="79" dy="16">Respek</tspan></text><rect x="149" y="46" width="122" height="52" rx="14" fill="#fce7f3"/><text x="210" y="68" text-anchor="middle" font-size="12.5" font-weight="800" fill="#9d174d"><tspan x="210" dy="0">Mulia</tspan><tspan x="210" dy="16">Sunya</tspan></text><rect x="280" y="46" width="122" height="52" rx="14" fill="#d1fae5"/><text x="341" y="68" text-anchor="middle" font-size="12.5" font-weight="800" fill="#065f46"><tspan x="341" dy="0">Bahagia</tspan><tspan x="341" dy="16">Antusias</tspan></text><rect x="44" y="110" width="158" height="54" rx="14" fill="#fef3c7"/><text x="123" y="133" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e"><tspan x="123" dy="0">Damai</tspan><tspan x="123" dy="16">Sederhana</tspan></text><rect x="218" y="110" width="158" height="54" rx="14" fill="#e0f2fe"/><text x="297" y="133" text-anchor="middle" font-size="12.5" font-weight="800" fill="#075985"><tspan x="297" dy="0">Etika</tspan><tspan x="297" dy="16">Kebersamaan</tspan></text></svg>`,
+        3: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#f8fafc"/><text x="210" y="32" text-anchor="middle" font-size="14.5" font-weight="800" fill="#991b1b">⚠️ 3 Dampak Hilang Hormat Hidup</text><rect x="18" y="50" width="120" height="114" rx="14" fill="#fee2e2"/><text x="78" y="88" text-anchor="middle" font-size="24">🥀</text><text x="78" y="116" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">Degradasi</text><text x="78" y="138" text-anchor="middle" font-size="11" fill="#7f1d1d">Burnout / Adiksi</text><rect x="150" y="50" width="120" height="114" rx="14" fill="#ffedd5"/><text x="210" y="88" text-anchor="middle" font-size="24">⛓️</text><text x="210" y="116" text-anchor="middle" font-size="12.5" font-weight="800" fill="#9a3412">Dehumanisasi</text><text x="210" y="138" text-anchor="middle" font-size="11" fill="#7c2d12">Bullying / Perang</text><rect x="282" y="50" width="120" height="114" rx="14" fill="#fef3c7"/><text x="342" y="88" text-anchor="middle" font-size="24">📉</text><text x="342" y="116" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e">Ekosida</text><text x="342" y="138" text-anchor="middle" font-size="11" fill="#78350f">-73% Satwa (WWF)</text></svg>`,
+        4: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#f8fafc"/><text x="210" y="32" text-anchor="middle" font-size="15" font-weight="800" fill="#4c1d95">⚖️ Keseimbangan Batin (Equanimity)</text><rect x="24" y="54" width="174" height="46" rx="14" fill="#ede9fe"/><text x="111" y="82" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5b21b6">Dipuji / Dihina</text><rect x="222" y="54" width="174" height="46" rx="14" fill="#10b981"/><text x="309" y="82" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff">→ Tetap Tenang</text><rect x="24" y="116" width="174" height="46" rx="14" fill="#e0f2fe"/><text x="111" y="144" text-anchor="middle" font-size="13.5" font-weight="800" fill="#075985">Sukses / Gagal</text><rect x="222" y="116" width="174" height="46" rx="14" fill="#4f46e5"/><text x="309" y="144" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff">→ Tetap Sukacita</text></svg>`,
+        5: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#f8fafc"/><text x="210" y="32" text-anchor="middle" font-size="15" font-weight="800" fill="#065f46">🧬 3 Pilar Kehidupan Manusia</text><rect x="24" y="52" width="112" height="110" rx="16" fill="#fef3c7"/><text x="80" y="96" text-anchor="middle" font-size="15" font-weight="800" fill="#92400e">Jasmani</text><text x="80" y="128" text-anchor="middle" font-size="12" fill="#78350f">Fisik &amp; Indra</text><rect x="154" y="52" width="112" height="110" rx="16" fill="#dbeafe"/><text x="210" y="96" text-anchor="middle" font-size="15" font-weight="800" fill="#1e40af">Jiwa</text><text x="210" y="128" text-anchor="middle" font-size="12" fill="#1e3a8a">Kendali Emosi</text><rect x="284" y="52" width="112" height="110" rx="16" fill="#d1fae5"/><text x="340" y="96" text-anchor="middle" font-size="15" font-weight="800" fill="#065f46">Rohani</text><text x="340" y="128" text-anchor="middle" font-size="12" fill="#064e3b">Akar Watak</text></svg>`,
+        6: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#f8fafc"/><text x="210" y="34" text-anchor="middle" font-size="15" font-weight="800" fill="#1e293b">📊 Komposisi Bahagia (Lyubomirsky)</text><rect x="24" y="64" width="180" height="48" fill="#94a3b8"/><text x="114" y="93" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">50% Genetik</text><rect x="204" y="64" width="44" height="48" fill="#f59e0b"/><text x="226" y="93" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">10%</text><rect x="248" y="64" width="148" height="48" fill="#10b981"/><text x="322" y="93" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff">40% Aksi Sadar</text><text x="210" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">↑ Harta cuma 10%! Relasi &amp; Memberi = 40%</text></svg>`,
+        7: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#f8fafc"/><text x="210" y="32" text-anchor="middle" font-size="15" font-weight="800" fill="#065f46">🔄 Putus Lingkaran Setan Ego</text><rect x="20" y="54" width="166" height="100" rx="16" fill="#fee2e2"/><text x="103" y="94" text-anchor="middle" font-size="13.5" font-weight="800" fill="#991b1b"><tspan x="103" dy="0">Ingin Punya →</tspan><tspan x="103" dy="20">Takut Hilang</tspan></text><text x="210" y="112" text-anchor="middle" font-size="22">➡️</text><rect x="234" y="54" width="166" height="100" rx="16" fill="#d1fae5"/><text x="317" y="94" text-anchor="middle" font-size="13.5" font-weight="800" fill="#065f46"><tspan x="317" dy="0">Commons &amp;</tspan><tspan x="317" dy="20">Berbagi Aman</tspan></text></svg>`,
+        8: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#f8fafc"/><text x="210" y="34" text-anchor="middle" font-size="15" font-weight="800" fill="#4c1d95">📈 Peta Bobot Nilai RPS KP2</text><rect x="24" y="64" width="212" height="48" fill="#6366f1"/><text x="130" y="93" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">60% Tugas &amp; Kuis</text><rect x="236" y="64" width="80" height="48" fill="#ec4899"/><text x="276" y="93" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">20% UTS</text><rect x="316" y="64" width="80" height="48" fill="#10b981"/><text x="356" y="93" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">20% UAS</text><text x="210" y="150" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4338ca">Grade Sangat Baik: Nilai ≥ 81</text></svg>`,
+        9: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#f8fafc"/><text x="210" y="32" text-anchor="middle" font-size="15" font-weight="800" fill="#831843">🔎 3 Lensa Wajib Nonton Film</text><circle cx="84" cy="108" r="46" fill="#ede9fe"/><text x="84" y="104" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5b21b6">Lensa 1</text><text x="84" y="124" text-anchor="middle" font-size="12" fill="#6d28d9">Martabat</text><circle cx="210" cy="108" r="46" fill="#fce7f3"/><text x="210" y="104" text-anchor="middle" font-size="13.5" font-weight="800" fill="#9d174d">Lensa 2</text><text x="210" y="124" text-anchor="middle" font-size="12" fill="#be185d">Kooperasi</text><circle cx="336" cy="108" r="46" fill="#cffafe"/><text x="336" y="104" text-anchor="middle" font-size="13.5" font-weight="800" fill="#155e75">Lensa 3</text><text x="336" y="124" text-anchor="middle" font-size="12" fill="#0e7490">Tembok</text></svg>`,
+        10: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#f8fafc"/><text x="210" y="34" text-anchor="middle" font-size="15" font-weight="800" fill="#0e7490">📊 Riset Mitos Meritokrasi (Miller)</text><rect x="24" y="64" width="74" height="48" fill="#06b6d4"/><text x="61" y="93" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">20%</text><rect x="98" y="64" width="298" height="48" fill="#f43f5e"/><text x="247" y="93" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff">~80% Faktor Awal &amp; Warisan</text><text x="210" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">Sekolah · Koneksi · Tempat Lahir</text></svg>`,
+        11: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#f8fafc"/><text x="210" y="32" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0f766e">📅 Kebiasaan Baru &amp; 4 Pilar Cukup</text><path d="M36 140 Q154 124 384 54" stroke="#0d9488" stroke-width="5.5" fill="none"/><circle cx="288" cy="80" r="10" fill="#f59e0b"/><text x="260" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">66 Hari Latihan</text><text x="210" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">Latihan Berulang &gt; Ceramah Sekali</text></svg>`,
+        12: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#f8fafc"/><text x="210" y="32" text-anchor="middle" font-size="15" font-weight="800" fill="#155e75">💙 Empati vs Simpati vs Kasihan</text><rect x="18" y="52" width="120" height="110" rx="14" fill="#d1fae5"/><text x="78" y="92" text-anchor="middle" font-size="14.5" font-weight="800" fill="#065f46">Empati</text><text x="78" y="118" text-anchor="middle" font-size="12" fill="#047857">Feeling With</text><text x="78" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">(Setara)</text><rect x="150" y="52" width="120" height="110" rx="14" fill="#e0f2fe"/><text x="210" y="92" text-anchor="middle" font-size="14.5" font-weight="800" fill="#075985">Simpati</text><text x="210" y="118" text-anchor="middle" font-size="12" fill="#0369a1">Feeling For</text><text x="210" y="138" text-anchor="middle" font-size="12" fill="#075985">(Berjarak)</text><rect x="282" y="52" width="120" height="110" rx="14" fill="#fee2e2"/><text x="342" y="92" text-anchor="middle" font-size="14.5" font-weight="800" fill="#991b1b">Kasihan</text><text x="342" y="118" text-anchor="middle" font-size="12" fill="#b91c1c">Pity</text><text x="342" y="138" text-anchor="middle" font-size="12" fill="#991b1b">(Superior)</text></svg>`,
+        13: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#f8fafc"/><text x="210" y="34" text-anchor="middle" font-size="15" font-weight="800" fill="#9a3412">⚔️ Efek Kompetisi Ekstrem</text><rect x="24" y="56" width="372" height="44" rx="14" fill="#fee2e2"/><text x="210" y="83" text-anchor="middle" font-size="13.5" font-weight="700" fill="#991b1b">Kecurangan Moral · Stres · Kesepian</text><rect x="24" y="116" width="372" height="44" rx="14" fill="#d1fae5"/><text x="210" y="143" text-anchor="middle" font-size="13.5" font-weight="800" fill="#065f46">Solusi: Growth Mindset &amp; Kalahkan Ego</text></svg>`,
+        14: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#f8fafc"/><text x="210" y="32" text-anchor="middle" font-size="15" font-weight="800" fill="#0f766e">🚀 5 Level Aksi Nyata Solidaritas</text><rect x="20" y="58" width="68" height="96" rx="12" fill="#fdba74"/><text x="54" y="112" text-anchor="middle" font-size="13" font-weight="800" fill="#7c2d12">Diri</text><rect x="98" y="58" width="68" height="96" rx="12" fill="#fb923c"/><text x="132" y="112" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Relasi</text><rect x="176" y="58" width="68" height="96" rx="12" fill="#14b8a6"/><text x="210" y="112" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Warga</text><rect x="254" y="58" width="68" height="96" rx="12" fill="#0d9488"/><text x="288" y="112" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Sistem</text><rect x="332" y="58" width="68" height="96" rx="12" fill="#0f766e"/><text x="366" y="112" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Budaya</text></svg>`,
+        15: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#f8fafc"/><text x="210" y="34" text-anchor="middle" font-size="14.5" font-weight="800" fill="#166534">🌍 6 dari 9 Batas Planet Terlewati!</text><rect x="24" y="64" width="240" height="46" rx="10" fill="#ef4444"/><text x="144" y="92" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff">6 Terlewati (Bahaya)</text><rect x="272" y="64" width="124" height="46" rx="10" fill="#22c55e"/><text x="334" y="92" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff">3 Aman</text><text x="210" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">Rockström (2023) → Mendesak Etika Biosentris</text></svg>`,
+        16: `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="190" rx="16" fill="#f8fafc"/><text x="210" y="34" text-anchor="middle" font-size="15" font-weight="800" fill="#166534">🪜 Alur 6 Bagian Laporan UAS</text><rect x="18" y="56" width="120" height="60" rx="12" fill="#dcfce7"/><text x="78" y="81" text-anchor="middle" font-size="13" font-weight="800" fill="#166534"><tspan x="78" dy="0">1–2.</tspan><tspan x="78" dy="17">Masalah</tspan></text><rect x="150" y="56" width="120" height="60" rx="12" fill="#dbeafe"/><text x="210" y="81" text-anchor="middle" font-size="13" font-weight="800" fill="#1e40af"><tspan x="210" dy="0">3–4.</tspan><tspan x="210" dy="17">Aksi &amp; Teori</tspan></text><rect x="282" y="56" width="120" height="60" rx="12" fill="#fef3c7"/><text x="342" y="81" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e"><tspan x="342" dy="0">5–6.</tspan><tspan x="342" dy="17">Refleksi</tspan></text><text x="210" y="156" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f766e">Ringkas · Terstruktur · Berdampak Nyata</text></svg>`
+      };
+      return g[week] || g[1];
+    }
+
+    // Helper SVG visual mini anti-terpotong dengan text wrapping otomatis
+    function wrapSvgLines(str, maxLen) {
+      const words = String(str || "").split(/\s+/);
+      const lines = [];
+      let cur = "";
+      words.forEach(w => {
+        if ((cur + " " + w).trim().length <= maxLen) cur = (cur + " " + w).trim();
+        else { if (cur) lines.push(cur); cur = w; }
+      });
+      if (cur) lines.push(cur);
+      return lines;
+    }
+
+    function makeSpotlightSvg(icon, label, sub, bg, fg) {
+      const titleLines = wrapSvgLines(label, 28);
+      const subLines = wrapSvgLines(sub, 36);
+      const tStart = 122;
+      const sStart = tStart + titleLines.length * 19 + 8;
+      const h = Math.max(210, sStart + subLines.length * 17 + 16);
+      return `<svg viewBox="0 0 360 ${h}" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="${h}" rx="18" fill="${bg}"/>
+        <circle cx="180" cy="56" r="38" fill="#ffffff" opacity="0.95"/>
+        <text x="180" y="69" text-anchor="middle" font-size="36">${icon}</text>
+        <text x="180" y="${tStart}" text-anchor="middle" font-size="14" font-weight="800" fill="${fg}">
+          ${titleLines.map((ln, idx) => `<tspan x="180" dy="${idx === 0 ? 0 : 19}">${esc(ln)}</tspan>`).join("")}
+        </text>
+        <text x="180" y="${sStart}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">
+          ${subLines.map((ln, idx) => `<tspan x="180" dy="${idx === 0 ? 0 : 17}">${esc(ln)}</tspan>`).join("")}
+        </text>
+      </svg>`;
+    }
+
+    const HERO_SVG = `<svg viewBox="0 0 280 165" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="140" cy="82" r="64" fill="rgba(255,255,255,0.18)"/>
+      <circle cx="140" cy="82" r="44" fill="rgba(255,255,255,0.28)"/>
+      <text x="140" y="88" text-anchor="middle" font-size="34">🌏</text>
+      <circle cx="52" cy="40" r="18" fill="#fbbf24"/><text x="52" y="45" text-anchor="middle" font-size="16">💡</text>
+      <circle cx="228" cy="40" r="18" fill="#f43f5e"/><text x="228" y="45" text-anchor="middle" font-size="16">❤️</text>
+      <circle cx="52" cy="126" r="18" fill="#34d399"/><text x="52" y="131" text-anchor="middle" font-size="16">🌿</text>
+      <circle cx="228" cy="126" r="18" fill="#38bdf8"/><text x="228" y="131" text-anchor="middle" font-size="16">🤝</text>
+    </svg>`;
+
+    const FLASHCARDS = [
+      { term: "Ketimpangan Evolusi", def: "Teknologi/materi melesat cepat, sedangkan mental (emosi & empati) dan spiritual (makna) tertinggal jauh." },
+      { term: "Mode Having vs Being", def: "Having = nilai dari harta/titel. Being = nilai dari karakter & perilaku kita." },
+      { term: "Keindahan Sunya", def: "Batin jernih, bebas ego dan prasangka; bukan masa bodoh, melainkan tulus tanpa pamrih." },
+      { term: "3 Pilar Peradaban Baru", def: "1) Hormat diri sendiri · 2) Hormat semua manusia · 3) Hormat semua makhluk." },
+      { term: "Rumus Hidup Bermartabat", def: "Materi Cukup + Mental Kaya (ilmu & relasi) + Spiritual Dalam (makna)." },
+      { term: "Low Road vs High Road", def: "Jalur Bawah = cepat/impulsif (amigdala). Jalur Atas = tenang/sadar (korteks prefrontal)." },
+      { term: "Jaya vs Kaya Bersama", def: "Jaya = bagi hasil adil. Kaya = kaya martabat, batin tenang, & relasi hangat." },
+      { term: "Prinsip Commons (Ostrom)", def: "Sumber daya bersama bisa lestari dikelola warga lewat aturan bersama & saling percaya." },
+      { term: "Mitos Meritokrasi", def: "Sukses bukan 100% usaha sendiri; ~80% dipengaruhi faktor awal (sekolah, koneksi, warisan)." },
+      { term: "Circles of Care", def: "5 Lingkaran: Keluarga → Komunitas → Bangsa → Umat Manusia → Semua Makhluk & Alam." },
+      { term: "Empati vs Kasihan (Pity)", def: "Empati = duduk setara (feeling with). Kasihan = merasa lebih tinggi dari korban." },
+      { term: "3 Modalitas Kasih Alam", def: "1) Melindungi (etis) · 2) Mengasihi (empati) · 3) Memuliakan (mengakui alam sebagai subjek)." }
+    ];
+
+    const SESSIONS = [
+      {
+        week: 1, mod: "m1", ref: "Modul 1 · Bab 01", cpmk: "Sub-CPMK 1", weight: "4%", evalType: "Soal PG Bab 01",
+        title: "Dunia Makin Maju, Mengapa Batin Rapuh?",
+        bigIdea: "Krisis modern muncul bukan karena teknologinya salah, melainkan karena kemajuan materi tidak diimbangi kematangan mental & spiritual.",
+        keywords: [
+          ["Ketimpangan Evolusi", "Materi maju sangat pesat, sementara kontrol emosi (mental) dan makna hidup (spiritual) tertinggal."],
+          ["3 Paradoks Modern", "1) Kaya fasilitas tapi sepi makna · 2) Pintar tapi tetap konflik · 3) Sayang peliharaan tapi rusak alam."],
+          ["Existential Vacuum", "Rasa hampa batin ketika hidup hanya mengejar uang/status tanpa tujuan bermakna (Viktor Frankl)."],
+          ["5 Moda Belajar", "Alur kuliah KP2: Baca → Rasakan → Refleksikan → Praktikkan → Bagikan."]
+        ],
+        points: [
+          { icon: "🚀", bg: "#eef2ff", title: "Puncak Kejayaan Materi", items: ["HP lebih kuat dari komputer Apollo 11.", "Usia harapan hidup naik (46 → 72 thn).", "PDB dunia menembus >$100 Triliun."] },
+          { icon: "🌧️", bg: "#fff1f2", title: "Krisis Tersembunyi", items: ["280+ juta orang depresi (WHO).", "Teman curhat dekat menyusut.", "73% satwa liar susut & krisis iklim."] },
+          { icon: "⚙️", bg: "#fef3c7", title: "Rumus Evolusi Utuh", items: ["Evolusi = Materi + Mental + Spiritual.", "Mental = kendali emosi & empati.", "Spiritual = makna & cinta semesta."] }
+        ],
+        extraSlides: [
+          { kicker: "Tiga Paradoks Abad ke-21", title: "Mengapa Kemajuan Tak Selalu Membahagiakan?", icon: "🤔", sub: "1) Kaya fasilitas, sepi makna · 2) Cerdas IQ, masih konflik · 3) Sayang peliharaan, abai alam", bullets: ["<strong>Paradoks 1:</strong> Akses hiburan tak terbatas, tapi angka kesepian & kecemasan melonjak.", "<strong>Paradoks 2:</strong> Pendidikan tinggi belum otomatis menghapus ujaran kebencian.", "<strong>Paradoks 3:</strong> Gaya hidup konsumtif menyembunyikan penderitaan satwa & bumi."] }
+        ],
+        analogy: "Mobil bermesin super kencang (<strong>Materi</strong>) tanpa kemudi (<strong>Mental</strong>) dan rem (<strong>Spiritual</strong>) hanya akan berakhir tabrakan.",
+        tokoh: ["Richard Easterlin (Uang ≠ Bahagia selamanya)", "Viktor Frankl (Makna Hidup)", "Sherry Turkle (Alone Together)"],
+        lab: { type: "evolution-balance", title: "Simulasi Mesin–Kemudi–Rem", desc: "Geser pengatur untuk melihat efek ketimpangan evolusi:" },
+        rps: ["Kontrak belajar: hadir penuh, jujur, + 1 aksi nyata/minggu", "Diskusi 3 Paradoks Reflektif", "Refleksi: apakah kemajuan membuatku lebih bahagia?"],
+        reflection: "Apakah smartphone & medsos membuat Anda lebih tenang, atau justru sering cemas membandingkan diri? Tulis 1 contoh minggu ini.",
+        quiz: [
+          { q: "Dalam analogi mobil, teknologi maju tanpa kendali moral & empati ibarat mobil yang...", opts: ["Kehabisan bahan bakar", "Mesinnya kuat tapi minim kemudi (mental) & rem (spiritual)", "Terlalu lambat karena aturan", "Hanya mengandalkan rem"], ans: 1, exp: "Mesin = materi, kemudi = mental, rem = spiritual. Ketiganya harus seimbang." },
+          { q: "Apa penyebab utama 'ketimpangan evolusi' menurut Modul 1 Bab 01?", opts: ["Pertumbuhan penduduk berlebih", "Evolusi materi melaju jauh di depan evolusi mental & spiritual", "Pendidikan seni terlalu dominan", "Teknologi melarang interaksi"], ans: 1, exp: "Teknologi melesat cepat, sedangkan kebijaksanaan batin dan empati tertinggal." }
+        ]
+      },
+      {
+        week: 2, mod: "m1", ref: "Modul 1 · Bab 02", cpmk: "Sub-CPMK 1", weight: "4%", evalType: "Soal PG Bab 02",
+        title: "Apa Sebenarnya 'Peradaban Sejati' Itu?",
+        bigIdea: "Peradaban bukan diukur dari apa yang kita miliki (gedung/uang), melainkan 10 karakter batin & perilaku menuju Dunia Satu Keluarga.",
+        keywords: [
+          ["Having vs Being", "Having = nilai diri dari barang & titel. Being = nilai diri dari kejujuran, kasih, & perilaku nyata."],
+          ["Keindahan Sunya", "Batin jernih tanpa ego & prasangka; aktif menolong tanpa pamrih (bukan apatis)."],
+          ["Kritik PDB", "PDB hanya hitung uang, gagal ukur stres warga, ketimpangan, atau rusaknya hutan."],
+          ["Dunia 1 Keluarga", "Puncak peradaban: memandang semua manusia saudara setara tanpa sekat."]
+        ],
+        points: [
+          { icon: "🏛️", bg: "#fff1f2", title: "Bukan Sekadar Materi", items: ["Gedung megah bisa runtuh bila rapuh moral.", "Pendekatan Kapabilitas (Sen): ukur peluang hidup sehat & bermartabat."] },
+          { icon: "✨", bg: "#eef2ff", title: "10 Karakter Peradaban", items: ["Harmonis · Respek · Mulia · Sunya · Bahagia.", "Antusias · Damai · Sederhana · Etika · Kebersamaan."] },
+          { icon: "💎", bg: "#ecfdf5", title: "4 Kebenaran Kemuliaan", items: ["Raga bersih (tak melukai/mencuri).", "Hati jernih, tutur jujur, perilaku selaras."] }
+        ],
+        extraSlides: [
+          { kicker: "Visi Tertinggi Peradaban", title: "4 Pilar Dunia Satu Keluarga", icon: "👨‍👩‍👧‍👦", sub: "Persaudaraan Universal · Tanpa Diskriminasi · Bahagia Kolektif · Lindungi Semua Hidup", bullets: ["<strong>Persaudaraan Universal:</strong> Semua manusia berasal dari satu sumber asal yang sama.", "<strong>Melampaui Ego Kelompok:</strong> Tidak membeda-bedakan berdasarkan suku, ras, atau status.", "<strong>Melindungi Semua Kehidupan:</strong> Menjaga manusia, hewan, & tumbuhan secara selaras."] },
+          { kicker: "Fokus Karakter Batin", title: "Apa Arti 'Keindahan Sunya'?", icon: "🕊️", sub: "Kosong dari keserakahan & kebencian, penuh ketulusan", bullets: ["<strong>Salah kaprah:</strong> Dikira acuh tak acuh atau menjauhi dunia.", "<strong>Arti sejati:</strong> Mengosongkan ego agar mampu melihat dan menolong orang lain tanpa pamrih."] }
+        ],
+        analogy: "Kamar kos penuh barang mahal (<strong>Having</strong>) tak membuat kita beradab jika kita kasar bicara dan buang sampah sembarangan (<strong>Being</strong>).",
+        tokoh: ["Erich Fromm (Having vs Being)", "Studi Harvard 75 Thn (Relasi = Bahagia)", "Amartya Sen (Kapabilitas)"],
+        lab: { type: "ten-traits", title: "Klik 10 Karakteristik Peradaban Sejati", desc: "Pilih karakter untuk melihat contoh nyatanya di kampus:" },
+        rps: ["Diskusi kelompok 10 karakteristik peradaban sejati", "Refleksi kesenjangan nilai vs perilaku", "Soal Pemahaman Bab 02"],
+        reflection: "Nilai baik apa yang sudah Anda yakini, tapi masih sering kalah oleh kebiasaan di kampus atau media sosial?",
+        quiz: [
+          { q: "Apa makna 'Keindahan Sunya' dalam 10 karakteristik peradaban sejati?", opts: ["Menarik diri & masa bodoh", "Batin jernih bebas ego & prasangka sehingga berbuat baik tanpa pamrih", "Mengejar kesenangan sesaat", "Menolak teknologi digital"], ans: 1, exp: "Sunya adalah kejernihan batin tanpa keserakahan/ego agar bertindak tulus." },
+          { q: "Mengapa PDB dikritik sebagai ukuran tunggal kemajuan bangsa?", opts: ["Hanya berlaku di negara kecil", "Gagal mengukur kesehatan mental, keadilan distribusi, & kelestarian alam", "Menurunkan harapan hidup", "Melarang inovasi"], ans: 1, exp: "PDB hanya mencatat transaksi ekonomi, mengabaikan kebahagiaan dan ekologi." }
+        ]
+      },
+      {
+        week: 3, mod: "m1", ref: "Modul 1 · Bab 03 (Bag. 1)", cpmk: "Sub-CPMK 1", weight: "4%", evalType: "Diskusi Analisis Kasus",
+        title: "Tiga Pilar Peradaban Baru & Bahaya Hilang Hormat Hidup",
+        bigIdea: "Peradaban Baru aktif melindungi, mengasihi, dan memuliakan 3 sasaran sekaligus: diri sendiri, semua manusia, dan semua makhluk hidup.",
+        keywords: [
+          ["3 Pilar Baru", "1) Hormat diri sendiri · 2) Hormat semua manusia · 3) Hormat semua makhluk."],
+          ["Degradasi Diri", "Hilang hormat diri → burnout parah, putus asa, adiksi, bunuh diri."],
+          ["Dehumanisasi", "Merendahkan sesama → bullying, perbudakan modern, perdagangan manusia, perang."],
+          ["Ekosida", "Speciesism & merusak alam → satwa liar anjlok 73% dalam 50 tahun."]
+        ],
+        points: [
+          { icon: "💛", bg: "#fdf2f8", title: "Pilar 1: Hormat Diri", items: ["Hidup sakral meski sedang gagal/sedih.", "Rawat fisik & mental; jauhi merusak diri."] },
+          { icon: "🤝", bg: "#eef2ff", title: "Pilar 2: Hormat Sesama", items: ["7 Miliar Manusia = 1 Martabat Setara.", "Hormati petugas kebersihan setara pimpinan."] },
+          { icon: "🐾", bg: "#ecfdf5", title: "Pilar 3: Hormat Makhluk", items: ["Ubah cara pandang antroposentris → biosentris.", "Pola hidup minim kekerasan (non-violence)."] }
+        ],
+        extraSlides: [
+          { kicker: "Peringatan Krisis", title: "Apa Terjadi Bila Hormat Hidup Hilang?", icon: "🚨", sub: "Degradasi Diri · Dehumanisasi Sosial · Ekosida Biosfer", bullets: ["<strong>Degradasi:</strong> Krisis makna berujung adiksi, self-harm, hingga bunuh diri (>700 ribu/thn).", "<strong>Dehumanisasi:</strong> Menganggap sesama objek → eksploitasi buruh, bullying, perang.", "<strong>Ekosida:</strong> Populasi satwa liar dunia merosot 73% dalam lima dekade terakhir."] }
+        ],
+        analogy: "Bukan yang paling buas bertahan (<strong>hukum rimba</strong>), melainkan yang mampu mengalahkan egonya dan hidup harmonis bersama (<strong>survival of the best</strong>).",
+        tokoh: ["Albert Schweitzer (Reverence for Life)", "Fritjof Capra (Web of Life)", "WWF 2024 (-73% Satwa)"],
+        lab: { type: "three-pillars", title: "Bedah Kasus 3 Pilar", desc: "Pilih pilar untuk melihat krisis nyata vs solusi mahasiswa:" },
+        rps: ["Kajian hakikat Peradaban Baru", "Analisis kasus degradasi diri, dehumanisasi, & ekosida", "Diskusi kelas terarah"],
+        reflection: "Dari 3 krisis hormat hidup (merusak diri/burnout, merendahkan teman, atau abai pada alam), mana yang paling sering terjadi di sekitar mahasiswa?",
+        quiz: [
+          { q: "Istilah kehancuran alam dan pembantaian massal hewan akibat manusia merasa penguasa tunggal bumi adalah...", opts: ["Resiliensi", "Ekosida", "Mindfulness", "Kooperasi"], ans: 1, exp: "Ekosida adalah kehancuran biosfer dan eksploitasi kejam terhadap makhluk non-manusia." },
+          { q: "Tiga Pilar Peradaban Baru mencakup penghormatan terhadap...", opts: ["Politik, hukum, ekonomi", "Diri sendiri, semua manusia, dan semua makhluk hidup", "Kampus, keluarga, kantor", "Teknologi, seni, olahraga"], ans: 1, exp: "Tiga pilar mencakup dimensi diri, sosial manusia, dan ekologis semua makhluk." }
+        ]
+      },
+      {
+        week: 4, mod: "m1", ref: "Modul 1 · Bab 03 (Bag. 2)", cpmk: "Sub-CPMK 1", weight: "4%", evalType: "Refleksi & Review Modul 1",
+        title: "Hidup Bermartabat: Materi Cukup, Mental Kaya, Spiritual Dalam",
+        bigIdea: "Hidup bermartabat bukan menimbun harta, melainkan cukup secara materi agar energi kita kaya di pikiran/relasi dan dalam di makna hidup.",
+        keywords: [
+          ["Rumus Bermartabat", "Materi Cukup (sederhana) + Mental Kaya (ilmu/seni/relasi) + Spiritual Dalam (makna)."],
+          ["Equanimity", "Tenang hadapi dualitas: dipuji tak sombong, dihina tak meledak, gagal tetap bangkit."],
+          ["5 Indra Beradab", "Mata melihat baik · Telinga mendengar empati · Mulut bicara menyejukkan."],
+          ["Review Modul 1", "Bab 1 (Krisis Evolusi) → Bab 2 (10 Karakteristik) → Bab 3 (3 Pilar & Bermartabat)."]
+        ],
+        points: [
+          { icon: "🥣", bg: "#fef3c7", title: "Materi Cukup", items: ["Penuhi kebutuhan dasar sederhana (sufisiensi).", "Hentikan perlombaan gengsi konsumtif."] },
+          { icon: "🎨", bg: "#ecfeff", title: "Mental Kaya", items: ["Kaya pengetahuan, seni, & budaya.", "Sahabat tulus & emosi stabil."] },
+          { icon: "🕊️", bg: "#f5f3ff", title: "Spiritual Dalam", items: ["Tujuan hidup melampaui ego.", "Tetap damai di tengah untung & rugi."] }
+        ],
+        extraSlides: [
+          { kicker: "Praksis Harian", title: "Melatih 5 Panca Indra Secara Beradab", icon: "👁️", sub: "Mata · Telinga · Hidung & Lidah · Mulut · Tindakan Raga", bullets: ["<strong>Mata &amp; Telinga:</strong> Melihat kebaikan &amp; mendengar penuh empati tanpa langsung menghakimi.", "<strong>Mulut:</strong> Mengucapkan kata yang menenangkan &amp; menguatkan.", "<strong>Review Modul 1:</strong> Akar krisis (Bab 1) → Karakteristik (Bab 2) → 3 Pilar &amp; Bermartabat (Bab 3)."] }
+        ],
+        analogy: "Materi itu <strong>gelasnya</strong>, mental & spiritual itu <strong>air segarnya</strong>. Percuma punya gelas emas jika air di dalamnya kosong atau keruh.",
+        tokoh: ["E.F. Schumacher (Small is Beautiful)", "Eckhart Tolle (Non-Reactivity)", "Carol Ryff (Well-Being)"],
+        lab: { type: "dignity-lens", title: "Simulasi Respons Dualitas Hidup", desc: "Bandingkan reaksi Ego vs Batin Bermartabat pada kejadian kampus:" },
+        rps: ["Berbagi hasil refleksi pribadi di kelas", "Pembahasan Soal Pemahaman Bab 03", "Review menyeluruh Modul 1"],
+        reflection: "Beri nilai 1–10 untuk Materi, Mental, dan Spiritual Anda minggu ini. Bagian mana yang paling butuh dirawat?",
+        quiz: [
+          { q: "Rumus 'Kehidupan Bermartabat' yang tepat di Modul 1 Bab 03 adalah...", opts: ["Materi tanpa batas + Mental kompetitif", "Materi cukup + Mental kaya + Spiritual dalam", "Mengabaikan kebutuhan makan", "Mengejar jabatan sebagai tolok ukur tunggal"], ans: 1, exp: "Materi cukup sebagai penopang, agar mental kaya ilmu/relasi dan spiritual dalam makna." },
+          { q: "Kemampuan tetap tenang saat dipuji maupun dikritik disebut...", opts: ["Equanimity (keseimbangan batin)", "Hedonisme", "Speciesism", "Akumulasi"], ans: 0, exp: "Equanimity melatih ketangguhan batin menghadapi dualitas hidup." }
+        ]
+      },
+      {
+        week: 5, mod: "m2", ref: "Modul 2 · Bab 01 & 02", cpmk: "Sub-CPMK 2", weight: "4%", evalType: "Analisis Kasus",
+        title: "Hukum Rimba vs Kooperasi · Jaya & Kaya Bersama",
+        bigIdea: "Hidup baru terjamin lewat kerja sama (kooperasi). Hasil kemajuan harus dibagi adil (Jaya Bersama) menuju kekayaan martabat (Kaya Bersama).",
+        keywords: [
+          ["Hidup Bersama", "Kooperasi prinsip ke-3 evolusi. Tubuh sehat karena organ saling menopang."],
+          ["Jaya Bersama", "Hasil kerja kolektif dibagi adil; menolak monopoli segelintir pihak."],
+          ["Kaya Bersama", "Bukan sekadar tumpukan uang, melainkan kaya materi + batin tenang + martabat luhur."],
+          ["Doughnut Economics", "Penuhi kebutuhan dasar warga (dalam donat) tanpa merusak batas bumi (luar donat)."]
+        ],
+        points: [
+          { icon: "🧬", bg: "#ecfdf5", title: "Sains Membantah Rimba", items: ["Martin Nowak: kooperasi menggerakkan evolusi.", "Romawi & Mongolia runtuh karena sombong menutup diri."] },
+          { icon: "⚖️", bg: "#fef3c7", title: "Jaya Bersama (Adil)", items: ["Beda dengan mau susah bersama tapi pelit saat senang.", "Rawls: aturan adil harus lindungi kelompok rentan."] },
+          { icon: "🌱", bg: "#e0f2fe", title: "Kaya Martabat", items: ["Beethoven & Bunda Teresa sederhana tapi kaya martabat.", "Kesenjangan bikin masyarakat rentan sakit."] }
+        ],
+        extraSlides: [
+          { kicker: "Bab 02 · Keadilan Distributif", title: "Mengapa Kaya Harta Saja Tidak Cukup?", icon: "🍩", sub: "Jaya Bersama (Hasil Adil) + Kaya Bersama (Martabat Hidup)", bullets: ["<strong>Jaya Eksklusif:</strong> Kerja ramai-ramai tapi hasil dinikmati 1–2 orang saja.", "<strong>Doughnut Economics (Kate Raworth):</strong> Pastikan tak ada yang jatuh ke jurang kemiskinan tanpa melampaui daya dukung bumi."] },
+          { kicker: "Peta Rohani", title: "Keterhubungan Jasmani, Jiwa, dan Rohani", icon: "🧘", sub: "Rohani = Akar · Jiwa = Pengendali · Jasmani = Pelaksana", bullets: ["<strong>Rohani</strong> adalah watak sejati yang bajik (akar).", "<strong>Jiwa</strong> mengendalikan emosi &amp; pilihan tindakan.", "Jika akar rohani dirawat, kita terdorong memilih kooperasi, bukan hukum rimba."] }
+        ],
+        analogy: "Jantung, mata, dan kaki di tubuh Anda tak pernah bersaing menjatuhkan. Jika satu organ serakah memonopoli darah, seluruh tubuh kolaps.",
+        tokoh: ["Martin Nowak (Evolusi Kooperasi)", "Acemoglu & Robinson (Institusi Inklusif)", "Kate Raworth (Ekonomi Donat)"],
+        lab: { type: "zerosum-compare", title: "Bandingkan Sistem Kompetitif vs Kooperatif", desc: "Ringkasan visual perbedaan logika Zero-Sum dan Non-Zero-Sum:" },
+        rps: ["Pemaparan Bab 01 & Bab 02", "Diskusi perbandingan struktur kooperatif vs kompetitif", "Analisis kasus keadilan distributif"],
+        reflection: "Pernahkah hasil kerja tim diklaim segelintir orang saja? Bagaimana cara menerapkan Jaya Bersama di kelompok kuliah?",
+        quiz: [
+          { q: "Apa beda fokus 'Jaya Bersama' dan 'Kaya Bersama'?", opts: ["Jaya untuk pemerintah, Kaya untuk swasta", "Jaya = pembagian hasil adil; Kaya = memaknai kaya sebagai materi cukup + batin tenang + martabat", "Keduanya melarang uang", "Tidak ada bedanya"], ans: 1, exp: "Jaya menekankan distribusi adil; Kaya memperluas makna kekayaan melampaui harta." },
+          { q: "Menurut riset Raj Chetty, faktor terpenting anak miskin naik kelas ekonomi adalah...", opts: ["Kualitas sekolah, lingkungan terpadu, kepercayaan sosial, & jaringan komunitas", "Menghapus jaminan sosial", "Persaingan bebas murni", "Angka PDB semata"], ans: 0, exp: "Ekosistem pendidikan dan modal sosial sangat menentukan mobilitas antar-generasi." }
+        ]
+      },
+      {
+        week: 6, mod: "m2", ref: "Modul 2 · Bab 03 & 04", cpmk: "Sub-CPMK 2", weight: "5%", evalType: "Diskusi & Latihan Hening",
+        title: "Sains Bahagia, Dua Jalur Otak, & Tenang Bersama",
+        bigIdea: "Uang di atas batas cukup hanya menyumbang 10% bahagia. Relasi hangat, tindakan memberi, dan Jalur Atas otak adalah kunci tenang bersama.",
+        keywords: [
+          ["Rumus 50-10-40", "Bahagia = 50% genetik · 10% harta/status · 40% aksi sadar (relasi & memberi)."],
+          ["Low vs High Road", "Jalur Bawah cepat/impulsif ke amigdala; Jalur Atas lambat/sadar via korteks prefrontal."],
+          ["Allostatic Load", "Stres kronis merusak imun, membesarkan amigdala, & mengecilkan memori."],
+          ["Sadar Bersama", "Nurani pemimpin diri, lalu saling menguatkan dengan wajah & tutur kasih."]
+        ],
+        points: [
+          { icon: "🎁", bg: "#fef3c7", title: "Memberi = Bahagia", items: ["Adaptasi hedonik bikin cepat bosan dengan barang baru.", "Riset 136 negara: belanja untuk orang lain bikin lebih bahagia."] },
+          { icon: "🧠", bg: "#e0f2fe", title: "Otak & Penularan Emosi", items: ["Kesepian berbahaya setara merokok 15 batang/hari.", "Latih Reappraisal (ubah sudut pandang), bukan memendam."] },
+          { icon: "🕊️", bg: "#ecfdf5", title: "3 Akar Gelisah", items: ["Keserakahan, kebencian, dan kebodohan batin.", "Ketenangan tak sempurna jika hanya dinikmati sendiri."] }
+        ],
+        extraSlides: [
+          { kicker: "Neurosains Emosi", title: "Jalur Bawah (Low Road) vs Jalur Atas (High Road)", icon: "🧠", sub: "Amigdala (Milidetik/Reaktif) vs Korteks Prefrontal (Sadar/Bijak)", bullets: ["<strong>Jalur Bawah:</strong> Menangkap nada suara tinggi lalu menularkan amarah seketika.", "<strong>Jalur Atas:</strong> Menjeda 3 detik: <em>'Mungkin dia lelah lembur, bukan membenciku.'</em>", "<strong>Reappraisal:</strong> Memaknai ulang situasi jauh lebih sehat daripada memendam marah."] },
+          { kicker: "Epidemi Kesepian & Stres", title: "Mengapa Tenang Harus 'Bersama'?", icon: "🌡️", sub: "Kesepian = risiko setara 15 batang rokok/hari (Murthy)", bullets: ["<strong>Allostatic Load:</strong> Stres sosial kronis mengecilkan area memori (hippocampus).", "<strong>Sadar Bersama:</strong> Saling menguatkan dengan wajah kasih dan dialog yang setara."] }
+        ],
+        analogy: "Seperti masuk ke ruangan setelah dua teman bertengkar—tanpa sepatah kata, dada kita ikut tegang (<strong>Low Road</strong>). Satu orang tenang menjadi termostat yang mendinginkan suasana.",
+        tokoh: ["Sonja Lyubomirsky (50-10-40)", "Daniel Goleman (Low vs High Road)", "Bruce McEwen (Allostatic Load)"],
+        lab: { type: "brain-mindful", title: "Simulasi Jalur Otak + Timer Hening 30 Detik", desc: "Bandingkan reaksi saat dibentak teman, atau jalankan latihan napas tenang:" },
+        rps: ["Kajian sains kebahagiaan (Bab 03) & regulasi emosi (Bab 04)", "Diskusi hambatan struktural penyebab stres", "Latihan hening/kesadaran singkat & refleksi tertulis"],
+        reflection: "Saat hampir terpancing emosi minggu ini, sudut pandang baru apa (Jalur Atas) yang bisa menenangkan hati Anda?",
+        quiz: [
+          { q: "Mengapa barang baru hanya memberi rasa senang sebentar?", opts: ["Adaptasi hedonik membuat kita cepat terbiasa lalu kembali ke level awal", "Uang tidak bisa dibelanjakan", "90% bahagia faktor cuaca", "Teman menghambat bahagia"], ans: 0, exp: "Adaptasi hedonik membuat efek materi cepat memudar dibanding relasi & memberi." },
+          { q: "Dampak biologis 'allostatic load' (stres sosial kronis) menurut Bruce McEwen adalah...", opts: ["Menguatkan memori selamanya", "Melemahkan imun, membesarkan amigdala, & mengecilkan hippocampus", "Menghapus bias seketika", "Mempercepat refleks lari"], ans: 1, exp: "Stres kronis merusak sistem kekebalan tubuh dan struktur otak pengatur emosi." }
+        ]
+      },
+      {
+        week: 7, mod: "m2", ref: "Modul 2 · Bab 05 & 06", cpmk: "Sub-CPMK 2", weight: "5%", evalType: "Soal PG & Persiapan UTS",
+        title: "Milik, Perolehan, Berkah, & Mitos Sukses Sendiri",
+        bigIdea: "Udara, air, dan ilmu dasar adalah milik bersama. Tak ada orang 'sukses sendirian'—setiap pencapaian berdiri di atas bahu masyarakat.",
+        keywords: [
+          ["Milik Bersama", "Udara, matahari, air, & martabat tak boleh dimonopoli ego pribadi."],
+          ["Loss Aversion", "Sakit kehilangan terasa 2x lebih kuat dari untung—itulah pemicu cemas menimbun."],
+          ["Commons (Ostrom)", "Warga merawat irigasi/hutan bersama ratusan tahun lewat aturan & saling percaya."],
+          ["Sukses Bersama", "Saya sukses juga membantu orang lain sukses; berkah ilmu bertambah saat dibagi."]
+        ],
+        points: [
+          { icon: "💧", bg: "#ecfeff", title: "Bebas Ego Pemilikan", items: ["Ingin punya → takut hilang → curiga → retak.", "Geser ke akses berbagi: koperasi, Wikipedia, open-source."] },
+          { icon: "🏗️", bg: "#eef2ff", title: "Fondasi Sosial Sukses", items: ["Internet, GPS, layar sentuh lahir dari riset publik.", "Tirani Meritokrasi bikin pemenang arogan & yang kalah malu."] },
+          { icon: "🌟", bg: "#ecfdf5", title: "Puncak 10 Kebersamaan", items: ["Berkah materi bisa habis; berkah ilmu & kasih abadi.", "Givers (pemberi) jangka panjang lebih sukses & dipercaya."] }
+        ],
+        extraSlides: [
+          { kicker: "Elinor Ostrom (Nobel Ekonomi)", title: "8 Prinsip Merawat Milik Bersama (Commons)", icon: "🌾", sub: "Membuktikan mitos 'Tragedy of the Commons' keliru!", bullets: ["Batas anggota jelas &amp; aturan sesuai kondisi lokal (irigasi Spanyol/Jepang, hutan Swiss).", "Aturan diputuskan bersama, diawasi adil, ada sanksi bertingkat &amp; musyawarah."] },
+          { kicker: "Bab 06 · Puncak Modul 2", title: "Tirani Meritokrasi vs Fondasi Sosial", icon: "🏛️", sub: "Tak ada manusia sukses di ruang hampa", bullets: ["<strong>Michael Sandel:</strong> Meritokrasi memicu keangkuhan pemenang &amp; rasa malu bagi yang tertinggal.", "<strong>Mariana Mazzucato:</strong> Inovasi iPhone memakai GPS, layar sentuh, &amp; internet dari dana riset publik."] }
+        ],
+        analogy: "Ponsel pintar memang dirakit perusahaan swasta, tapi GPS, internet, & layar sentuhnya berawal dari riset publik (<strong>Mazzucato</strong>). Tak ada sukses murni <em>self-made</em>.",
+        tokoh: ["Elinor Ostrom (Nobel, 8 Prinsip Commons)", "Mariana Mazzucato (Riset Publik)", "Kahneman & Michael Sandel"],
+        lab: { type: "ostrom-ten", title: "Peta 10 Kebersamaan + 8 Prinsip Ostrom", desc: "Klik tombol untuk ringkasan cepat menjelang UTS:" },
+        rps: ["Studi kasus kepemilikan komunal (commons) & sukses kolektif", "Sintesis 10 Peradaban Kebersamaan", "Latihan Soal Bab 01–06 persiapan UTS"],
+        reflection: "Sebutkan 3 fasilitas umum/dukungan orang lain yang membuat Anda bisa kuliah hari ini. Bagaimana itu mengubah arti 'sukses pribadi'?",
+        quiz: [
+          { q: "Mengapa kepemilikan eksklusif berlebihan memicu rasa cemas menurut Kahneman?", opts: ["Loss aversion membuat rasa takut kehilangan terasa 2x lebih kuat", "Barang cepat hilang", "Prinsip Ostrom melarang barang pribadi", "Manusia tak butuh benda"], ans: 0, exp: "Loss aversion & endowment effect menjebak manusia dalam ketakutan kehilangan." },
+          { q: "Apa yang dibuktikan riset Elinor Ostrom di Spanyol, Jepang, & Swiss?", opts: ["Barang bersama pasti hancur jika tak diprivatisasi", "Komunitas lokal mampu merawat sumber daya bersama secara adil lewat aturan & kepercayaan", "Hanya militer yang bisa jaga irigasi", "Sumber daya alam tak terbatas"], ans: 1, exp: "Ostrom membantah tragedy of the commons lewat 8 prinsip tata kelola komunitas." }
+        ]
+      },
+      {
+        week: 8, mod: "ev", ref: "Evaluasi Tengah Semester", cpmk: "Sub-CPMK 1 & 2", weight: "20%", evalType: "UTS (Ujian Tertulis)",
+        title: "Ujian Tengah Semester (UTS): Peta Cepat Modul 1 & 2",
+        bigIdea: "Modul 1 menjawab MENGAPA kita butuh Peradaban Baru & 3 Pilarnya; Modul 2 menjawab BAGAIMANA hidup lewat 10 Peradaban Kebersamaan.",
+        keywords: [
+          ["Bobot 20%", "Nilai UTS menyumbang seperlima nilai akhir mata kuliah KP2."],
+          ["Rubrik ≥ 81", "Jawaban matang, terstruktur rapi, contoh nyata tepat & rujukan modul, tata bahasa baik."],
+          ["Peta Modul 1", "Ketimpangan Evolusi → Having vs Being → 10 Karakteristik → 3 Pilar → Bermartabat."],
+          ["Peta Modul 2", "Kooperasi → Jaya/Kaya → Bahagia 50-10-40 → Otak Low/High Road → Commons & Sukses Bersama."]
+        ],
+        points: [
+          { icon: "📘", bg: "#eef2ff", title: "Kuasai Modul 1", items: ["Analogi mobil (Materi-Mental-Spiritual).", "Having vs Being & Sunya.", "3 Pilar & Degradasi-Dehumanisasi-Ekosida."] },
+          { icon: "📗", bg: "#ecfdf5", title: "Kuasai Modul 2", items: ["10 Peradaban Kebersamaan.", "Otak Low Road vs High Road.", "Ekonomi Donat, Ostrom, & Kritik Meritokrasi."] },
+          { icon: "✍️", bg: "#f5f3ff", title: "Rumus Jawab Nilai A", items: ["1) Definisi bahasa sederhana.", "2) Sebut tokoh/riset pendukung.", "3) Beri 1 contoh nyata kampus/sosial."] }
+        ],
+        extraSlides: [],
+        analogy: "Di ujian esai: selalu gabungkan <strong>Konsep Modul + Bukti Tokoh + Contoh Nyata</strong>. Itu kunci menembus nilai <strong>≥ 81</strong> di rubrik RPS!",
+        tokoh: ["Rubrik RPS (Sangat Baik ≥ 81 · Baik 71–80 · Cukup 51–70)"],
+        lab: { type: "uts-prep", title: "Kartu Kisi-Kisi Cepat UTS", desc: "Klik kisi-kisi untuk menguji pemahaman kritis:" },
+        rps: ["Pelaksanaan UTS tertulis (Bobot 20%)", "Penilaian mengikuti Rubrik Ujian RPS hlm. 12–13"],
+        reflection: "Dari materi Minggu 1–7, konsep mana yang paling sulit atau paling mengubah pandangan hidup Anda?",
+        quiz: [
+          { q: "Mengapa 'mengalahkan diri sendiri' lebih tinggi dari mengalahkan orang lain?", opts: ["Agar terhindar aturan olahraga", "Karena akar krisis berasal dari ego/serakah batin; menaklukkannya melahirkan hidup harmonis bersama", "Karena orang pasif tak lelah", "Karena teknologi menggantikan manusia"], ans: 1, exp: "Yang kuat menaklukkan orang lain berakhir sirna; manusia beradab menaklukkan egonya sendiri." },
+          { q: "Alur belajar yang benar dari Modul 1 ke Modul 2 adalah...", opts: ["Ketimpangan evolusi → 10 Karakteristik → 3 Pilar → 10 Peradaban Kebersamaan", "Biophilia → Ekosida → Hukum Rimba", "Zero-sum → Monopoli → Dehumanisasi", "Individualisme → Konsumerisme → Burnout"], ans: 0, exp: "Paruh awal bergerak dari diagnosis krisis menuju nilai & model kebersamaan sosial." }
+        ]
+      },
+      {
+        week: 9, mod: "ev", ref: "Sesi Film · Jembatan Modul 3", cpmk: "Sub-CPMK 2 → 3", weight: "4%", evalType: "Refleksi Tertulis",
+        title: "Nonton Film & Refleksi: Melihat Tembok Sosial Lewat Cerita",
+        bigIdea: "Film menghidupkan empati otak kita—bukan sekadar menonton hiburan, melainkan membaca isu martabat & prasangka sebelum masuk Modul 3.",
+        keywords: [
+          ["3 Lensa Film", "1) Martabat tokoh (Modul 1) · 2) Ego vs Kooperasi (Modul 2) · 3) Tembok Pemisah (Modul 3)."],
+          ["Theory of Mind", "Cerita visual melatih otak merasakan sudut pandang batin tokoh yang terpinggirkan."],
+          ["Anti-Sinopsis", "Refleksi dinilai dari analisis nilai & kaitan teori KP2, bukan panjang ringkasan cerita."],
+          ["Jembatan Modul 3", "Menemukan akar prasangka ras, agama, atau kelas ekonomi dalam adegan nyata."]
+        ],
+        points: [
+          { icon: "🎬", bg: "#fdf2f8", title: "Amati Adegan Kunci", items: ["Pilih 1 adegan paling menggugah emosi.", "Amati ketidakadilan atau pengorbanan tokoh."] },
+          { icon: "🧩", bg: "#f5f3ff", title: "Kaitkan Teori KP2", items: ["Di mana terlihat Low Road vs High Road?", "Apakah tampak dehumanisasi atau solidaritas?"] },
+          { icon: "🪞", bg: "#ecfeff", title: "Cermin Diri", items: ["Prasangka apa yang muncul saat menonton?", "Apa relevansinya di kehidupan kampus?"] }
+        ],
+        extraSlides: [],
+        analogy: "Angka kemiskinan di tabel statistik sering terasa dingin. Lewat satu adegan film yang menyentuh, jalur empati otak menyala sehingga teori terasa nyata.",
+        tokoh: ["Raymond Mar (Cerita/Fiksi tingkatkan Theory of Mind)"],
+        lab: { type: "film-worksheet", title: "Panduan 3 Lensa Refleksi Film", desc: "Klik langkah untuk menyusun draf refleksi Minggu 9:" },
+        rps: ["Menonton film bersama di kelas", "Diskusi nilai kemanusiaan & konflik sosial", "Menulis refleksi jembatan ke Modul 3 (Bobot 4%)"],
+        reflection: "Catat adegan mana paling menyentuh, tembok pemisah apa yang terlihat, dan pelajaran apa yang Anda bawa ke Modul 3?",
+        quiz: [
+          { q: "Apa fokus utama tugas refleksi film di Minggu ke-9?", opts: ["Menyalin ulang alur film lengkap", "Menilai biaya produksi & kamera", "Mengaitkan isu film dengan konsep Modul 1–2 sebagai jembatan ke Modul 3", "Menghafal nama kru film"], ans: 2, exp: "Refleksi menghubungkan pengalaman menonton dengan konsep martabat, kebersamaan, & prasangka." }
+        ]
+      },
+      {
+        week: 10, mod: "m3", ref: "Modul 3 · Bab 01 & 02", cpmk: "Sub-CPMK 3", weight: "4%", evalType: "Diskusi & Refleksi",
+        title: "Martabat Setara & Meruntuhkan 3 Tembok Pemisah Sosial",
+        bigIdea: "Setiap manusia bernilai mulia karena ia hidup (being), bukan karena hartanya. Tembok suku, agama, & kelas ekonomi hanyalah buatan sosial.",
+        keywords: [
+          ["Martabat Ontologis", "CEO dan pemulung setara nilainya karena sama-sama memiliki hidup yang sakral."],
+          ["3 Sifat Kodrati", "Kemuliaan (dorongan baik) · Kesunyaan (bebas prasangka) · Kebahagiaan (sukacita dalam)."],
+          ["Bias Implisit (IAT)", "Prasangka bawah sadar yang tetap ada walau secara lisan kita mengaku setara."],
+          ["Mitos Meritokrasi", "Sukses bukan 100% usaha sendiri—sekitar ~80% dipengaruhi start awal, warisan, & koneksi."]
+        ],
+        points: [
+          { icon: "🧱", bg: "#fff1f2", title: "Tembok 1: Suku & Ras", items: ["Level individu (bias), organisasi ('rekrut orang dalam'), & sistem.", "Tim kerja lintas ras di lab otak langsung menggeser bias!"] },
+          { icon: "🕊️", bg: "#fef3c7", title: "Tembok 2: Keyakinan", items: ["Agama intrinsik tumbuhkan kasih; ekstrinsik dipakai demi status.", "Solusi: Pluralisme Aktif & dialog."] },
+          { icon: "📊", bg: "#ecfeff", title: "Tembok 3: Kelas Sosial", items: ["Stigma 'orang miskin pasti malas' keliru secara riset.", "Lotre geografis & sekolah tentukan peluang."] }
+        ],
+        extraSlides: [
+          { kicker: "Bab 01 · Fondasi Kesetaraan", title: "CEO vs Pemulung: Mengapa Martabat Mereka Sama?", icon: "⚖️", sub: "Being (Keberadaan Hidup) vs Having/Doing (Harta & Jabatan)", bullets: ["<strong>3 Sifat Kodrati Manusia:</strong> Kemuliaan (niat baik), Kesunyaan (bebas prasangka), Kebahagiaan dalam.", "<strong>Keragaman ≠ Hierarki:</strong> Beda kulit, jabatan, atau nilai akademik hanyalah variasi kehidupan."] },
+          { kicker: "Bab 02 · Riset Ketimpangan", title: "Apakah Sukses Murni Hasil Kerja Keras Sendiri?", icon: "🪜", sub: "Hanya ~20% dijelaskan merit murni; ~80% dipengaruhi faktor awal", bullets: ["<strong>Faktor Non-Merit:</strong> Keluarga, warisan, kualitas sekolah, koneksi, &amp; lotre geografis.", "<strong>Bahaya Mitos Meritokrasi:</strong> Membuat orang kaya meremehkan orang miskin sebagai 'pemalas'."] }
+        ],
+        analogy: "Riset nyata: 2 CV identik hanya beda nama—nama bernuansa kulit putih dipanggil wawancara <strong>50% lebih sering</strong>. Tembok prasangka itu nyata, tapi otak kita luwes untuk mengubahnya.",
+        tokoh: ["Bertrand & Mullainathan (Riset CV)", "Van Bavel (Otak Tim Multirasial)", "McNamee & Miller (20% Merit Murni)"],
+        lab: { type: "walls-deconstruct", title: "Dekonstruktor 3 Tembok Sosial", desc: "Klik tembok untuk melihat akar masalah dan cara meruntuhkannya:" },
+        rps: ["Diskusi kesetaraan martabat hidup (Bab 01)", "Refleksi jujur mengenai prasangka pribadi", "Analisis kasus tembok pemisah sosial (Bab 02)"],
+        reflection: "Prasangka otomatis apa yang kadang masih terlintas di kepala saat melihat seseorang berbeda suku, keyakinan, atau penampilan ekonomi?",
+        quiz: [
+          { q: "Mengapa martabat seorang CEO dan pemulung jalanan setara menurut Bab 01?", opts: ["Gaji mereka sama saat pensiun", "Martabat melekat pada keberadaan hidup (being), bukan harta/jabatan (having/doing)", "Tingkat stres sama", "Negara melarang gaji tinggi"], ans: 1, exp: "Martabat manusia bersifat universal karena kehidupan itu sendiri sakral." },
+          { q: "Perusahaan hanya merekrut via referensi kenalan internal sehingga minoritas tersingkir. Ini diskriminasi level...", opts: ["Individu", "Organisasi", "Biologis", "Kosmologis"], ans: 1, exp: "Aturan organisasi yang tampak netral namun merugikan kelompok lain adalah diskriminasi level organisasi." }
+        ]
+      },
+      {
+        week: 11, mod: "m3", ref: "Modul 3 · Bab 03 & 04", cpmk: "Sub-CPMK 3", weight: "4%", evalType: "Diskusi & Role-Play",
+        title: "Strategi Anti-Diskriminasi & Seni Mengasihi Diri Sendiri",
+        bigIdea: "Hapus diskriminasi di 3 tingkat (diri, relasi, sistem), sambil merawat batin sendiri lewat hidup sederhana dan belas kasih diri agar tak burnout.",
+        keywords: [
+          ["3 Kedamaian", "Damai Tenang (seimbang) · Damai Hening (tahan gejolak saat difitnah) · Damai Bahagia."],
+          ["Jigsaw Classroom", "Kerja sama berstatus setara dengan tujuan bersama jauh lebih ampuh dari ceramah."],
+          ["Self-Compassion", "Menyayangi diri bukan egois, melainkan syarat agar baterai kasih tak habis (anti-burnout)."],
+          ["4 Pilar Cukup", "Hidup bersahaja pada Pangan (alami), Sandang (rapi), Papan (wajar), & Transportasi (fungsi)."]
+        ],
+        points: [
+          { icon: "🎯", bg: "#ecfeff", title: "3 Level Aksi Anti-Bias", items: ["Individu: latih kebiasaan baru (~66 hari).", "Interpersonal: kasih, sabar, & ulet (grit).", "Struktural: pendidikan universal & keadilan restoratif."] },
+          { icon: "🫁", bg: "#f0fdf4", title: "Rawat Diri Sendiri", items: ["Belanja konsumtif cuma beri dopamin sesaat.", "Aktifkan saraf penenang (soothing) lewat self-compassion."] },
+          { icon: "🏡", bg: "#fef3c7", title: "Estetika Bersahaja", items: ["Pangan utuh, hindari fast fashion.", "Transportasi utamakan fungsi, bukan gengsi."] }
+        ],
+        extraSlides: [
+          { kicker: "Bab 03 · Estetika Tiga Kedamaian", title: "Mengalahkan Diri Sendiri Saat Dihina / Gagal", icon: "🧘‍♂️", sub: "Damai Tenang · Damai Hening · Damai Bahagia", bullets: ["<strong>Damai Tenang:</strong> Menjaga keseimbangan saat dipuji-dihina &amp; untung-rugi.", "<strong>Damai Hening:</strong> Mengelola gejolak hati saat difitnah atau terpukul.", "<strong>Damai Bahagia:</strong> Puncak ketenangan yang menular ke orang sekitar."] },
+          { kicker: "Bab 04 · Hidup Sederhana", title: "4 Pilar Kecukupan &amp; Jebakan Dopamin Belanja", icon: "🛍️", sub: "Pangan · Sandang · Papan · Transportasi", bullets: ["<strong>Neurosains (Knutson):</strong> Otak hanya bersemangat saat 'ingin membeli'; setelah dibeli, puas cepat menghilang.", "<strong>Prinsip Cukup:</strong> Kebutuhan jasmani cukup selayaknya, agar batin tenang &amp; bebas utang."] }
+        ],
+        analogy: "Seperti instruksi di pesawat: <strong>pasang masker oksigen Anda sendiri dulu</strong> sebelum menolong penumpang di sebelah. Merawat diri menjaga daya tolong jangka panjang.",
+        tokoh: ["Pettigrew & Tropp (515 Studi Kontak)", "Kristin Neff (Self-Compassion)", "Knutson (Neurosains Belanja)"],
+        lab: { type: "strategy-sim", title: "Simulasi 3 Tingkat & Cek Gaya Hidup Cukup", desc: "Klik skenario untuk melihat penerapan:" },
+        rps: ["Diskusi 3 tingkat strategi atasi diskriminasi", "Simulasi / role-play jembatan empati", "Refleksi gaya hidup sederhana (4 pilar kebutuhan)"],
+        reflection: "Dari Pangan, Sandang, Papan, dan Transportasi, di mana Anda paling sering tergoda belanja demi gengsi? Apa 1 langkah hemat minggu ini?",
+        quiz: [
+          { q: "Kemampuan menata gejolak hati saat terpukul, gagal, atau difitnah dalam Estetika Tiga Kedamaian disebut...", opts: ["Damai Tenang", "Damai Hening", "Damai Pasif", "Damai Hedonik"], ans: 1, exp: "Damai Hening mengatur gejolak emosi saat menghadapi tekanan berat (reappraisal)." },
+          { q: "Mengapa metode kelompok 'Jigsaw' efektif menurunkan prasangka antar-mahasiswa?", opts: ["Menuntut persaingan ranking ketat", "Semua anggota berstatus setara, saling bergantung, & bekerja sama demi tujuan bersama", "Melarang diskusi", "Tanpa tugas kelompok"], ans: 1, exp: "Memenuhi 4 syarat kontak antarkelompok efektif: setara, kooperatif, tujuan bersama, dukungan norma." }
+        ]
+      },
+      {
+        week: 12, mod: "m3", ref: "Modul 3 · Bab 05 & 06", cpmk: "Sub-CPMK 3", weight: "4%", evalType: "Kuis & Rangkuman Modul 3",
+        title: "5 Lingkaran Kasih & Empati Sebagai Perekat Sosial",
+        bigIdea: "Perluas kasih dari keluarga hingga seluruh makhluk (Circles of Care). Latih empati setara (feeling with), bukan rasa kasihan yang merendahkan.",
+        keywords: [
+          ["Circles of Care", "5 Lingkaran: 1) Keluarga · 2) Komunitas · 3) Bangsa · 4) Umat Manusia · 5) Alam Semesta."],
+          ["Giving Support", "Memberi dukungan ke orang lain terbukti memperpanjang usia pemberinya."],
+          ["Empati vs Pity", "Empati = duduk setara merasakan bersama. Pity (kasihan) = merasa lebih tinggi dari korban."],
+          ["Bridging Capital", "Modal sosial jembatan yang menyatukan kelompok berbeda ras, agama, atau status."]
+        ],
+        points: [
+          { icon: "⭕", bg: "#ecfeff", title: "Ekspansi Lingkaran", items: ["Cinta tanah air terbuka pada kemanusiaan (rooted cosmopolitanism).", "Lihat manusia global sebagai 1 keluarga besar."] },
+          { icon: "🎧", bg: "#fff1f2", title: "3 Komponen Empati", items: ["Kognitif: paham perspektif (Kesabaran).", "Afektif: ikut rasakan (Cinta kasih).", "Aksi: tolong nyata (Keuletan)."] },
+          { icon: "☕", bg: "#fef3c7", title: "Lawan Jarak Digital", items: ["Empati mahasiswa turun seiring kecanduan layar.", "Hidupkan lagi ngobrol tatap muka & mendengar aktif."] }
+        ],
+        extraSlides: [
+          { kicker: "Bab 05 · Sains Kebaikan", title: "Memberi Dukungan Memperpanjang Umur", icon: "💓", sub: "Riset Stephanie Brown (Giving vs Receiving Support)", bullets: ["Orang yang rutin <strong>memberi dukungan</strong> (giving support) mengalami penurunan risiko kematian signifikan.", "Sekadar menerima bantuan tidak memberikan efek perlindungan kesehatan yang sama."] },
+          { kicker: "Bab 06 · Latihan Empati Kelas", title: "Seni Mendengar Aktif &amp; Secangkir Teh", icon: "☕", sub: "Mengatasi turunnya empati di era layar (Konrath dkk.)", bullets: ["<strong>Hambatan Empati:</strong> Kelelahan emosi (fatigue), jarak digital, &amp; kekuasaan tinggi (Galinsky).", "<strong>Solusi Sederhana:</strong> Duduk tatap muka tanpa gadget, dengarkan sampai tuntas tanpa menghakimi."] }
+        ],
+        analogy: "Empati spontan manusia seperti <strong>lampu sorot</strong> (terang ke keluarga sendiri, buram ke orang asing). Tugas kita memutar lampu sorot itu menerangi pihak yang terpinggirkan.",
+        tokoh: ["Stephanie Brown (Giving Support)", "Paul Bloom (Analogi Lampu Sorot)", "Galinsky (Kekuasaan & Empati)"],
+        lab: { type: "circles-of-care", title: "Eksplorasi 5 Lingkaran Kasih", desc: "Klik lapisan lingkaran untuk melihat praktik nyatanya:" },
+        rps: ["Pemetaan Lingkaran Kasih pribadi", "Latihan mendengar empatik berpasangan", "Rangkuman & Soal Pemahaman Modul 3 (Kuis 4%)"],
+        reflection: "Seberapa luas lingkaran kasih Anda saat ini? Satu langkah kecil apa untuk menyapa/membantu orang di luar lingkaran dekat Anda?",
+        quiz: [
+          { q: "Perbedaan mendasar antara Empati dan Rasa Kasihan (Pity) adalah...", opts: ["Kasihan selalu beraksi, empati melamun", "Kasihan merasa lebih tinggi dari korban, sedangkan empati duduk setara mengakui kerentanan bersama", "Empati hanya untuk keluarga", "Keduanya identik"], ans: 1, exp: "Empati bersifat setara (feeling with), bukan hierarki penolong–korban." },
+          { q: "Menurut riset Brown dkk. (2003), perilaku manakah yang paling menurunkan risiko kematian?", opts: ["Sekadar menerima bantuan", "Memberikan dukungan tulus kepada orang lain (giving support)", "Mengisolasi diri", "Menumpuk kekayaan"], ans: 1, exp: "Memberi dukungan (giving support) adalah prediktor kuat kesehatan dan umur panjang." }
+        ]
+      },
+      {
+        week: 13, mod: "m4", ref: "Modul 4 · Bab 01", cpmk: "Sub-CPMK 2 & 3", weight: "4%", evalType: "Debat Terarah",
+        title: "Menata Ulang Orientasi Hidup: Debat Kompetisi vs Kooperasi",
+        bigIdea: "Manusia beradab bukan yang mengalahkan kompetitor, melainkan yang mengalahkan egonya sendiri untuk beradaptasi dan tumbuh bersama.",
+        keywords: [
+          ["Estetika Hidup", "Menjadikan pola perilaku & harmoni hidup sehari-hari sebagai karya seni kehidupan."],
+          ["Moral Disengagement", "Saat kompetisi ekstrem jadi agama, orang mudah membenarkan kecurangan demi menang."],
+          ["Growth Mindset", "Fokus mengalahkan keterbatasan diri (terus belajar), bukan menginjak teman."],
+          ["Robbers Cave", "Eksperimen klasik: kelompok bermusuhan langsung berdamai saat punya tujuan bersama."]
+        ],
+        points: [
+          { icon: "🦕", bg: "#fff1f2", title: "Jebakan 'Yang Kuat'", items: ["Dinosaurus terkuat punah; Romawi & Mongolia runtuh.", "Kompetisi ekstrem picu stres mahasiswa, kesepian, & polarisasi."] },
+          { icon: "🤝", bg: "#ecfdf5", title: "Kekuatan Beradaptasi", items: ["Nowak & Tomasello: Homo sapiens menang lewat kolaborasi massal.", "Pilih logika Non-Zero-Sum (tumbuh bersama)."] },
+          { icon: "🧭", bg: "#fff7ed", title: "3 Praktik Orientasi Baru", items: ["Introspeksi ego tiap hari.", "Ubah persaingan jadi kolaborasi belajar.", "Arahkan profesi untuk kemanfaatan publik."] }
+        ],
+        extraSlides: [
+          { kicker: "Dampak Kompetisi Ekstrem", title: "7 Akibat Bila Persaingan Jadi 'Agama'", icon: "📉", sub: "Dari Moral Disengagement hingga Kehampaan Makna", bullets: ["Kecurangan akademik/bisnis dibenarkan asal menang (<em>moral disengagement</em>).", "Stres mahasiswa melonjak drastis (riset 77.576 mahasiswa oleh Jean Twenge).", "Polarisasi kelompok &amp; pelanggaran 6 dari 9 batas ekologi planet."] }
+        ],
+        analogy: "Dalam eksperimen <strong>Robbers Cave</strong>, dua kubu remaja yang saling bermusuhan memperebutkan piala, langsung bersatu ketika pipa air kamp rusak dan harus diperbaiki bersama.",
+        tokoh: ["Sherif (Robbers Cave)", "Carol Dweck (Growth Mindset)", "Jean Twenge (Kecemasan Mahasiswa)"],
+        lab: { type: "debate-arena", title: "Arena Debat Minggu 13", desc: "Siapkan argumen kelas dengan membandingkan dua mosi utama:" },
+        rps: ["Debat terarah kelas: Kompetisi vs Kooperasi", "Analisis dampak sistemik pola kompetitif", "Refleksi orientasi hidup pribadi"],
+        reflection: "Di jurusan atau tempat kerja Anda, di mana persaingan masih sehat sebagai pemacu semangat, dan di mana ia sudah berubah jadi racun?",
+        quiz: [
+          { q: "Apa pelajaran utama eksperimen Robbers Cave (Sherif dkk.)?", opts: ["Kompetisi piala menyatukan kelompok", "Konflik mereda ketika kedua pihak punya tujuan bersama (superordinat) yang butuh kerja sama", "Manusia mustahil berdamai", "Hukuman fisik efektif"], ans: 1, exp: "Tujuan bersama memindahkan fokus dari 'kami vs mereka' menjadi 'kita bekerja sama'." },
+          { q: "Tolok ukur ekonomi sehat dalam 'Doughnut Economics' (Kate Raworth) adalah...", opts: ["Pertumbuhan PDB tanpa batas", "Memenuhi kebutuhan dasar manusia di dalam batas aman ekologi planet", "Kembali ke barter", "Deregulasi pasar total"], ans: 1, exp: "Ekonomi sehat menyeimbangkan fondasi sosial yang adil dan plafon ekologis bumi." }
+        ]
+      },
+      {
+        week: 14, mod: "m4", ref: "Modul 4 · Bab 02 & 03", cpmk: "Sub-CPMK 2 & 3", weight: "5%", evalType: "Diskusi & Rancangan Aksi Nyata",
+        title: "Transformasi Diri, Solidaritas Lintas Batas, & Ide Aksi Nyata",
+        bigIdea: "Naik kelas dari sekadar 'amal dari atas ke bawah' menuju solidaritas setara ('aksi bersama orang lain') sebagai bekal proyek UAS.",
+        keywords: [
+          ["4 Langkah Anti-Bias", "1) Tangkap stereotip · 2) Uji fakta · 3) Telusuri asalnya · 4) Akui & ubah perilaku."],
+          ["Amal vs Solidaritas", "Amal (charity) = untuk orang lain (rawan hierarki). Solidaritas = aksi bersama secara setara."],
+          ["Diverse Economies", "Koperasi, ekonomi solidaritas, ekonomi hibah, & aset komunal (commons)."],
+          ["Third Places", "Ruang temu publik (taman, sanggar, kedai komunitas) perekat warga lintas golongan."]
+        ],
+        points: [
+          { icon: "🪞", bg: "#fff7ed", title: "Kejujuran Batin (Bab 02)", items: ["Bukan ikut tren sosial, tapi mengosongkan ego.", "Cultural Humility: rendah hati belajar dari masyarakat mitra."] },
+          { icon: "🤲", bg: "#ccfbf1", title: "Solidaritas & Ekonomi", items: ["Otak punya Mirror Neurons untuk beresonansi dengan rasa sesama.", "Bangun kemitraan ekonomi warga/UMKM berkelanjutan."] },
+          { icon: "🚀", bg: "#eef2ff", title: "Rancang Aksi 5 Level", items: ["Individual · Relasional · Komunitas · Struktural · Kultural."] }
+        ],
+        extraSlides: [
+          { kicker: "Bab 02 · Mengalahkan Bias Diri", title: "4 Langkah Sistematis Introspeksi Bias", icon: "🪞", sub: "Mengosongkan Diri dari Stereotip Otomatis", bullets: ["<strong>1. Identifikasi:</strong> Tangkap label otomatis saat bertemu orang berbeda.", "<strong>2. Tantang Asumsi:</strong> Uji apakah penilaian itu fakta atau prasangka.", "<strong>3. Telusuri Asal &amp; 4. Ubah:</strong> Sadari pengaruh lingkungan lalu perbaiki sikap nyata."] },
+          { kicker: "Bab 03 · Ekonomi Alternatif", title: "Diverse Economies &amp; Third Places", icon: "🏘️", sub: "Ekonomi Bukan Hanya Perusahaan Pencari Laba", bullets: ["<strong>4 Model Diverse Economies (Gibson-Graham):</strong> Koperasi · Ekonomi Solidaritas · Ekonomi Hibah · Commons.", "<strong>Third Places (Ray Oldenburg):</strong> Taman, kedai, sanggar sebagai ruang bertemu setara."] }
+        ],
+        analogy: "Datang ke kampung cuma membagi nasi kotak lalu foto-foto = <strong>Amal</strong>. Duduk mendengar warga lalu bersama melatih pemasaran UMKM mereka = <strong>Solidaritas</strong>.",
+        tokoh: ["Paulo Freire (Kesadaran Kritis)", "Gibson-Graham (Diverse Economies)", "Ray Oldenburg (Third Places)"],
+        lab: { type: "action-builder", title: "Generator Ide Aksi Nyata UAS", desc: "Pilih isu sekitar kampus untuk melihat contoh rancangan aksi solidaritas:" },
+        rps: ["Kajian transformasi diri & solidaritas lintas batas", "Diskusi ekonomi solidaritas (koperasi & commons)", "Penyusunan rancangan awal Aksi Nyata mahasiswa"],
+        reflection: "Tulis draf 3 kalimat rencana Aksi Nyata Anda: isu yang dipilih, mitra kolaborasi (agar jadi aksi bersama), dan konsep Modul yang dipakai?",
+        quiz: [
+          { q: "Mengapa solidaritas sejati dibedakan dari sekadar amal (charity)?", opts: ["Amal dilarang koperasi", "Amal berisiko melanggengkan hierarki atas–bawah, sedangkan solidaritas adalah kemitraan setara", "Solidaritas tanpa aksi fisik", "Solidaritas hanya untuk keluarga"], ans: 1, exp: "Solidaritas mengubah 'aksi untuk orang lain' menjadi 'aksi bersama orang lain'." },
+          { q: "Apa yang dimaksud Ray Oldenburg dengan 'Third Places'?", opts: ["Juara ketiga lomba inovasi", "Ruang temu publik netral di luar rumah & kantor tempat warga berinteraksi setara", "Negara berkembang", "Aplikasi belanja"], ans: 1, exp: "Third places (taman, pusat komunitas, kedai) memperkuat modal sosial lintas kelompok." }
+        ]
+      },
+      {
+        week: 15, mod: "m5", ref: "Modul 5 · Bab 01 & 02", cpmk: "Sub-CPMK 1 & 3", weight: "5%", evalType: "Observasi Alam & Finalisasi UAS",
+        title: "Keluarga Semesta: Melindungi, Mengasihi, & Memuliakan Alam",
+        bigIdea: "Hewan dan tumbuhan bukan benda mati—mereka Keluarga Semesta yang punya emosi dan jaringan hidup. Terapkan 3 Modalitas Kasih.",
+        keywords: [
+          ["Keluarga Semesta", "Langit, bumi, manusia, hewan, dan tumbuhan setara dalam Trinitas Kosmologis."],
+          ["Wood Wide Web", "Riset Suzanne Simard: di bawah tanah, 'pohon ibu' mengirim nutrisi ke anakan lewat jaringan akar."],
+          ["Biophilia", "Ikatan batin alami manusia dengan alam; dekat alam terbukti menurunkan kecemasan."],
+          ["3 Modalitas Kasih", "Melindungi (jaga keselamatan) · Mengasihi (empati) · Memuliakan (hormati sebagai subjek)."]
+        ],
+        points: [
+          { icon: "🌳", bg: "#f0fdf4", title: "Alam Itu Cerdas & Hidup", items: ["Tolak pandangan Descartes bahwa hewan cuma mesin.", "Gajah berduka; pohon berkomunikasi lewat sinyal kimia."] },
+          { icon: "🛡️", bg: "#e0f2fe", title: "3 Modalitas & 3 Estetika", items: ["Melindungi, Mengasihi, Memuliakan alam.", "Hadir hormat (Mulia), jernih (Sunya), & sukacita (Bahagia)."] },
+          { icon: "⏸️", bg: "#fef3c7", title: "Jeda 3 Detik Ekologis", items: ["Sebelum pakai plastik/petik daun, tanya:", "'Apakah ini perlu? Adakah cara lebih bijaksana?'"] }
+        ],
+        extraSlides: [
+          { kicker: "Bab 01 · Trinitas Kosmologis", title: "Langit Ayahku, Bumi Ibuku, Semua Makhluk Temanku", icon: "🌌", sub: "Manusia Bukan Tuan Alam, Melainkan Penjaga Keseimbangan", bullets: ["<strong>Trinitas (Langit–Bumi–Manusia):</strong> Akal budi &amp; nurani adalah amanah menjaga harmoni bumi.", "<strong>Prinsip Master Wang:</strong> <em>'Bila tidak membutuhkannya, tidak semena-mena merusaknya.'</em>"] },
+          { kicker: "Bab 02 · 3 Modalitas Kasih", title: "Spektrum Penuh Mengasihi Alam", icon: "🦌", sub: "Melindungi (Etis) · Mengasihi (Afektif) · Memuliakan (Kontemplatif)", bullets: ["<strong>Melindungi:</strong> Jaga keselamatan bunga, pohon, serangga, &amp; habitat dari bahaya.", "<strong>Mengasihi:</strong> Merasakan suka-duka makhluk lain; pilih konsumsi ramah kehidupan.", "<strong>Memuliakan:</strong> Memandang gunung, sungai, &amp; elang sebagai subjek yang agung."] }
+        ],
+        analogy: "Di bawah lantai hutan yang tenang, pohon-pohon tidak bermusuhan—pohon besar menyalurkan gula nutrisi ke tunas muda yang kekurangan cahaya lewat akar (<strong>Wood Wide Web</strong>).",
+        tokoh: ["Zhang Zai (Langit Ayahku, Bumi Ibuku)", "Suzanne Simard (Mother Tree)", "Paul Taylor & E.O. Wilson"],
+        lab: { type: "biocentric-3", title: "Panduan Observasi Alam Minggu 15", desc: "Klik 3 modalitas sebelum turun mengamati makhluk hidup sekitar kampus:" },
+        rps: ["Kajian Keluarga Semesta & kasih biosentris", "Praktik pengamatan langsung makhluk hidup di sekitar", "Finalisasi rancangan & laporan UAS (Bobot 5%)"],
+        reflection: "Amati 1 pohon, bunga, serangga, atau kucing selama 5 menit tanpa HP. Apa yang berubah saat melihatnya sebagai sesama Keluarga Semesta?",
+        quiz: [
+          { q: "Perbedaan tepat antara 3 modalitas kasih (Melindungi, Mengasihi, Memuliakan) adalah...", opts: ["Ketiganya arti lain kerja bakti", "Melindungi = jaga keselamatan (etis), Mengasihi = empati suka-duka (afektif), Memuliakan = akui keagungan sebagai subjek (kontemplatif)", "Melindungi hanya untuk hutan lindung", "Hanya dilakukan polisi hutan"], ans: 1, exp: "Ketiganya membentuk kesatuan utuh: etis-protektif, afektif-relasional, & kontemplatif." },
+          { q: "Apa manfaat konsep 'Biophilia' (E.O. Wilson) bagi manusia modern?", opts: ["Menimbulkan fobia alam", "Keterhubungan alami dengan alam terbukti memulihkan fokus, menekan stres, & menambah bahagia", "Mengganti oksigen", "Membenarkan eksploitasi hewan"], ans: 1, exp: "Biophilia menunjukkan jiwa manusia secara alami sehat saat terhubung selaras dengan alam." }
+        ]
+      },
+      {
+        week: 16, mod: "m5", ref: "Evaluasi Akhir Semester", cpmk: "CPMK 1 & 2", weight: "20%", evalType: "UAS (Laporan Aksi Nyata)",
+        title: "Ujian Akhir Semester (UAS): Laporan Aksi Nyata Nilai ≥ 81",
+        bigIdea: "Laporan UAS KP2 menyatukan Aksi Nyata di lapangan + Landasan Konsep Modul 1–5 + Refleksi perubahan diri yang jujur.",
+        keywords: [
+          ["Bobot 20%", "Laporan UAS berbobot 20% sesuai RPS Minggu 16."],
+          ["3 Unsur Emas", "Aksi Nyata Kolaboratif + Analisis Konsep Modul + Refleksi Diri Jujur."],
+          ["Rubrik ≥ 81", "Wawasan luas, terorganisir fokus, contoh & rujukan modul tepat, tata bahasa Indonesia baik."],
+          ["Tahap 'Bagikan'", "Wujud nyata moda belajar terakhir: membagikan dampak positif ke komunitas."]
+        ],
+        points: [
+          { icon: "📋", bg: "#f0fdf4", title: "6 Bab Laporan Rapi", items: ["1. Judul · 2. Masalah Nyata · 3. Konsep Modul 1–5.", "4. Dokumentasi · 5. Dampak Sebelum–Sesudah · 6. Refleksi Diri."] },
+          { icon: "🏆", bg: "#fef3c7", title: "Target Rubrik RPS ≥ 81", items: ["Hindari laporan cuma tempel foto tanpa teori.", "Kaitkan minimal 2–3 konsep KP2 secara akurat."] },
+          { icon: "🌱", bg: "#e0f2fe", title: "Dampak Berkelanjutan", items: ["Mitra/komunitas terlibat aktif (solidaritas setara).", "Catat perubahan cara pandang dari Minggu 1 ke 16."] }
+        ],
+        extraSlides: [
+          { kicker: "Panduan Rubrik RPS", title: "Perbedaan Laporan Nilai 'Sangat Baik (≥ 81)'", icon: "🏅", sub: "Fokus · Elaborasi Luas · Rujukan Tepat · Tata Bahasa Efektif", bullets: ["<strong>Sangat Baik (≥ 81):</strong> Wawasan luas, terorganisir rapi, contoh &amp; rujukan modul akurat.", "<strong>Baik (71–80):</strong> Alasan rasional jelas, ide berkembang cukup baik.", "<strong>Cukup (51–70):</strong> Contoh memadai tetapi struktur &amp; tata bahasa perlu dibenahi."] }
+        ],
+        analogy: "Foto kegiatan tanpa analisis teori ibarat <strong>tubuh tanpa jiwa</strong>; teori panjang tanpa aksi lapangan ibarat <strong>janji tanpa bukti</strong>. Laporan UAS menyatukan keduanya.",
+        tokoh: ["Rubrik Penugasan & Ujian RPS (hlm. 12–13)"],
+        lab: { type: "uas-checklist", title: "Ceklist Kelayakan + Salin Template UAS", desc: "Pastikan laporan siap meraih Grade 'Sangat Baik (≥ 81)':" },
+        rps: ["Finalisasi dan pengumpulan Laporan UAS Aksi Nyata KP2 (Bobot 20%)", "Presentasi/evaluasi berdasar Rubrik Penugasan RPS"],
+        reflection: "Kilas balik 16 minggu: kebiasaan baru atau cara pandang apa dari kuliah KP2 yang paling ingin Anda teruskan?",
+        quiz: [
+          { q: "Agar Laporan UAS meraih kategori 'Sangat Baik (≥ 81)' di Rubrik RPS, hal apa yang paling menentukan?", opts: ["Minimal 100 halaman tanpa analisis", "Wawasan luas, organisasi fokus, elaborasi contoh nyata & rujukan konsep tepat, plus bahasa Indonesia efektif", "Cukup kumpulkan foto selfie", "Banyak istilah asing tanpa arti"], ans: 1, exp: "Rubrik RPS menilai ketajaman wawasan, keruntutan organisasi, ketepatan rujukan contoh, dan tata bahasa." }
+        ]
+      }
+    ];
+
+    const STORE_KEY = "kp2_deck_v4";
+    let state = {
+      view: "home",
+      week: 1,
+      tab: "poin",
+      completed: [],
+      quizAnswers: {},
+      reflections: {},
+      activeKw: 0,
+      fcIndex: 0,
+      fcFlipped: false,
+      presOpen: false,
+      slide: 0,
+      highlighted: {},
+      search: ""
+    };
+
+    try {
+      const saved = localStorage.getItem(STORE_KEY);
+      if (saved) state = { ...state, ...JSON.parse(saved), presOpen: false };
+    } catch (e) {}
+
+    function save() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    function esc(s) {
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+    function quizStats() {
+      let total = 0, correct = 0;
+      SESSIONS.forEach(s => s.quiz.forEach((q, qi) => {
+        total++;
+        if (state.quizAnswers[`w${s.week}_q${qi}`] === q.ans) correct++;
+      }));
+      return { total, correct };
+    }
+
+    // Dinamis membangun daftar slide per sesi (7 s.d. 10 slide, disesuaikan tiap minggu!)
+    function buildSlidesForSession(s) {
+      const slides = [];
+      slides.push({ kind: "hero" });
+      slides.push({ kind: "keywords" });
+      slides.push({ kind: "analogy" });
+      // Setiap poin utama mendapat fokus besar: 3 kartu poin ringkas + slide ekstra khusus topik minggu itu
+      slides.push({ kind: "points" });
+      (s.extraSlides || []).forEach(ex => slides.push({ kind: "extra", data: ex }));
+      slides.push({ kind: "infographic" });
+      slides.push({ kind: "lab" });
+      slides.push({ kind: "reflection" });
+      s.quiz.forEach((q, qi) => slides.push({ kind: "quiz", qIndex: qi, qData: q }));
+      return slides;
+    }
+
+    function renderSidebar() {
+      const q = (state.search || "").trim().toLowerCase();
+      const list = document.getElementById("navList");
+      const order = ["m1", "m2", "ev", "m3", "m4", "m5"];
+      let html = "";
+      order.forEach(mKey => {
+        const t = THEMES[mKey];
+        const items = SESSIONS.filter(s => {
+          if (s.mod !== mKey) return false;
+          if (!q) return true;
+          return `${s.week} ${s.title} ${s.bigIdea} ${s.keywords.map(k => k.join(" ")).join(" ")} ${s.tokoh.join(" ")}`.toLowerCase().includes(q);
+        });
+        if (!items.length) return;
+        html += `<div class="mod-label"><span class="dot" style="background:${t.color};"></span>${t.name}</div>`;
+        items.forEach(s => {
+          const act = state.view === "session" && state.week === s.week;
+          const done = state.completed.includes(s.week);
+          html += `
+            <button class="week-btn ${act ? "active" : ""}" data-week="${s.week}" style="${act ? `border-color:${t.color}; background:${t.soft};` : ""}">
+              <span class="w-num" style="background:${done ? "#10b981" : t.color};">M${s.week}</span>
+              <span class="w-title">${esc(s.title)}</span>
+              ${done ? `<span class="w-done">✓</span>` : ""}
+            </button>
+          `;
+        });
+      });
+      if (!html) html = `<p style="font-size:0.84rem; color:var(--light); padding:8px;">Tidak ada hasil untuk "${esc(state.search)}".</p>`;
+      list.innerHTML = html;
+
+      list.querySelectorAll(".week-btn").forEach(b => b.addEventListener("click", () => {
+        state.view = "session"; state.week = Number(b.dataset.week); state.tab = "poin"; state.activeKw = 0;
+        save(); document.getElementById("sidebar").classList.remove("open"); render(); window.scrollTo({ top: 0, behavior: "smooth" });
+      }));
+
+      const done = state.completed.length;
+      document.getElementById("progCount").textContent = `${done} / 16`;
+      document.getElementById("progFill").style.width = `${Math.round((done / 16) * 100)}%`;
+      const st = quizStats();
+      document.getElementById("quizScore").textContent = `Kuis: ${st.correct}/${st.total} benar`;
+      document.getElementById("btnHome").classList.toggle("active", state.view === "home");
+      document.getElementById("btnFlashcards").classList.toggle("active", state.view === "flashcards");
+      document.getElementById("btnAllQuiz").classList.toggle("active", state.view === "allquiz");
+    }
+
+    function renderHome() {
+      const st = quizStats();
+      const totalSlidesAll = SESSIONS.reduce((acc, s) => acc + buildSlidesForSession(s).length, 0);
+      const cards = SESSIONS.map(s => {
+        const th = THEMES[s.mod];
+        const done = state.completed.includes(s.week);
+        const sCount = buildSlidesForSession(s).length;
+        return `
+          <div class="road-card" data-open="${s.week}">
+            <div class="road-stripe" style="background:${th.color};"></div>
+            <div class="road-top">
+              <span class="badge" style="background:${th.soft}; color:${th.color};">Minggu ${s.week} · ${s.weight}</span>
+              <span style="font-size:0.74rem; font-weight:700; color:${done ? "#10b981" : "#64748b"};">${done ? "✓ Selesai" : `${sCount} Slide`}</span>
+            </div>
+            <div class="road-mini-svg">${getIllustration(s.week)}</div>
+            <h4>${esc(s.title)}</h4>
+            <div class="road-actions">
+              <span style="font-size:0.74rem; color:var(--light);">${esc(s.ref)}</span>
+              <button class="mini-pres-btn" data-pres-week="${s.week}">📽️ ${sCount} Slide</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <section class="panel hero-banner">
+          <div>
+            <div class="hero-chips">
+              <span class="hero-chip">U205 · 2 SKS</span>
+              <span class="hero-chip">${totalSlidesAll} Slide Presentasi</span>
+              <span class="hero-chip">Font Proyektor Besar</span>
+            </div>
+            <h1>Portal Kuliah &amp; Deck Presentasi KP2 (16 Sesi)</h1>
+            <p style="margin:0 0 16px; color:rgba(255,255,255,0.92);">Jumlah slide tiap sesi disesuaikan kedalaman materi (<strong>7–10 slide per minggu</strong>) dengan ukuran font besar, ilustrasi penuh warna, &amp; simulasi langsung di kelas.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:9px;">
+              <button class="btn" style="background:#fff; color:#4f46e5; border:none;" id="goPresHome">📽️ Buka Slide Presentasi</button>
+              <button class="btn" style="background:rgba(255,255,255,0.18); color:#fff; border-color:rgba(255,255,255,0.4);" id="goM1">📖 Mulai Minggu 1</button>
+              <button class="btn" style="background:rgba(255,255,255,0.18); color:#fff; border-color:rgba(255,255,255,0.4);" id="goQz">⚡ Kuis (${st.correct}/${st.total})</button>
+            </div>
+          </div>
+          <div class="hero-illus">${HERO_SVG}</div>
+        </section>
+
+        <section class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+            <h2 style="margin:0; font-size:1.25rem;">🌈 Peta Visual 16 Sesi (Klik Kartu = Materi · Klik 📽️ = Slide Kelas)</h2>
+          </div>
+          <div class="roadmap-grid">${cards}</div>
+        </section>
+      `;
+    }
+
+    function renderLabHtml(s) {
+      const t = s.lab.type;
+      if (t === "evolution-balance") {
+        return `
+          <div style="display:grid; gap:10px; margin:10px 0;">
+            <label style="font-size:1.02rem;">⚙️ Materi: <strong id="vM">9</strong>/10 <input id="sM" type="range" min="1" max="10" value="9" style="width:100%; accent-color:#f59e0b;"></label>
+            <label style="font-size:1.02rem;">🧭 Mental: <strong id="vE">3</strong>/10 <input id="sE" type="range" min="1" max="10" value="3" style="width:100%; accent-color:#10b981;"></label>
+            <label style="font-size:1.02rem;">🛑 Spiritual: <strong id="vS">2</strong>/10 <input id="sS" type="range" min="1" max="10" value="2" style="width:100%; accent-color:#f43f5e;"></label>
+          </div>
+          <div class="lab-out" id="evoOut"></div>
+        `;
+      }
+      if (t === "brain-mindful") {
+        return `
+          <div class="lab-pills">
+            <button class="lab-pill active" id="bLow">⚡ Jalur Bawah</button>
+            <button class="lab-pill" id="bHigh">🧠 Jalur Atas</button>
+            <button class="lab-pill" id="bTimer" style="border-color:#059669; color:#059669;">🌬️ Timer Hening 30 Detik</button>
+          </div>
+          <div class="lab-out" id="brainOut"><strong>Kasus: Teman membentak saat kerja kelompok.</strong><br>⚡ <em>Jalur Bawah:</em> Amigdala bereaksi cepat dalam milidetik → membalas lebih keras → kelompok retak.</div>
+        `;
+      }
+      if (t === "zerosum-compare") {
+        return `
+          <table class="mini-table">
+            <thead><tr><th>Aspek</th><th>Kompetitif (Hukum Rimba)</th><th>Kooperatif (Peradaban Baru)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Logika</strong></td><td>Zero-Sum (Saya menang = Anda kalah)</td><td style="background:#ecfdf5;">Non-Zero-Sum (Tumbuh bersama)</td></tr>
+              <tr><td><strong>Institusi</strong></td><td>Ekstraktif (untungkan segelintir elite)</td><td style="background:#ecfdf5;">Inklusif (peluang &amp; hukum setara)</td></tr>
+              <tr><td><strong>Arti Kaya</strong></td><td>Tumpukan harta &amp; gengsi</td><td style="background:#ecfdf5;">Materi cukup + Batin tenang + Martabat</td></tr>
+            </tbody>
+          </table>
+        `;
+      }
+      if (t === "uas-checklist") {
+        return `
+          <div style="display:grid; gap:8px; margin-bottom:12px;">
+            <label><input type="checkbox"> Isu lapangan &amp; data awal jelas.</label>
+            <label><input type="checkbox"> Memakai minimal 2–3 konsep Modul 1–5 secara tepat.</label>
+            <label><input type="checkbox"> Aksi Nyata bersifat kemitraan/solidaritas setara.</label>
+            <label><input type="checkbox"> Ada refleksi jujur perubahan diri + bahasa EYD rapi (target ≥ 81).</label>
+          </div>
+          <button class="btn btn-dark" id="copyUasBtn">📋 Salin Template Kerangka UAS</button>
+          <span id="uasMsg" style="margin-left:8px; font-weight:700; color:#10b981;"></span>
+        `;
+      }
+      const PRESETS = {
+        "ten-traits": [["1. Harmonis","Rukun dengan alam, sesama, & menerima diri."],["2. Respek","Manusia & alam adalah tujuan mulia, bukan alat."],["3. Mulia","Bersih raga, hati, tutur kata, & perilaku."],["4. Sunya","Batin jernih bebas ego → menolong tanpa pamrih."],["5. Bahagia","Sukacita bermakna lewat karya & relasi hangat."],["6. Antusias","Bersemangat kuliah/kerja sebagai jalan melayani."],["7. Damai","Bebas bullying & konflik menang-kalah."],["8. Sederhana","Hidup wajar, lepas dari gengsi palsu."],["9. Etika Publik","Taat antre & jujur meski tanpa diawasi."],["10. Kebersamaan","Sukses sejati baru utuh saat dinikmati bersama."]],
+        "three-pillars": [["Pilar 1: Diri","Krisis: Burnout, putus asa, adiksi. Solusi: jaga fisik-mental & harga diri saat gagal."],["Pilar 2: Manusia","Krisis: Bullying & rasisme. Solusi: sapa petugas kebersihan setara dengan pimpinan."],["Pilar 3: Makhluk","Krisis: Sampah plastik & satwa anjlok 73%. Solusi: kurangi plastik & konsumsi minim derita."]],
+        "dignity-lens": [["Saat Nilai Gagal","Ego: Panik & salahkan dosen. | Batin Bermartabat: Evaluasi tenang & tetap semangat belajar."],["Saat Dihina","Ego: Balas sindir di medsos. | Batin Bermartabat: Tenang mendengar tanpa terseret emosi."],["Saat Dipuji","Ego: Merasa paling hebat. | Batin Bermartabat: Rendah hati, sadar ini kerja tim."]],
+        "ostrom-ten": [["1–4 Batin & Sosial","Hidup Bersama · Jaya Bersama (adil) · Kaya Bersama (martabat) · Bahagia Bersama."],["5–6 Kesadaran","Tenang Bersama (bebas serakah-benci-bodoh) · Sadar Bersama (saling mencerahkan)."],["7–10 Aset & Puncak","Milik Bersama · Perolehan Bersama · Berkah Bersama · Sukses Bersama."],["8 Prinsip Ostrom","Batas jelas · Aturan lokal · Musyawarah · Pantau adil · Sanksi bertingkat · Resolusi cepat."]],
+        "uts-prep": [["Kisi #1 (Bab 1)","Ketimpangan Evolusi: teknologi cepat, mental & spiritual tertinggal."],["Kisi #2 (Bab 2)","Having (barang/titel) vs Being (10 karakter batin & perilaku)."],["Kisi #3 (Bab 3)","3 Pilar + Degradasi diri, Dehumanisasi, & Ekosida."],["Kisi #4 (Mod 2)","10 Kebersamaan · Low/High Road · Ekonomi Donat · Commons Ostrom · Kritik Meritokrasi."]],
+        "film-worksheet": [["1. Martabat","Tokoh mana yang martabatnya paling diremehkan dan apa penyebabnya?"],["2. Jalur Emosi","Adegan mana menunjukkan amarah Low Road vs ketenangan High Road?"],["3. Tembok Sosial","Tembok ras/kelas/agama apa yang tampak & bagaimana cara meruntuhkannya?"]],
+        "walls-deconstruct": [["Tembok Suku/Ras","Bias otomatis & rekrutmen 'orang dalam'. Solusi: kerja tim setara langsung geser bias otak."],["Tembok Keyakinan","Klaim eksklusif sempit. Solusi: Pluralisme Aktif lewat dialog & aksi sosial bersama."],["Tembok Kelas","Mitos meritokrasi lupa start awal tak sama (~80% faktor non-merit). Solusi: Ekonomi Inklusif."]],
+        "strategy-sim": [["Kasus Kampus","Individu: sadari bias + Damai Tenang. Relasi: kelompok setara Jigsaw. Sistem: acak kelompok adil."],["4 Pilar Cukup","Pangan utuh · Sandang rapi tak ikut fast fashion · Papan bersih · Transportasi utamakan fungsi."]],
+        "circles-of-care": [["1. Keluarga","Kasih tulus tanpa pamrih & rasa aman awal."],["2. Komunitas","Ramah pada tetangga & jujur melayani lewat profesi."],["3. Bangsa","Cinta tanah air inklusif tanpa membenci bangsa lain."],["4. Umat Manusia","Identitas global: dunia satu keluarga."],["5. Semesta","Hewan, tumbuhan, & ekosistem sebagai saudara satu bumi raya."]],
+        "debate-arena": [["Mosi 1: Kompetisi = Inovasi?","Fakta: Internet & GPS lahir dari riset publik; kompetisi ekstrem memicu stres & curang. Sintesis: kalahkan keterbatasan diri sendiri."],["Mosi 2: Hukum Rimba Wajar?","Fakta: Martin Nowak buktikan evolusi butuh kooperasi; dinosaurus terkuat pun punah. Beradab = melampaui sifat buas."]],
+        "action-builder": [["Isu Kesepian Kampus","Buat 'Ruang Teh & Cerita' tanpa HP (Third Place) + latihan mendengar aktif."],["Isu Sampah Acara","Aturan wajib tumbler panitia & salurkan makanan layak ke warga."],["Isu UMKM Sekitar","Mahasiswa IT/Desain bermitra setara bantu foto produk & QRIS bersama warga."]],
+        "biocentric-3": [["1. Melindungi","Pindahkan serangga kecil di jalan, siram tanaman layu, kurangi plastik."],["2. Mengasihi","Peka bahwa hewan & pohon sekitar juga merindukan ruang aman untuk tumbuh."],["3. Memuliakan","Amati bunga, langit, atau burung 2 menit secara hening (sunya) tanpa merusak."]]
+      };
+      const items = PRESETS[t] || [["Info", "Eksplorasi konsep sesi ini."]];
+      return `
+        <div class="lab-pills">${items.map((x, i) => `<button class="lab-pill ${i===0?"active":""}" data-lp="${i}">${esc(x[0])}</button>`).join("")}</div>
+        <div class="lab-out" id="lpOut"><strong>${esc(items[0][0])}:</strong> ${esc(items[0][1])}</div>
+      `;
+    }
+
+    function bindLab(s, rootEl) {
+      const t = s.lab.type;
+      const scope = rootEl || document;
+      if (t === "evolution-balance") {
+        const sM = scope.querySelector("#sM"), sE = scope.querySelector("#sE"), sS = scope.querySelector("#sS");
+        const out = scope.querySelector("#evoOut");
+        if (!sM || !out) return;
+        const upd = () => {
+          const m = +sM.value, e = +sE.value, sp = +sS.value;
+          scope.querySelector("#vM").textContent = m;
+          scope.querySelector("#vE").textContent = e;
+          scope.querySelector("#vS").textContent = sp;
+          const gap = m - (e + sp) / 2;
+          out.innerHTML = gap >= 4
+            ? `<strong style="color:#e11d48;">⚠️ Ketimpangan Tinggi!</strong> Teknologi ngebut (${m}/10), tapi mental (${e}/10) &amp; spiritual (${sp}/10) tertinggal → rawan stres &amp; krisis.`
+            : `<strong style="color:#059669;">✅ Seimbang!</strong> Materi (${m}/10) dikendalikan mental (${e}/10) &amp; nilai spiritual (${sp}/10).`;
+        };
+        [sM, sE, sS].forEach(el => el.addEventListener("input", upd));
+        upd();
+      } else if (t === "brain-mindful") {
+        const out = scope.querySelector("#brainOut");
+        const bL = scope.querySelector("#bLow"), bH = scope.querySelector("#bHigh"), bT = scope.querySelector("#bTimer");
+        if (!bL || !out) return;
+        let tid = null;
+        bL.addEventListener("click", () => {
+          clearInterval(tid); [bL,bH,bT].forEach(x=>x.classList.remove("active")); bL.classList.add("active");
+          out.innerHTML = `<strong>Kasus: Teman membentak saat kerja kelompok.</strong><br>⚡ <em>Jalur Bawah:</em> Amigdala bereaksi cepat dalam milidetik → membalas lebih keras → kelompok retak.`;
+        });
+        bH.addEventListener("click", () => {
+          clearInterval(tid); [bL,bH,bT].forEach(x=>x.classList.remove("active")); bH.classList.add("active");
+          out.innerHTML = `<strong>Kasus: Teman membentak saat kerja kelompok.</strong><br>🧠 <em>Jalur Atas (Reappraisal):</em> Tarik napas → <em>"Mungkin ia lelah lembur, bukan membenciku"</em> → ajak diskusi tenang.`;
+        });
+        bT.addEventListener("click", () => {
+          clearInterval(tid); [bL,bH,bT].forEach(x=>x.classList.remove("active")); bT.classList.add("active");
+          let sec = 30;
+          const tick = () => {
+            if (sec <= 0) { clearInterval(tid); out.innerHTML = `<strong style="color:#059669;">🌿 Hening Selesai!</strong> Bawa ketenangan ini ke dalam interaksi hari ini.`; return; }
+            out.innerHTML = `<strong>🌬️ Napas Sadar (${sec} detik)</strong><br>${sec % 6 >= 3 ? "Tarik napas pelan lewat hidung..." : "Hembuskan perlahan, lepaskan tegang..."}`;
+            sec--;
+          };
+          tick(); tid = setInterval(tick, 1000);
+        });
+      } else if (t === "uas-checklist") {
+        const btn = scope.querySelector("#copyUasBtn");
+        if (!btn) return;
+        btn.addEventListener("click", () => {
+          const tpl = `LAPORAN AKSI NYATA UAS KP2 (U205)\n1. Judul & Lokasi\n2. Masalah Nyata (Data/Observasi)\n3. Landasan Konsep Modul 1–5\n4. Pelaksanaan Aksi (Solidaritas Setara + Foto)\n5. Dampak Sebelum–Sesudah\n6. Refleksi Transformasi Diri`;
+          navigator.clipboard?.writeText(tpl).catch(()=>{});
+          scope.querySelector("#uasMsg").textContent = "✓ Template disalin!";
+        });
+      } else {
+        const btns = scope.querySelectorAll("[data-lp]");
+        const out = scope.querySelector("#lpOut");
+        if (!btns.length || !out) return;
+        const PRESETS_TEXT = {
+          "ten-traits": [["1. Harmonis","Rukun dengan alam, sesama, & menerima diri."],["2. Respek","Manusia & alam adalah tujuan mulia, bukan alat."],["3. Mulia","Bersih raga, hati, tutur kata, & perilaku."],["4. Sunya","Batin jernih bebas ego → menolong tanpa pamrih."],["5. Bahagia","Sukacita bermakna lewat karya & relasi hangat."],["6. Antusias","Bersemangat kuliah/kerja sebagai jalan melayani."],["7. Damai","Bebas bullying & konflik menang-kalah."],["8. Sederhana","Hidup wajar, lepas dari gengsi palsu."],["9. Etika Publik","Taat antre & jujur meski tanpa diawasi."],["10. Kebersamaan","Sukses sejati baru utuh saat dinikmati bersama."]],
+          "three-pillars": [["Pilar 1: Diri","Krisis: Burnout, putus asa, adiksi. Solusi: jaga fisik-mental & harga diri saat gagal."],["Pilar 2: Manusia","Krisis: Bullying & rasisme. Solusi: sapa petugas kebersihan setara dengan pimpinan."],["Pilar 3: Makhluk","Krisis: Sampah plastik & satwa anjlok 73%. Solusi: kurangi plastik & konsumsi minim derita."]],
+          "dignity-lens": [["Saat Nilai Gagal","Ego: Panik & salahkan dosen. | Batin Bermartabat: Evaluasi tenang & tetap semangat belajar."],["Saat Dihina","Ego: Balas sindir di medsos. | Batin Bermartabat: Tenang mendengar tanpa terseret emosi."],["Saat Dipuji","Ego: Merasa paling hebat. | Batin Bermartabat: Rendah hati, sadar ini kerja tim."]],
+          "ostrom-ten": [["1–4 Batin & Sosial","Hidup Bersama · Jaya Bersama (adil) · Kaya Bersama (martabat) · Bahagia Bersama."],["5–6 Kesadaran","Tenang Bersama (bebas serakah-benci-bodoh) · Sadar Bersama (saling mencerahkan)."],["7–10 Aset & Puncak","Milik Bersama · Perolehan Bersama · Berkah Bersama · Sukses Bersama."],["8 Prinsip Ostrom","Batas jelas · Aturan lokal · Musyawarah · Pantau adil · Sanksi bertingkat · Resolusi cepat."]],
+          "uts-prep": [["Kisi #1 (Bab 1)","Ketimpangan Evolusi: teknologi cepat, mental & spiritual tertinggal."],["Kisi #2 (Bab 2)","Having (barang/titel) vs Being (10 karakter batin & perilaku)."],["Kisi #3 (Bab 3)","3 Pilar + Degradasi diri, Dehumanisasi, & Ekosida."],["Kisi #4 (Mod 2)","10 Kebersamaan · Low/High Road · Ekonomi Donat · Commons Ostrom · Kritik Meritokrasi."]],
+          "film-worksheet": [["1. Martabat","Tokoh mana yang martabatnya paling diremehkan dan apa penyebabnya?"],["2. Jalur Emosi","Adegan mana menunjukkan amarah Low Road vs ketenangan High Road?"],["3. Tembok Sosial","Tembok ras/kelas/agama apa yang tampak & bagaimana cara meruntuhkannya?"]],
+          "walls-deconstruct": [["Tembok Suku/Ras","Bias otomatis & rekrutmen 'orang dalam'. Solusi: kerja tim setara langsung geser bias otak."],["Tembok Keyakinan","Klaim eksklusif sempit. Solusi: Pluralisme Aktif lewat dialog & aksi sosial bersama."],["Tembok Kelas","Mitos meritokrasi lupa start awal tak sama (~80% faktor non-merit). Solusi: Ekonomi Inklusif."]],
+          "strategy-sim": [["Kasus Kampus","Individu: sadari bias + Damai Tenang. Relasi: kelompok setara Jigsaw. Sistem: acak kelompok adil."],["4 Pilar Cukup","Pangan utuh · Sandang rapi tak ikut fast fashion · Papan bersih · Transportasi utamakan fungsi."]],
+          "circles-of-care": [["1. Keluarga","Kasih tulus tanpa pamrih & rasa aman awal."],["2. Komunitas","Ramah pada tetangga & jujur melayani lewat profesi."],["3. Bangsa","Cinta tanah air inklusif tanpa membenci bangsa lain."],["4. Umat Manusia","Identitas global: dunia satu keluarga."],["5. Semesta","Hewan, tumbuhan, & ekosistem sebagai saudara satu bumi raya."]],
+          "debate-arena": [["Mosi 1: Kompetisi = Inovasi?","Fakta: Internet & GPS lahir dari riset publik; kompetisi ekstrem memicu stres & curang. Sintesis: kalahkan keterbatasan diri sendiri."],["Mosi 2: Hukum Rimba Wajar?","Fakta: Martin Nowak buktikan evolusi butuh kooperasi; dinosaurus terkuat pun punah. Beradab = melampaui sifat buas."]],
+          "action-builder": [["Isu Kesepian Kampus","Buat 'Ruang Teh & Cerita' tanpa HP (Third Place) + latihan mendengar aktif."],["Isu Sampah Acara","Aturan wajib tumbler panitia & salurkan makanan layak ke warga."],["Isu UMKM Sekitar","Mahasiswa IT/Desain bermitra setara bantu foto produk & QRIS bersama warga."]],
+          "biocentric-3": [["1. Melindungi","Pindahkan serangga kecil di jalan, siram tanaman layu, kurangi plastik."],["2. Mengasihi","Peka bahwa hewan & pohon sekitar juga merindukan ruang aman untuk tumbuh."],["3. Memuliakan","Amati bunga, langit, atau burung 2 menit secara hening (sunya) tanpa merusak."]]
+        };
+        btns.forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.lp);
+            btns.forEach(x => x.classList.remove("active"));
+            btn.classList.add("active");
+            const item = PRESETS_TEXT[t][idx];
+            out.innerHTML = `<strong>${esc(item[0])}:</strong> ${esc(item[1])}`;
+          });
+        });
+      }
+    }
+
+    function renderSession(s) {
+      const th = THEMES[s.mod];
+      const done = state.completed.includes(s.week);
+      const kwIdx = Math.min(state.activeKw || 0, s.keywords.length - 1);
+      const savedRef = state.reflections[s.week] || "";
+      const totalS = buildSlidesForSession(s).length;
+      const tabs = [
+        { id: "poin", label: "✨ Keyword & Poin Visual" },
+        { id: "lab", label: "🎮 Simulasi & Refleksi" },
+        { id: "kuis", label: `✅ Kuis (${s.quiz.length})` }
+      ];
+
+      let body = "";
+      if (state.tab === "poin") {
+        body = `
+          <div class="section-kicker">🔑 Klik Keyword untuk Arti Singkat</div>
+          <div class="kw-cloud">
+            ${s.keywords.map((k, i) => `
+              <button class="kw-btn ${i === kwIdx ? "active" : ""}" data-kw="${i}" style="${i === kwIdx ? `background:${th.color};` : `border-color:${th.color}40;`}">${esc(k[0])}</button>
+            `).join("")}
+          </div>
+          <div class="kw-def-box" id="kwDefBox" style="border-color:${th.color};">
+            <strong>${esc(s.keywords[kwIdx][0])}:</strong> ${esc(s.keywords[kwIdx][1])}
+          </div>
+
+          <div class="section-kicker">📌 3 Poin Inti Sesi Ini</div>
+          <div class="point-grid">
+            ${s.points.map(pt => `
+              <div class="point-card">
+                <div class="point-icon" style="background:${pt.bg};">${pt.icon}</div>
+                <h4>${esc(pt.title)}</h4>
+                <ul>${pt.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="visual-pair">
+            <div class="visual-card" style="background:#fffbeb; border-color:#fde68a;">
+              <div class="section-kicker" style="color:#b45309;">💡 Ilustrasi Analogi</div>
+              ${getAnalogySvg(s.week)}
+              <p style="margin:0; font-size:0.9rem;">${s.analogy}</p>
+            </div>
+            <div class="visual-card" style="background:#f8fafc;">
+              <div class="section-kicker">📊 Infografis &amp; Tokoh Kunci</div>
+              ${getInfographicSvg(s.week)}
+              <div class="tokoh-row">
+                ${s.tokoh.map(tk => `<span class="tokoh-chip">${esc(tk)}</span>`).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.tab === "lab") {
+        body = `
+          <div class="lab-card">
+            <div class="section-kicker" style="color:${th.color};">🎮 ${esc(s.lab.title)}</div>
+            <p style="margin:0 0 8px; font-size:0.9rem; color:var(--muted);">${esc(s.lab.desc)}</p>
+            ${renderLabHtml(s)}
+          </div>
+          <div class="point-grid">
+            <div class="point-card">
+              <div class="point-icon" style="background:${th.soft};">🏫</div>
+              <h4>Agenda Kelas RPS (Bobot ${s.weight})</h4>
+              <ul>${s.rps.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
+            </div>
+            <div class="point-card">
+              <div class="point-icon" style="background:#fef3c7;">🪞</div>
+              <h4>Refleksi Pribadi</h4>
+              <p style="margin:0 0 6px; font-size:0.88rem; color:var(--muted);">${esc(s.reflection)}</p>
+              <textarea id="refBox" class="journal-box" placeholder="Tulis poin refleksi singkat Anda...">${esc(savedRef)}</textarea>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span id="refStat" style="font-size:0.8rem; color:#10b981; font-weight:700;">${savedRef ? "✓ Tersimpan" : ""}</span>
+                <button class="btn" id="copyRefBtn">📋 Salin</button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        body = `
+          <div>
+            ${s.quiz.map((q, qi) => {
+              const key = `w${s.week}_q${qi}`;
+              const chosen = state.quizAnswers[key], ansd = chosen !== undefined, ok = chosen === q.ans;
+              return `
+                <div class="quiz-box">
+                  <div style="font-weight:700; margin-bottom:4px;">${qi + 1}. ${esc(q.q)}</div>
+                  ${q.opts.map((o, oi) => {
+                    let cls = ansd ? (oi === q.ans ? "correct" : oi === chosen ? "wrong" : "") : "";
+                    return `<button class="quiz-opt ${cls}" data-q="${qi}" data-o="${oi}"><strong>${String.fromCharCode(65+oi)}.</strong><span>${esc(o)}</span></button>`;
+                  }).join("")}
+                  <div class="quiz-fb ${ansd ? (ok ? "show ok" : "show bad") : ""}">
+                    ${ansd ? (ok ? "✓ Tepat! " : `✗ Kunci: ${String.fromCharCode(65+q.ans)}. `) + esc(q.exp) : ""}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      return `
+        <article class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <span class="badge" style="background:${th.color}; color:#fff;">Minggu ${s.week} / 16</span>
+              <span class="badge" style="background:${th.soft}; color:${th.color};">${esc(s.ref)}</span>
+              <span class="badge" style="background:#f3f4f6; color:var(--text);">${esc(s.cpmk)} · ${s.weight}</span>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn" id="openDeckBtn" style="background:linear-gradient(135deg,#4f46e5,#0ea5e9); color:#fff; border:none;">📽️ Presentasikan (${totalS} Slide Besar)</button>
+              <button class="btn ${done ? "btn-done" : ""}" id="doneBtn">${done ? "✓ Selesai" : "○ Tandai Selesai"}</button>
+            </div>
+          </div>
+
+          <div class="session-hero" style="background:${th.grad};">
+            <div>
+              <span style="font-size:0.76rem; font-weight:800; color:${th.color}; text-transform:uppercase; letter-spacing:0.06em;">${esc(s.evalType)}</span>
+              <h1 class="session-title">${esc(s.title)}</h1>
+              <div class="big-idea">🎯 <strong>Inti 1 Kalimat:</strong> ${esc(s.bigIdea)}</div>
+            </div>
+            <div class="illus-box">${getIllustration(s.week)}</div>
+          </div>
+
+          <div class="tabs">
+            ${tabs.map(tb => `
+              <button class="tab-btn ${state.tab === tb.id ? "active" : ""}" data-tab="${tb.id}" style="${state.tab === tb.id ? `background:${th.color};` : ""}">${tb.label}</button>
+            `).join("")}
+          </div>
+
+          ${body}
+
+          <div class="footer-nav">
+            ${s.week > 1 ? `<button class="btn" id="prevBtn">← Minggu ${s.week - 1}</button>` : `<button class="btn" id="homeBackBtn">← Peta Utama</button>`}
+            ${s.week < 16 ? `<button class="btn btn-dark" id="nextBtn">Minggu ${s.week + 1} →</button>` : `<button class="btn btn-dark" id="allQBtn">⚡ Lihat Semua Kuis →</button>`}
+          </div>
+        </article>
+      `;
+    }
+
+    // ================= VARIABLE-LENGTH PROJECTOR PRESENTATION MODE =================
+    function renderPresentation() {
+      const root = document.getElementById("presRoot");
+      if (!state.presOpen) { root.innerHTML = ""; return; }
+      const s = SESSIONS.find(x => x.week === state.week) || SESSIONS[0];
+      const th = THEMES[s.mod];
+      const slides = buildSlidesForSession(s);
+      const total = slides.length;
+      const sl = Math.max(0, Math.min(total - 1, state.slide || 0));
+      state.slide = sl;
+      const cur = slides[sl];
+
+      let slideInner = "";
+      let slideBg = "#ffffff";
+      const foc = (id) => state.highlighted[`w${s.week}_s${sl}_${id}`] ? "is-focused" : "";
+
+      if (cur.kind === "hero") {
+        slideBg = th.grad;
+        slideInner = `
+          <div class="slide-split">
+            <div>
+              <div class="slide-kicker" style="color:${th.color};">Minggu ${s.week} · ${esc(s.ref)} · Bobot ${s.weight}</div>
+              <h1 class="slide-h1">${esc(s.title)}</h1>
+              <div class="big-idea pres-item ${foc("hero_idea")}" data-hi="hero_idea" style="font-size:clamp(1.18rem,1.8vw,1.58rem); padding:16px 20px; border-radius:16px;">
+                🎯 ${esc(s.bigIdea)}
+              </div>
+              <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px;">
+                ${s.keywords.map((k, ki) => `<span class="badge pres-item ${foc("hk_"+ki)}" data-hi="hk_${ki}" style="background:#fff; color:${th.color}; font-size:clamp(0.9rem,1.15vw,1.08rem); padding:7px 14px; border:1.5px solid transparent;"># ${esc(k[0])}</span>`).join("")}
+              </div>
+            </div>
+            <div class="slide-svg-frame">${getIllustration(s.week)}</div>
+          </div>
+        `;
+      } else if (cur.kind === "keywords") {
+        slideInner = `
+          <div>
+            <div class="slide-kicker" style="color:${th.color};">Kata Kunci · Minggu ${s.week} (Klik kartu untuk menyorot)</div>
+            <h2 class="slide-h2">4 Konsep Kunci Sesi Ini</h2>
+          </div>
+          <div class="slide-2cols">
+            ${s.keywords.map((k, idx) => `
+              <div class="slide-big-card pres-item ${foc("kw_"+idx)}" data-hi="kw_${idx}" style="border-color:${th.color}40; background:${idx % 2 === 0 ? th.soft : "#ffffff"};">
+                <strong style="color:${th.color};">${idx + 1}. ${esc(k[0])}</strong>
+                <p>${esc(k[1])}</p>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (cur.kind === "analogy") {
+        slideInner = `
+          <div class="slide-split even">
+            <div>
+              <div class="slide-kicker" style="color:#b45309;">💡 Analogi Visual Kelas</div>
+              <h2 class="slide-h2">Cara Mudah Memahaminya</h2>
+              <div class="slide-big-card pres-item ${foc("an_card")}" data-hi="an_card" style="background:#fffbeb; border-color:#fde68a;">
+                <p style="font-size:clamp(1.22rem,1.88vw,1.65rem); color:#0f172a;">${s.analogy}</p>
+              </div>
+            </div>
+            <div class="slide-svg-frame" style="background:#fffbeb; border-color:#fde68a;">
+              ${getAnalogySvg(s.week)}
+            </div>
+          </div>
+        `;
+      } else if (cur.kind === "points") {
+        slideInner = `
+          <div>
+            <div class="slide-kicker" style="color:${th.color};">Ringkasan Materi · Minggu ${s.week} (Klik poin untuk menyorot)</div>
+            <h2 class="slide-h2">3 Poin Inti yang Wajib Dikuasai</h2>
+          </div>
+          <div class="slide-3cols">
+            ${s.points.map((pt, pi) => `
+              <div class="slide-big-card pres-item ${foc("pt_"+pi)}" data-hi="pt_${pi}" style="background:${pt.bg}; border-color:rgba(15,23,42,0.08);">
+                <div style="font-size:clamp(1.9rem,2.6vw,2.4rem); margin-bottom:6px;">${pt.icon}</div>
+                <strong>${esc(pt.title)}</strong>
+                <ul class="slide-bullets" style="font-size:clamp(1.12rem,1.45vw,1.36rem); margin-top:8px;">
+                  ${pt.items.map((it, ii) => `<li class="pres-bullet ${foc("pt_"+pi+"_"+ii)}" data-hi="pt_${pi}_${ii}">${esc(it)}</li>`).join("")}
+                </ul>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (cur.kind === "extra") {
+        const ex = cur.data;
+        slideInner = `
+          <div class="slide-split">
+            <div>
+              <div class="slide-kicker" style="color:${th.color};">${esc(ex.kicker)} (Klik poin untuk sorotan)</div>
+              <h2 class="slide-h2">${esc(ex.title)}</h2>
+              <ul class="slide-bullets" style="margin-top:12px;">
+                ${ex.bullets.map((b, bi) => `<li class="pres-bullet ${foc("ex_"+bi)}" data-hi="ex_${bi}"><span>${b}</span></li>`).join("")}
+              </ul>
+            </div>
+            <div class="slide-svg-frame" style="background:${th.soft}; border-color:${th.color}30;">
+              ${makeSpotlightSvg(ex.icon, ex.title, ex.sub, th.soft, th.color)}
+            </div>
+          </div>
+        `;
+      } else if (cur.kind === "infographic") {
+        slideInner = `
+          <div>
+            <div class="slide-kicker" style="color:${th.color};">Bukti Sains &amp; Agenda RPS (Klik kartu untuk menyorot)</div>
+            <h2 class="slide-h2">Mengapa Gagasan Ini Terbukti Nyata?</h2>
+          </div>
+          <div class="slide-split">
+            <div class="slide-svg-frame" style="background:#f8fafc;">${getInfographicSvg(s.week)}</div>
+            <div style="display:grid; gap:12px;">
+              ${s.tokoh.map((tk, ti) => `
+                <div class="slide-big-card pres-item ${foc("tk_"+ti)}" data-hi="tk_${ti}" style="border-color:${th.color}40; background:${th.soft}; padding:14px 18px;">
+                  <strong style="color:${th.color}; margin:0;">🔬 ${esc(tk)}</strong>
+                </div>
+              `).join("")}
+              <div class="slide-big-card pres-item ${foc("rps_box")}" data-hi="rps_box" style="background:#f8fafc; padding:14px 18px;">
+                <strong>🏫 Agenda RPS (${esc(s.evalType)})</strong>
+                <p>${esc(s.rps.join(" · "))}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (cur.kind === "lab") {
+        slideInner = `
+          <div>
+            <div class="slide-kicker" style="color:${th.color};">Aktivitas Kelas Interaktif</div>
+            <h2 class="slide-h2">${esc(s.lab.title)}</h2>
+          </div>
+          <div class="lab-card" style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+            <p class="slide-big-text" style="margin:0 0 14px;">${esc(s.lab.desc)}</p>
+            <div id="presLabMount">${renderLabHtml(s)}</div>
+          </div>
+        `;
+      } else if (cur.kind === "reflection") {
+        slideInner = `
+          <div style="text-align:center; max-width:980px; margin:0 auto;">
+            <div style="font-size:clamp(2.4rem,3.8vw,3.3rem); margin-bottom:8px;">🪞</div>
+            <div class="slide-kicker" style="color:${th.color};">Diskusi &amp; Refleksi Kelas · Minggu ${s.week}</div>
+            <h2 class="slide-h1 pres-item ${foc("ref_q")}" data-hi="ref_q" style="font-size:clamp(1.65rem,2.85vw,2.5rem); line-height:1.3; margin:14px 0; padding:14px 20px; border-radius:20px; border:2px solid transparent;">
+              "${esc(s.reflection)}"
+            </h2>
+            <div class="pres-item ${foc("ref_rps")}" data-hi="ref_rps" style="margin-top:16px; background:${th.soft}; border-radius:16px; padding:14px 20px; display:inline-block; border:2px solid transparent;">
+              <strong style="color:${th.color}; font-size:clamp(1rem,1.35vw,1.22rem);">
+                Agenda RPS: ${esc(s.rps.join("  •  "))}
+              </strong>
+            </div>
+          </div>
+        `;
+      } else if (cur.kind === "quiz") {
+        const q = cur.qData, qi = cur.qIndex;
+        const key = `w${s.week}_q${qi}`;
+        const ch = state.quizAnswers[key], ansd = ch !== undefined, ok = ch === q.ans;
+        slideInner = `
+          <div>
+            <div class="slide-kicker" style="color:${th.color};">⚡ Voting Kuis Kelas · Soal ${qi + 1} dari ${s.quiz.length}</div>
+            <h2 class="slide-h2">${esc(q.q)}</h2>
+          </div>
+          <div style="max-width:1050px;">
+            ${q.opts.map((o, oi) => {
+              let cls = ansd ? (oi === q.ans ? "correct" : oi === ch ? "wrong" : "") : "";
+              return `<button class="quiz-opt ${cls}" data-pq="${qi}" data-po="${oi}"><strong>${String.fromCharCode(65+oi)}.</strong><span>${esc(o)}</span></button>`;
+            }).join("")}
+            <div class="quiz-fb ${ansd ? (ok ? "show ok" : "show bad") : ""}">
+              ${ansd ? (ok ? "✓ Jawaban Tepat! " : `✗ Kunci Jawaban: ${String.fromCharCode(65+q.ans)}. `) + esc(q.exp) : ""}
+            </div>
+          </div>
+        `;
+      }
+
+      const anyHighlighted = Object.keys(state.highlighted).some(k => k.startsWith(`w${s.week}_s${sl}_`) && state.highlighted[k]);
+
+      root.innerHTML = `
+        <div class="pres-overlay" style="--slide-accent:${th.color}; --slide-soft:${th.soft};">
+          <div class="pres-hud">
+            <select class="pres-select" id="presWeekSel">
+              ${SESSIONS.map(x => `<option value="${x.week}" ${x.week === s.week ? "selected" : ""}>Minggu ${x.week}: ${esc(x.title)} (${buildSlidesForSession(x).length} slide)</option>`).join("")}
+            </select>
+            <div class="pres-progress-pills">
+              ${slides.map((_, idx) => `<button class="pres-step ${sl === idx ? "active" : ""}" data-ps="${idx}">${idx + 1}</button>`).join("")}
+            </div>
+            <div style="display:flex; gap:8px;">
+              ${anyHighlighted ? `<button class="hud-btn" id="clearHiBtn">↺ Hapus Sorotan</button>` : ""}
+              <button class="hud-btn" id="presFsBtn">⛶ Layar Penuh</button>
+              <button class="hud-btn" id="presExitBtn">✕ Tutup</button>
+            </div>
+          </div>
+          <div class="pres-stage">
+            <div class="slide-canvas" style="background:${slideBg};">
+              ${slideInner}
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>KP2 · Minggu ${s.week}/16 · Klik poin untuk menyorot warna · Panah ← / → pindah slide</span>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <button class="hud-btn" id="slPrev">← Sebelumnya</button>
+              <strong style="color:#fff; font-size:1rem;">Slide ${sl + 1} / ${total}</strong>
+              <button class="hud-btn primary" id="slNext">${sl < total - 1 ? "Berikutnya →" : (s.week < 16 ? `Minggu ${s.week + 1} →` : "Selesai ✓")}</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("presExitBtn").addEventListener("click", () => { state.presOpen = false; renderPresentation(); });
+      const clrBtn = document.getElementById("clearHiBtn");
+      if (clrBtn) clrBtn.addEventListener("click", () => {
+        Object.keys(state.highlighted).forEach(k => { if (k.startsWith(`w${s.week}_s${sl}_`)) delete state.highlighted[k]; });
+        renderPresentation();
+      });
+      root.querySelectorAll("[data-hi]").forEach(el => el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const key = `w${s.week}_s${sl}_${el.dataset.hi}`;
+        state.highlighted[key] = !state.highlighted[key];
+        renderPresentation();
+      }));
+      document.getElementById("presFsBtn").addEventListener("click", () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
+        else document.exitFullscreen?.().catch(()=>{});
+      });
+      document.getElementById("presWeekSel").addEventListener("change", (e) => {
+        state.week = Number(e.target.value); state.slide = 0; state.view = "session"; save(); render();
+      });
+      root.querySelectorAll("[data-ps]").forEach(b => b.addEventListener("click", () => {
+        state.slide = Number(b.dataset.ps); renderPresentation();
+      }));
+      document.getElementById("slPrev").addEventListener("click", () => {
+        if (state.slide > 0) state.slide--;
+        else if (state.week > 1) {
+          state.week--;
+          state.slide = buildSlidesForSession(SESSIONS[state.week - 1]).length - 1;
+        }
+        renderPresentation();
+      });
+      document.getElementById("slNext").addEventListener("click", () => {
+        if (state.slide < total - 1) state.slide++;
+        else if (state.week < 16) { state.week++; state.slide = 0; }
+        else state.presOpen = false;
+        renderPresentation();
+      });
+
+      if (cur.kind === "lab") bindLab(s, document.getElementById("presLabMount"));
+      if (cur.kind === "quiz") {
+        root.querySelectorAll("[data-pq]").forEach(b => b.addEventListener("click", () => {
+          state.quizAnswers[`w${s.week}_q${b.dataset.pq}`] = Number(b.dataset.po);
+          save(); renderPresentation();
+        }));
+      }
+    }
+
+    function renderFlashcards() {
+      const c = FLASHCARDS[state.fcIndex];
+      return `
+        <section class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <div>
+              <h2 style="margin:0;">🃏 Kartu Keyword KP2 (${state.fcIndex + 1}/${FLASHCARDS.length})</h2>
+              <span style="font-size:0.86rem; color:var(--light);">Hafal konsep kunci dalam 1 kalimat singkat</span>
+            </div>
+            <button class="btn" id="shufBtn">🔀 Acak</button>
+          </div>
+          <div class="flashcard" id="fcBox">
+            <div style="font-size:1.45rem; font-weight:800; color:#4f46e5; margin-bottom:10px;">${esc(c.term)}</div>
+            ${state.fcFlipped
+              ? `<div style="font-size:1.08rem; max-width:54ch;">${esc(c.def)}</div><div style="font-size:0.8rem; color:var(--light); margin-top:14px;">👆 Klik untuk tutup</div>`
+              : `<div style="font-size:0.88rem; color:var(--light);">👆 Klik kartu untuk melihat arti singkat</div>`
+            }
+          </div>
+          <div class="footer-nav">
+            <button class="btn" id="fcPrev">← Sebelumnya</button>
+            <button class="btn btn-dark" id="fcFlip">${state.fcFlipped ? "Tutup" : "Lihat Arti"}</button>
+            <button class="btn" id="fcNext">Berikutnya →</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAllQuiz() {
+      const st = quizStats();
+      return `
+        <section class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
+            <div>
+              <h2 style="margin:0;">⚡ Bank Kuis Cepat (Minggu 1–16)</h2>
+              <span style="font-size:0.88rem; color:var(--light);">Skor saat ini: <strong>${st.correct}/${st.total} benar</strong></span>
+            </div>
+            <button class="btn" id="clearQuiz">↺ Ulangi Kuis</button>
+          </div>
+          ${SESSIONS.map(s => `
+            <div style="margin-bottom:18px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <strong style="color:${THEMES[s.mod].color};">Minggu ${s.week}: ${esc(s.title)}</strong>
+                <button class="nav-pill" data-jump="${s.week}">Buka Poin →</button>
+              </div>
+              ${s.quiz.map((q, qi) => {
+                const key = `w${s.week}_q${qi}`;
+                const ch = state.quizAnswers[key], ansd = ch !== undefined, ok = ch === q.ans;
+                return `
+                  <div class="quiz-box">
+                    <div style="font-weight:700;">${esc(q.q)}</div>
+                    ${q.opts.map((o, oi) => {
+                      let cls = ansd ? (oi === q.ans ? "correct" : oi === ch ? "wrong" : "") : "";
+                      return `<button class="quiz-opt ${cls}" data-aw="${s.week}" data-aq="${qi}" data-ao="${oi}"><strong>${String.fromCharCode(65+oi)}.</strong><span>${esc(o)}</span></button>`;
+                    }).join("")}
+                    <div class="quiz-fb ${ansd ? (ok ? "show ok" : "show bad") : ""}">
+                      ${ansd ? (ok ? "✓ Tepat! " : `✗ Kunci: ${String.fromCharCode(65+q.ans)}. `) + esc(q.exp) : ""}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `).join("")}
+        </section>
+      `;
+    }
+
+    function render() {
+      renderSidebar();
+      const main = document.getElementById("mainArea");
+      if (state.view === "home") {
+        main.innerHTML = renderHome();
+        document.getElementById("goPresHome").addEventListener("click", () => { state.presOpen=true; state.slide=0; renderPresentation(); });
+        document.getElementById("goM1").addEventListener("click", () => { state.view="session"; state.week=1; state.tab="poin"; save(); render(); });
+        document.getElementById("goQz").addEventListener("click", () => { state.view="allquiz"; save(); render(); });
+        main.querySelectorAll("[data-pres-week]").forEach(btn => btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.view="session"; state.week=Number(btn.dataset.presWeek); state.presOpen=true; state.slide=0; save(); render();
+        }));
+        main.querySelectorAll("[data-open]").forEach(c => c.addEventListener("click", () => {
+          state.view="session"; state.week=Number(c.dataset.open); state.tab="poin"; state.activeKw=0; save(); render(); window.scrollTo({top:0,behavior:"smooth"});
+        }));
+      } else if (state.view === "session") {
+        const s = SESSIONS.find(x => x.week === state.week) || SESSIONS[0];
+        const th = THEMES[s.mod];
+        main.innerHTML = renderSession(s);
+
+        main.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { state.tab = b.dataset.tab; save(); render(); }));
+        document.getElementById("openDeckBtn").addEventListener("click", () => { state.presOpen = true; state.slide = 0; renderPresentation(); });
+        document.getElementById("doneBtn").addEventListener("click", () => {
+          state.completed = state.completed.includes(s.week) ? state.completed.filter(w=>w!==s.week) : [...state.completed, s.week];
+          save(); render();
+        });
+        if (state.tab === "poin") {
+          main.querySelectorAll("[data-kw]").forEach(kb => kb.addEventListener("click", () => {
+            const i = Number(kb.dataset.kw);
+            state.activeKw = i; save();
+            main.querySelectorAll("[data-kw]").forEach(x => { x.classList.remove("active"); x.style.background = "#fff"; x.style.color = "var(--text)"; });
+            kb.classList.add("active"); kb.style.background = th.color; kb.style.color = "#fff";
+            document.getElementById("kwDefBox").innerHTML = `<strong>${esc(s.keywords[i][0])}:</strong> ${esc(s.keywords[i][1])}`;
+          }));
+        } else if (state.tab === "lab") {
+          bindLab(s, main);
+          const rBox = document.getElementById("refBox"), rStat = document.getElementById("refStat");
+          rBox.addEventListener("input", () => { state.reflections[s.week] = rBox.value; save(); rStat.textContent = rBox.value.trim() ? "✓ Tersimpan" : ""; });
+          document.getElementById("copyRefBtn").addEventListener("click", () => { navigator.clipboard?.writeText(rBox.value || "").catch(()=>{}); rStat.textContent = "📋 Disalin!"; });
+        } else {
+          main.querySelectorAll(".quiz-opt").forEach(b => b.addEventListener("click", () => {
+            state.quizAnswers[`w${s.week}_q${b.dataset.q}`] = Number(b.dataset.o); save(); render();
+          }));
+        }
+        const prev = document.getElementById("prevBtn"), next = document.getElementById("nextBtn");
+        const hBack = document.getElementById("homeBackBtn"), allQ = document.getElementById("allQBtn");
+        if (prev) prev.addEventListener("click", () => { state.week--; state.tab="poin"; state.activeKw=0; save(); render(); window.scrollTo({top:0,behavior:"smooth"}); });
+        if (next) next.addEventListener("click", () => { state.week++; state.tab="poin"; state.activeKw=0; save(); render(); window.scrollTo({top:0,behavior:"smooth"}); });
+        if (hBack) hBack.addEventListener("click", () => { state.view="home"; save(); render(); window.scrollTo({top:0,behavior:"smooth"}); });
+        if (allQ) allQ.addEventListener("click", () => { state.view="allquiz"; save(); render(); window.scrollTo({top:0,behavior:"smooth"}); });
+      } else if (state.view === "flashcards") {
+        main.innerHTML = renderFlashcards();
+        const flip = () => { state.fcFlipped = !state.fcFlipped; save(); render(); };
+        document.getElementById("fcBox").addEventListener("click", flip);
+        document.getElementById("fcFlip").addEventListener("click", flip);
+        document.getElementById("fcPrev").addEventListener("click", () => { state.fcIndex=(state.fcIndex-1+FLASHCARDS.length)%FLASHCARDS.length; state.fcFlipped=false; save(); render(); });
+        document.getElementById("fcNext").addEventListener("click", () => { state.fcIndex=(state.fcIndex+1)%FLASHCARDS.length; state.fcFlipped=false; save(); render(); });
+        document.getElementById("shufBtn").addEventListener("click", () => { state.fcIndex=Math.floor(Math.random()*FLASHCARDS.length); state.fcFlipped=false; save(); render(); });
+      } else if (state.view === "allquiz") {
+        main.innerHTML = renderAllQuiz();
+        main.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => {
+          state.view="session"; state.week=Number(b.dataset.jump); state.tab="poin"; save(); render(); window.scrollTo({top:0,behavior:"smooth"});
+        }));
+        main.querySelectorAll("[data-aw]").forEach(b => b.addEventListener("click", () => {
+          state.quizAnswers[`w${b.dataset.aw}_q${b.dataset.aq}`] = Number(b.dataset.ao); save(); render();
+        }));
+        document.getElementById("clearQuiz").addEventListener("click", () => { state.quizAnswers={}; save(); render(); });
+      }
+      renderPresentation();
+    }
+
+    document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("sidebar").classList.toggle("open"));
+    document.getElementById("btnHome").addEventListener("click", () => { state.view="home"; save(); render(); window.scrollTo({top:0,behavior:"smooth"}); });
+    document.getElementById("btnFlashcards").addEventListener("click", () => { state.view="flashcards"; save(); render(); window.scrollTo({top:0,behavior:"smooth"}); });
+    document.getElementById("btnAllQuiz").addEventListener("click", () => { state.view="allquiz"; save(); render(); window.scrollTo({top:0,behavior:"smooth"}); });
+    document.getElementById("btnLaunchPres").addEventListener("click", () => { state.presOpen=true; state.slide=0; renderPresentation(); });
+    document.getElementById("searchInput").addEventListener("input", e => { state.search = e.target.value; renderSidebar(); });
+    document.getElementById("resetBtn").addEventListener("click", e => { e.preventDefault(); state.completed=[]; state.quizAnswers={}; state.reflections={}; save(); render(); });
+
+    document.addEventListener("keydown", (e) => {
+      if (!state.presOpen) return;
+      const curTotal = buildSlidesForSession(SESSIONS[state.week - 1] || SESSIONS[0]).length;
+      if (e.key === "Escape") { state.presOpen = false; renderPresentation(); }
+      else if (e.key === "ArrowRight" || e.key === "PageDown") {
+        e.preventDefault();
+        if (state.slide < curTotal - 1) state.slide++;
+        else if (state.week < 16) { state.week++; state.slide = 0; }
+        renderPresentation();
+      } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+        e.preventDefault();
+        if (state.slide > 0) state.slide--;
+        else if (state.week > 1) {
+          state.week--;
+          state.slide = buildSlidesForSession(SESSIONS[state.week - 1]).length - 1;
+        }
+        renderPresentation();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
 
