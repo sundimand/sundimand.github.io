@@ -120,6 +120,12 @@
     }
 
     .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-decoration: none;
+      font-family: inherit;
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
@@ -1473,7 +1479,7 @@
       <input id="searchInput" class="search-input" type="search" placeholder="🔍 Cari keyword / sesi..." />
       <button class="nav-pill" id="btnHome">🏠 Peta</button>
       <button class="nav-pill" id="btnFlashcards">🃏 Keyword</button>
-      <button class="nav-pill" id="btnAllQuiz">⚡ Kuis</button>
+      <a class="nav-pill" id="btnGdrive" href="https://drive.google.com/drive/folders/1S1PCHFlI-rebe2NOtjt3Qpn3HHuygN4w?usp=sharing" target="_blank" rel="noopener noreferrer">📁 Materi GDrive</a>
       <button class="nav-pill pres-cta" id="btnLaunchPres">📽️ Mode Presentasi</button>
     </div>
   </header>
@@ -2191,7 +2197,6 @@
       document.getElementById("quizScore").textContent = `Kuis: ${st.correct}/${st.total} benar`;
       document.getElementById("btnHome").classList.toggle("active", state.view === "home");
       document.getElementById("btnFlashcards").classList.toggle("active", state.view === "flashcards");
-      document.getElementById("btnAllQuiz").classList.toggle("active", state.view === "allquiz");
     }
 
     function renderHome() {
@@ -2929,7 +2934,7 @@
     document.getElementById("sidebarBackdrop").addEventListener("click", () => setDrawer(false));
     document.getElementById("btnHome").addEventListener("click", () => { setDrawer(false); state.view = "home"; save(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
     document.getElementById("btnFlashcards").addEventListener("click", () => { setDrawer(false); state.view = "flashcards"; save(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
-    document.getElementById("btnAllQuiz").addEventListener("click", () => { setDrawer(false); state.view = "allquiz"; save(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    document.getElementById("btnGdrive").addEventListener("click", () => setDrawer(false));
     document.getElementById("btnLaunchPres").addEventListener("click", () => { setDrawer(false); state.presOpen = true; state.slide = 0; renderPresentation(); });
     document.getElementById("searchInput").addEventListener("input", e => { state.search = e.target.value; renderSidebar(); });
     document.getElementById("resetBtn").addEventListener("click", e => { e.preventDefault(); state.completed = []; state.quizAnswers = {}; state.reflections = {}; save(); render(); });
