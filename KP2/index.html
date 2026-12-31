@@ -597,6 +597,10 @@
       gap: 14px;
     }
 
+    .video-grid.single {
+      grid-template-columns: minmax(0, 680px);
+    }
+
     .video-card {
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -1288,6 +1292,7 @@
       .session-hero,
       .visual-pair,
       .video-grid,
+      .video-grid.single,
       .slide-split,
       .slide-split.even,
       .slide-2cols,
@@ -2210,8 +2215,19 @@
       }
     ];
 
+    const VIDEO_2 = [
+      {
+        badge: "Video #2",
+        title: "Hukum Rimba vs Evolusi Beradab (Kompetisi ke Kooperasi)",
+        embedUrl: "https://www.youtube.com/embed/q1NyRbZQ-7M?si=ZXszvzAXvkHSGZ6T",
+        watchUrl: "https://www.youtube.com/watch?v=q1NyRbZQ-7M"
+      }
+    ];
+
     function getSessionVideos(week) {
-      return [1, 2, 3].includes(week) ? MOD1_VIDEOS : [];
+      if ([1, 2, 3].includes(week)) return MOD1_VIDEOS;
+      if ([5, 13].includes(week)) return VIDEO_2;
+      return [];
     }
 
     function renderVideoEmbed(v, lazy = false) {
@@ -2509,10 +2525,13 @@
       let body = "";
       if (state.tab === "poin") {
         const videos = getSessionVideos(s.week);
+        const videoTitle = videos.length > 1
+          ? "🎬 Tonton Terlebih Dahulu: 2 Video Pengantar (Minggu 1–3)"
+          : "🎬 Tonton Terlebih Dahulu: Video #2 (Minggu 5 &amp; 13)";
         const videoBlock = videos.length ? `
           <div class="video-section">
-            <div class="section-kicker">🎬 Tonton Terlebih Dahulu: 2 Video Pengantar (Minggu 1–3)</div>
-            <div class="video-grid">
+            <div class="section-kicker">${videoTitle}</div>
+            <div class="video-grid ${videos.length === 1 ? "single" : ""}">
               ${videos.map(v => `
                 <div class="video-card">
                   <div class="video-card-head">
