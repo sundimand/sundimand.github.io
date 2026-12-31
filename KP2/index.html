@@ -587,6 +587,59 @@
       display: block;
     }
 
+    .video-section {
+      margin-bottom: 18px;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .video-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      background: #fff;
+      min-width: 0;
+    }
+
+    .video-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .video-embed {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+
+    .video-embed iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .slide-video-wrap {
+      width: min(100%, 840px);
+      margin: 0 auto;
+    }
+
+    .slide-video-wrap .video-embed {
+      border-radius: 18px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18);
+    }
+
     .tokoh-row {
       display: flex;
       flex-wrap: wrap;
@@ -1234,6 +1287,7 @@
       .hero-banner,
       .session-hero,
       .visual-pair,
+      .video-grid,
       .slide-split,
       .slide-split.even,
       .slide-2cols,
@@ -1479,7 +1533,7 @@
       <input id="searchInput" class="search-input" type="search" placeholder="🔍 Cari keyword / sesi..." />
       <button class="nav-pill" id="btnHome">🏠 Peta</button>
       <button class="nav-pill" id="btnFlashcards">🃏 Keyword</button>
-      <a class="nav-pill" id="btnGdrive" href="https://drive.google.com/drive/folders/1S1PCHFlI-rebe2NOtjt3Qpn3HHuygN4w?usp=sharing" target="_blank" rel="noopener noreferrer">📁 Material KP2</a>
+      <a class="nav-pill" id="btnGdrive" href="https://drive.google.com/drive/folders/1S1PCHFlI-rebe2NOtjt3Qpn3HHuygN4w?usp=sharing" target="_blank" rel="noopener noreferrer">📁 Materi GDrive</a>
       <button class="nav-pill pres-cta" id="btnLaunchPres">📽️ Mode Presentasi</button>
     </div>
   </header>
@@ -2141,8 +2195,45 @@
     }
 
     // Dinamis membangun daftar slide per sesi (7 s.d. 10 slide, disesuaikan tiap minggu!)
+    const MOD1_VIDEOS = [
+      {
+        badge: "Video #1a",
+        title: "Video Pengantar Modul 1 — Bagian A",
+        embedUrl: "https://www.youtube.com/embed/EIo84xUnY1U?si=sR-jwvlgz8k-nR5I",
+        watchUrl: "https://www.youtube.com/watch?v=EIo84xUnY1U"
+      },
+      {
+        badge: "Video #1b",
+        title: "Video Pengantar Modul 1 — Bagian B",
+        embedUrl: "https://www.youtube.com/embed/_PLosWXaZAw?si=qVL9fvC5Yza_eR__",
+        watchUrl: "https://www.youtube.com/watch?v=_PLosWXaZAw"
+      }
+    ];
+
+    function getSessionVideos(week) {
+      return [1, 2, 3].includes(week) ? MOD1_VIDEOS : [];
+    }
+
+    function renderVideoEmbed(v, lazy = false) {
+      return `
+        <div class="video-embed">
+          <iframe
+            src="${v.embedUrl}"
+            title="YouTube video player - ${esc(v.title)}"
+            ${lazy ? 'loading="lazy"' : ""}
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen></iframe>
+        </div>
+      `;
+    }
+
     function buildSlidesForSession(s) {
       const slides = [];
+      getSessionVideos(s.week).forEach((v, vi, arr) => {
+        slides.push({ kind: "video", vIndex: vi, vTotal: arr.length, vData: v });
+      });
       slides.push({ kind: "hero" });
       slides.push({ kind: "keywords" });
       slides.push({ kind: "analogy" });
@@ -2417,7 +2508,25 @@
 
       let body = "";
       if (state.tab === "poin") {
+        const videos = getSessionVideos(s.week);
+        const videoBlock = videos.length ? `
+          <div class="video-section">
+            <div class="section-kicker">🎬 Tonton Terlebih Dahulu: 2 Video Pengantar (Minggu 1–3)</div>
+            <div class="video-grid">
+              ${videos.map(v => `
+                <div class="video-card">
+                  <div class="video-card-head">
+                    <span class="badge" style="background:${th.soft}; color:${th.color};">${esc(v.badge)}</span>
+                    <a href="${v.watchUrl}" target="_blank" rel="noopener noreferrer" style="font-size:0.78rem; font-weight:700; color:${th.color}; text-decoration:none;">↗ Buka di YouTube</a>
+                  </div>
+                  ${renderVideoEmbed(v, true)}
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        ` : "";
         body = `
+          ${videoBlock}
           <div class="section-kicker">🔑 Klik Keyword untuk Arti Singkat</div>
           <div class="kw-cloud">
             ${s.keywords.map((k, i) => `
@@ -2557,7 +2666,22 @@
       let slideBg = "#ffffff";
       const foc = (id) => state.highlighted[`w${s.week}_s${sl}_${id}`] ? "is-focused" : "";
 
-      if (cur.kind === "hero") {
+      if (cur.kind === "video") {
+        const v = cur.vData;
+        slideBg = th.grad;
+        slideInner = `
+          <div class="slide-video-wrap">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <div>
+                <div class="slide-kicker" style="color:${th.color}; margin-bottom:2px;">🎬 Video Pembuka Kelas · Minggu ${s.week} (${cur.vIndex + 1} dari ${cur.vTotal})</div>
+                <h2 class="slide-h2" style="margin:0;">${esc(v.badge)} — ${esc(v.title)}</h2>
+              </div>
+              <a class="btn" href="${v.watchUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none; background:#fff; color:${th.color}; border-color:${th.color}40;">↗ Buka di YouTube</a>
+            </div>
+            ${renderVideoEmbed(v, false)}
+          </div>
+        `;
+      } else if (cur.kind === "hero") {
         slideBg = th.grad;
         slideInner = `
           <div class="slide-split">
