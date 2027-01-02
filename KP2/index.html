@@ -1538,7 +1538,9 @@
       <input id="searchInput" class="search-input" type="search" placeholder="🔍 Cari keyword / sesi..." />
       <button class="nav-pill" id="btnHome">🏠 Peta</button>
       <button class="nav-pill" id="btnFlashcards">🃏 Keyword</button>
-      <a class="nav-pill" id="btnGdrive" href="https://drive.google.com/drive/folders/1S1PCHFlI-rebe2NOtjt3Qpn3HHuygN4w?usp=sharing" target="_blank" rel="noopener noreferrer">📁 Materi GDrive</a>
+      <a class="nav-pill" id="btnGdrive"
+        href="https://drive.google.com/drive/folders/1S1PCHFlI-rebe2NOtjt3Qpn3HHuygN4w?usp=sharing" target="_blank"
+        rel="noopener noreferrer">📁 Materi GDrive</a>
       <button class="nav-pill pres-cta" id="btnLaunchPres">📽️ Mode Presentasi</button>
     </div>
   </header>
@@ -1745,7 +1747,7 @@
           ["Having vs Being", "Having = nilai diri dari barang & titel. Being = nilai diri dari kejujuran, kasih, & perilaku nyata."],
           ["Keindahan Sunya", "Batin jernih tanpa ego & prasangka; aktif menolong tanpa pamrih (bukan apatis)."],
           ["Kritik PDB", "PDB hanya hitung uang, gagal ukur stres warga, ketimpangan, atau rusaknya hutan."],
-          ["Dunia 1 Keluarga", "Puncak peradaban: memandang semua manusia saudara setara tanpa sekat."]
+          ["Dunia 1 Keluarga", "Puncak peradaban: memandang semua manusia dan seluruh mahluk sebagai saudara setara tanpa sekat."]
         ],
         points: [
           { icon: "🏛️", bg: "#fff1f2", title: "Bukan Sekadar Materi", items: ["Gedung megah bisa runtuh bila rapuh moral.", "Pendekatan Kapabilitas (Sen): ukur peluang hidup sehat & bermartabat."] },
@@ -2224,9 +2226,26 @@
       }
     ];
 
+    const VIDEO_3 = {
+      badge: "Video #3",
+      title: "Jaya Bersama, Kaya Bersama, Bahagia Bersama",
+      embedUrl: "https://www.youtube.com/embed/lEfS9yECIGY?si=32o9unnPp07JbZvf",
+      watchUrl: "https://www.youtube.com/watch?v=lEfS9yECIGY"
+    };
+
+    const VIDEO_9 = {
+      badge: "Video #9",
+      title: "Keluarga Semesta: Memuliakan Kehidupan di Luar Manusia",
+      embedUrl: "https://www.youtube.com/embed/eT2I0_jwI0Y?si=tdah6H-O0JsVYxZZ",
+      watchUrl: "https://www.youtube.com/watch?v=eT2I0_jwI0Y"
+    };
+
     function getSessionVideos(week) {
       if ([1, 2, 3].includes(week)) return MOD1_VIDEOS;
-      if ([5, 13].includes(week)) return VIDEO_2;
+      if (week === 4 || week === 15) return [VIDEO_9];
+      if (week === 5) return [VIDEO_2[0], VIDEO_3];
+      if (week === 6) return [VIDEO_3];
+      if (week === 13) return VIDEO_2;
       return [];
     }
 
@@ -2525,9 +2544,9 @@
       let body = "";
       if (state.tab === "poin") {
         const videos = getSessionVideos(s.week);
-        const videoTitle = videos.length > 1
-          ? "🎬 Tonton Terlebih Dahulu: 2 Video Pengantar (Minggu 1–3)"
-          : "🎬 Tonton Terlebih Dahulu: Video #2 (Minggu 5 &amp; 13)";
+        const videoTitle = videos.length
+          ? `🎬 Tonton Terlebih Dahulu: ${videos.map(v => esc(v.badge)).join(" &amp; ")} (Minggu ${s.week})`
+          : "";
         const videoBlock = videos.length ? `
           <div class="video-section">
             <div class="section-kicker">${videoTitle}</div>
@@ -2538,6 +2557,7 @@
                     <span class="badge" style="background:${th.soft}; color:${th.color};">${esc(v.badge)}</span>
                     <a href="${v.watchUrl}" target="_blank" rel="noopener noreferrer" style="font-size:0.78rem; font-weight:700; color:${th.color}; text-decoration:none;">↗ Buka di YouTube</a>
                   </div>
+                  <div style="font-size:0.86rem; font-weight:700; margin-bottom:8px; color:var(--text);">${esc(v.title)}</div>
                   ${renderVideoEmbed(v, true)}
                 </div>
               `).join("")}
